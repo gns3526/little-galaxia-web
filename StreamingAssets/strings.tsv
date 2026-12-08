@@ -1,0 +1,1131 @@
+Keys	Notes	English	Korean	Japanese	Traditional Chinese	Simplified Chinese
+title_arcade_button	Button in title menu	VOYAGE	아케이드	アーケード	街機模式	街机模式
+title_versus_button	Button in title menu	VERSUS	대전	対戦	對戰	对战
+title_options_button	Button in title menu	OPTIONS	옵션	オプション	選項	选项
+title_credits_button	Button in title menu	CREDITS	개발자	クレジット	開發團隊	开发者
+title_quit_button	Button in title menu	QUIT	종료	終了	結束	结束
+ui_start_button	Button in various menus	START	시작	スタート	開始	开始
+ui_back_button	Button in various menus	BACK	뒤로	戻る	返回	返回
+ui_leaderboard_title	UI title	LEADERBOARD	순위	ランキング	排名	名次
+ui_confirm_button	Button in various menus	CONFIRM	확인	確認	確認	确认
+options_master_volume	Volume label in options	MASTER VOLUME	마스터 볼륨	マスターボリューム	主音量	主音量
+options_music_volume	Volume label in options	MUSIC VOLUME	배경음	BGM	背景音樂	背景音
+options_sfx_volume	Volume label in options	SFX VOLUME	효과음	SE	音效	效果音
+options_full_screen	Full Scene window option	FULL SCREEN	전체 화면	フルスクリーン	全螢幕	全屏
+options_language_button	Change language option	LANGUAGE	언어	言語	語言	语言
+game_score_label	Label for player's current score	SCORE	점수	スコア	分數	分数
+game_best_label	Label for player's best score	BEST	최고	ベスト	最高	最高
+game_level_label	Label for current level, {0} is number	LEVEL {0}	레벨 {0}	レベル{0}	等級{0}	{0}级
+pause_resume_button	Button to resume game from pause	RESUME	계속하기	つづきから	繼續遊戲	继续
+game_over_label	Label when game is over	GAME OVER	게임 오버	ゲームオーバー	遊戲結束	游戏结束
+retry_game_button	Button to play again	RETRY	다시 시도	リトライ	再試一次	重新尝试
+win_game_label	Result of versus match	WIN	승리	勝利	獲勝	胜利
+lose_game_label	Result of versus match	LOSE	패배	敗北	戰敗	失败
+leaderboard_overview_button	Switch to the overview leaderboard, showing combined stats	OVERVIEW	게임 결과	リザルト	遊戲結果	游戏结果
+leaderboard_global_button	Switch to the global leaderboard, displaying players worldwide	GLOBAL	글로벌	グローバル	全球	全球
+leaderboard_friends_button	Switch to the friends leaderboard, showing scores among friends	FRIENDS	친구	フレンド	好友	好友
+leaderboard_next_button	Navigate to the next page of the leaderboard	NEXT	다음	次へ	下一頁	下一页
+leaderboard_prev_button	Navigate to the previous page of the leaderboard	PREV	이전	前へ	上一頁	上一页
+ui_star_label	currency label in arcade menu	STAR	별	星	星星	星球
+title_arcade_subtitle	Subtitle explaining the button	Jump into the action and play through levels.	레벨을 진행하며 단계를 나아가세요	次のレベルを目指してプレイします。	逐步升級並提升階段。	不断升级，前进至下一阶段吧
+title_versus_subtitle	Subtitle explaining the button	Challenge another player in a head-to-head match.	다른 플레이어와 대결을 펼치세요.	他のプレイヤーと勝負を繰り広げます。	與其他玩家展開對決。	与其他玩家进行对决吧。
+title_options_subtitle	Subtitle explaining the button	Adjust game settings and preferences.	게임 설정과 난이도를 조정하세요.	ゲームの設定や難易度を変更できます。	調整遊戲設定與難度。	请调整游戏设置和难度。
+title_credits_subtitle	Subtitle explaining the button	See the team behind the game's creation.	게임 제작진을 확인하세요.	スタッフリストを確認します。	查看遊戲製作團隊。	请查看游戏制作团队。
+title_quit_subtitle	Subtitle explaining the button	Exit and close the game.	게임을 종료하세요.	ゲームを終了します。	結束遊戲。	请结束游戏。
+press_any_key	Text during demo play	PRESS ANY KEY TO PLAY	아무 키나 눌러서 플레이하세요	いずれかのキーを押してください。	按任意鍵開始遊戲。	按下任意键开始游戏吧
+title_coop_button	Button in title menu	CO-OP	함께하기	協力プレイ	同心協力	同心协力
+title_coop_subtitle	Subtitle explaining the button	Team up with another player for cooperative gameplay.	다른 플레이어와 협력하여 협동 플레이를 즐기세요.	他のプレイヤーとの協力プレイを楽しめます。	與其他玩家合作，享受協力玩法。	与其他玩家合作，享受协作游戏的乐趣吧。
+title_multiplayer_button	Button in title menu	MULTIPLAYER	멀티플레이	マルチプレイ	多人遊戲	多人游戏
+title_multiplayer_subtitle	Subtitle explaining the button	Play various game modes with a friend.	친구와 함께 다양한 게임 모드를 즐기세요.	フレンドと様々なゲームモードを楽しめます。	與好友一起享受各種遊戲模式。	与好朋友一起，享受各种游戏模式吧。
+title_custom_button	Button in title menu	CUISTOMIZATION	꾸미기	キャラカスタマイズ	裝扮	装扮
+titile_custom_subtitle	Subtitle explaining the button	Edit Your Character's Appearance	캐릭터의 외형을 편집하세요	キャラクターの外見を編集します。	編輯角色外觀	编辑角色外观
+leaderboard_records_lable	Lable for leaderboard no records	No records found in the leaderboard.	리더보드가 비어있어요!	リーダーボードが空白です！	排行榜目前是空的！	排行榜是空的！
+title_collection_button	Button in title menu	COLLECTION	컬렉션	コレクション	收藏	收藏
+title_collection_subtitle	Subtitle explaining the button	View your relics and achievements.	유물과 업적을 확인하세요.	遺物と実績を確認します。	查看遺物與成就。	请查看遗物与成就。
+collection_reset_button	Button in collection menu	RESET	초기화	リセット	重置	初始化
+relic_name_berry_fruit	Name of relic	Berry Fruit	베리 열매	ベリーの実	莓果	浆果
+relic_desc_berry_fruit	Description of relic for pickup	Create 1 additional bullet when attacking.	공격 시 추가 탄환 1개 생성.	攻撃した時、追加の弾丸を1個生成する。	攻擊時額外生成1顆子彈。	攻击时，额外生成1个子弹。
+relic_desc_berry_fruit_2	Description of relic for permanent	Increases your damage by {0}%	공격력이 {0}% 증가합니다.	攻撃力が{0}%UPします。	攻擊力增加 {0}%。	攻击力增加{0}%。
+relic_name_royal_emblem	Name of relic	Royal Emblem	왕가의 문장	王家の紋章	王室紋章	王室纹章
+relic_desc_royal_emblem	Description of relic for pickup	Your creations grant 1 gold when they explode.	생성물이 폭발할 때 1골드를 획득합니다.	生成物が爆発した時、1ゴールドを獲得します。	生成物爆炸時獲得1金幣。	生成物爆炸时，获得1金币。
+relic_desc_royal_emblem_2	Description of relic for permanent	Enemies drop +{0} gold.	적이 추가로 {0} 골드를 드롭합니다.	敵が{0}ゴールドを追加でドロップします。	敵人額外掉落{0}金幣。	敌人额外掉落{0}金币。
+relic_name_star_potion	Name of relic	Star Potion	스타 포션	スターポーション	星辰藥水	星辰药水
+relic_desc_star_potion	Description of relic for pickup	Gain 1 extra sun power.	태양력 1 추가 획득.	サンパワーを1追加獲得。	額外獲得1點太陽之力。	额外获得1太阳能。
+relic_desc_star_potion_2	Description of relic for permanent	Generate {0}% more Sun Power when merging your creations.	생성물을 합칠 때 태양력을 {0}% 더 생성.	生成物を重ねるとサンパワーを{0}%追加生成。	合併生成物時，進一步生成{0}%太陽之力。	合并生成物时，追加生成{0}%太阳能。
+relic_name_mars	Name of relic	Crimson Catalyst	적혈의 카탈리스트	赤血のカタリスト	赤血催化劑	赤血催化剂
+relic_desc_mars	Description of relic for pickup	A random Mars lights on fire every 5 turns.	매 5턴마다 무작위 화성이 불타오릅니다.	5ターンごとにランダムな火星が発火します。	每5回合，就有火星隨機燃燒。	每5回合，随机一颗火星着火。
+relic_desc_mars_2	Description of relic for permanent	Increases explosion radius by {0}%.	폭발 반경이 {0}% 증가합니다.	爆発範囲が{0}%UPします。	爆炸半徑增加{0}%。	爆炸半径增加{0}%。
+relic_name_venus	Name of relic	Radiant Veil	광휘의 장막	光輝のベール	光輝面紗	辉光面纱
+relic_desc_venus	Description of relic for pickup	When Venus merges, cleanse negative effects on one creation.	금성이 합쳐질 때, 하나의 생성물에서 부정적인 효과를 제거합니다.	金星を重ねると、一つの生成物から有害な効果を除去します。	金星合併時，從一個生成物上清除負面效果。	金星合并时，为一个生成物消除负面效果。
+relic_desc_venus_2	Description of relic for permanent	After choosing a relic, gain {0}% chance to pick an extra relic once.	유물을 선택한 후, 한 번 더 추가 유물을 선택할 확률이 {0}% 증가합니다.	遺物を選択した後、さらに遺物を選択できる確率が{0}%UPします。	選擇遺物後，一次選擇額外遺物的機率增加{0}%。	选择遗物后，一次性获得额外遗物选择权的概率增加{0}%。
+relic_name_mercury	Name of relic	Quicksilver Sigil	수은 반지	水銀のリング	水銀戒指	水银戒指
+relic_desc_mercury	Description of relic for pickup	When Mercury merges, shrink the largest entity to match the smallest one.	수성이 합쳐질 때, 가장 큰 개체가 가장 작은 개체 크기로 줄어듭니다.	水星を重ねると、一番大きい個体が一番小さい個体のサイズになります。	水星合併時，最大個體縮小至最小個體的大小。	水星合并时，最大的个体缩小至最小的个体大小。
+relic_desc_mercury_2	Description of relic for permanent	Gain {0} relic rerolls per run.	한 게임당 유물 리롤 {0}회 획득.	ゲームごとの遺物リロール{0}回獲得。	每場遊戲獲得{0}次遺物重抽機會。	每局游戏获得{0}次遗物重掷机会。
+relic_name_moon	Name of relic	Lunar Tide	달의 조수	月の満ち欠け	月之潮汐	月之潮汐
+relic_desc_moon	Description of relic for pickup	Enemy turn is delayed by 1 turn.	적의 턴이 1턴 지연됩니다.	敵のターンが1ターン遅延します。	敵人回合延遲1回合。	敌人的回合延迟1回合。
+relic_desc_moon_2	Description of relic for permanent	Each Moon clears {0} unit(s) of water upon contact. 	달이 닿을 때마다 물 {0} 단위를 제거합니다.	月に触れると、水{0}個を除去します。	每當月球觸及時，清除{0}單位的水。	每次与月球接触时，消除{0}单位的水。
+relic_name_pluto	Name of relic	Astral Transmuter	천체 변환기	天体変換器	天體轉換器	天体转换器
+relic_desc_pluto	Description of relic for pickup	Transforms into 2 random relics after the next level.	다음 레벨 후 무작위 유물 2개로 변환됩니다.	次のレベルでランダムな遺物2個に変わります。	在下一等級，轉換為2個隨機遺物。	下一等级后，转换为2个随机遗物。
+relic_desc_pluto_2	Description of relic for permanent	Gain {0} additional damage for each creation in the level.	레벨에 존재하는 생성물마다 공격력이 {0} 증가합니다.	レベル内の生成物ごとに攻撃力が{0}UPします。	等級中每存在一個生成物，攻擊力增加{0}。	该等级存在的每个生成物攻击力增加{0}。
+voyage_complete_label	Text when completing voyage	VOYAGE COMPLETE	항해 완료	航海完了	航行完成	航行完毕
+voyage_enemy_hp	Text for enemy hp data	Enemy HP	적 HP	敵HP	敵人HP	敌人HP
+voyage_gold_gained	Text for gold gained data	Gold Gained	획득한 골드	獲得ゴールド	獲得金幣	获得的金币
+ACH_WIN_ONE_RUN_name	Name of achievement	Galactic Voyager	은하 탐험가	銀河の探検者	銀河探險家	银河探险家
+ACH_WIN_ONE_RUN_desc	Description of achievement	Complete a full run and reach the end.	한 번의 완전한 탐험을 완료하고 끝까지 도달하세요.	一つの探検を最後まで完了しましょう。	完成一次完整的探險並抵達終點。	完成一次完整的探险，并到达终点。
+ACH_COLLECT_ALL_BASE_RELICS_name	Name of achievement	Relic Hunter	유물 사냥꾼	遺物ハンター	遺物獵人	遗物猎人
+ACH_COLLECT_ALL_BASE_RELICS_desc	Description of achievement	Collect all base relics.	기본 유물을 모두 수집하세요.	基本遺物をすべて収集しましょう。	收集所有基本遺物。	收集所有基础遗物。
+ACH_MAX_UPGRADE_RELIC_name	Name of achievement	Cosmic Forge	우주의 대장간	宇宙の鍛冶屋	宇宙鍛造所	宇宙铁匠铺
+ACH_MAX_UPGRADE_RELIC_desc	Description of achievement	Upgrade any relic to its maximum level.	유물을 최대 레벨까지 업그레이드하세요.	遺物を最大レベルまでアップグレードしましょう。	將遺物升級至最高等級。	将遗物升级至最大等级。
+ACH_MANY_HITS_EXPLOSION_name	Name of achievement	Big Bang!	빅뱅!	ビッグバン！	大爆炸！	大爆炸！
+ACH_MANY_HITS_EXPLOSION_desc	Description of achievement	Create an explosion that hits a large number of Astrals. 	아스트랄을 많이 없애는 폭발을 일으키세요.	アストラルを多く消し去る爆発を起こしましょう。	引發消除大量星體的爆炸。	引发消除大量星体的爆炸。
+ACH_MANY_ASTRALS_WIN_name	Name of achievement	Overpopulated Cosmos	과밀한 우주	満杯の宇宙	過密宇宙	过密宇宙
+ACH_MANY_ASTRALS_WIN_desc	Description of achievement	Win a level with a high number of astrals remaining.	많은 아스트랄을 남긴 채로 레벨을 클리어하세요.	多くのアストラルを残したままレベルをクリアしましょう。	在留下大量星體的情況下完成等級。	在保留大量星体的情况下通过等级。
+ACH_SPAWN_JUPITER_name	Name of achievement	Jovian Architect	목성의 건축가	木星の建築家	木星建築師	木星建筑师
+ACH_SPAWN_JUPITER_desc	Description of achievement	Spawn a Jupiter planet.	목성 행성을 생성하세요.	木星惑星を生成しましょう。	生成木星行星。	生成木星行星。
+title_relics_button	Button in title menu	RELICS	유물	遺物	遺物	遗物
+title_achievements_button	Button in title menu	ACHIEVEMENTS	업적	実績	成就	成就
+label_star_tier	Text in voyage menu	Star Tier	별 등급	星ランク	星級	星级
+relic_upgrade_button	Button in relic menu	UPGRADE	업그레이드	アップグレード	升級	升级
+multiplayer_online_button	Button in multiplayer menu	ONLINE	온라인	オンライン	線上	在线
+multiplayer_local_button	Button in multiplayer menu	LOCAL	로컬	ローカル	本地	本地
+multiplayer_host_button	Button in multiplayer menu	HOST	호스트	ホスト	建立房間	创建房间
+multiplayer_quickmatch_button	Button in multiplayer menu	QUICKMATCH	빠른 매치	クイックマッチ	快速配對	快速匹配
+multiplayer_invite_button	Button in multiplayer menu	INVITE	초대	招待	邀請	邀请
+multiplayer_disconnect_alert	Alert when opponent disconnects	OPPONENT HAS DISCONNECTED	상대가 연결을 종료했습니다.	相手が接続を終了しました。	對手已中斷連線。	对手断开连接。
+voyage_relic_prompt	Prompt to choose a relic	CHOOSE A RELIC	유물을 선택하세요.	遺物を選択してください。	請選擇遺物。	请选择遗物。
+voyage_reroll_button	Button to reroll a relic [MT: verify]	REROLL	다시 뽑기	リロール	重新抽選	重掷
+voyage_unlockable_label	Label for relic choice	UNLOCKABLE	잠금 해제 가능	ロック解除可能	可解鎖	可解锁
+voyage_unlockable_description	Description for relic unlock	FINISH WITH THIS RELIC TO UNLOCK!	이 유물을 장착한 상태로 완료하면 잠금 해제!	この遺物を装着した状態で完了するとロック解除！	裝配此遺物完成遊戲即可解鎖！	在装配此遗物的状态下完成即可解锁！
+voyage_lucky_label	Label for lucky bonus choice	LUCKY! ONE MORE!	행운! 하나 더!	ラッキー！もう1個！	好運！再來一個！	幸运！再来一个！
+relic_locked_label	Label for locked relic	LOCKED	잠김	ロック済み	未解鎖	未解锁
+relic_undiscovered_description	Description for locked relic	UNDISCOVERED	미발견	未発見	未發現	未发现
+voyage_complete_star_unlock	Label for unlocking star tier	Unlocked Star Tier {0}!	별 등급 {0} 잠금 해제!	星ランク{0}ロック解除！	星級{0}解鎖！	星级{0}解锁！
+voyage_complete_relic_unlock	Label for unlocking new relic	Unlocked New Relic:	새로운 유물 잠금 해제:	新しい遺物ロック解除：	新遺物解鎖：	新遗物解锁：
+voyage_starter_astral	Voyage starter bag	ASTRAL / FIRE	천체 / 불꽃	アストラル／炎	星體／火焰	星体／火焰
+voyage_starter_chicken	Voyage starter bag	CHICKEN / PHOENIX	닭 / 불사조	ニワトリ／フェニックス	雞／鳳凰	鸡／凤凰
+voyage_starter_rock	Voyage starter bag	ROCK / REFINEMENT	바위 / 정제	岩／精錬	岩石／精煉	岩石／精炼
+voyage_starter_astral_focus	Voyage starter description	Build Astrals into slow, reliable Resolve progress.	천체를 키워 안정적으로 결의를 낮추세요.	アストラルを育て、着実にリゾルブを削ろう。	培養星體，穩定削減決心。	培养星体，稳定削减决心。
+voyage_starter_chicken_focus	Voyage starter description	Transform Eggs and Chickens into a Phoenix.	알과 닭을 불사조로 변신시키세요.	卵とニワトリをフェニックスへ進化させよう。	讓蛋與小雞蛻變成鳳凰。	让蛋与小鸡蜕变成凤凰。
+voyage_starter_rock_focus	Voyage starter description	Refine rocks and tools into a focused build.	바위와 도구를 정제해 빌드를 완성하세요.	岩と道具を精錬してビルドを作ろう。	精煉岩石與工具，完成流派。	精炼岩石与工具，完成流派。
+voyage_starter_help	Voyage starter help	Choose with left/right. Your board and bag persist through all 3 encounters.	좌우로 선택하세요. 보드와 가방은 3번의 전투 동안 유지됩니다.	左右で選択。盤面とバッグは3つの戦闘を通して維持されます。	左右選擇。盤面與袋子會保留至三場戰鬥結束。	左右选择。盘面与袋子会保留至三场战斗结束。
+voyage_space_sector	Voyage sector label	VOYAGE · SPACE SECTOR	항해 · 우주 구역	ボヤージュ・宇宙セクター	航行・太空區域	航行・太空区域
+voyage_choose_reward	Voyage reward prompt	CHOOSE 1 FREE BAG REWARD	무료 가방 보상 1개 선택	バッグ報酬を1つ無料で選択	免費選擇 1 個袋子獎勵	免费选择 1 个袋子奖励
+voyage_stardust_reroll	Voyage reward currency	STARDUST {0} · REROLL {1}	별가루 {0} · 다시 뽑기 {1}	スターダスト {0}・リロール {1}	星塵 {0}・重抽 {1}	星尘 {0}・重抽 {1}
+voyage_reroll_costs	Voyage reward: Reroll line when the Stardust purse shows the count (N14-H) [MT: verify]	REROLL COSTS {0}	다시 뽑기 비용 {0}	リロール コスト {0}	重抽花費 {0}	重抽花费 {0}
+voyage_not_enough_stardust	Voyage reward error	NOT ENOUGH STARDUST	별가루가 부족합니다	スターダストが足りません	星塵不足	星尘不足
+voyage_family_astralfire	Voyage family cue	ASTRAL / FIRE · high tiers provide fallback progress	천체 / 불꽃 · 높은 등급은 보조 진척 제공	アストラル／炎・高ティアで最低限の進行	星體／火焰・高階提供保底進度	星体／火焰・高阶提供保底进度
+voyage_family_rockdebris	Voyage family cue	ROCK / DEBRIS · refine pressure into tools	바위 / 잔해 · 압박을 도구로 정제	岩／デブリ・圧力を道具へ精錬	岩石／碎片・將壓力精煉為工具	岩石／碎片・将压力精炼为工具
+voyage_family_chickenphoenix	Voyage family cue	CHICKEN / PHOENIX · complete transformations for Resolve damage	닭 / 불사조 · 변신을 완성해 결의 피해	ニワトリ／フェニックス・変身でリゾルブにダメージ	雞／鳳凰・完成蛻變以削減決心	鸡／凤凰・完成蜕变以削减决心
+voyage_family_garden	Voyage family cue	GARDEN	정원	ガーデン	花園	花园
+voyage_resolve	Voyage enemy resource	RESOLVE	결의	リゾルブ	決心	决心
+voyage_target	Voyage intent target	TARGET	대상	対象	目標	目标
+voyage_intent_debrisspawn	Voyage enemy intent	DEBRIS SPAWN	잔해 생성	デブリ生成	生成碎片	生成碎片
+voyage_intent_markpull	Voyage enemy intent	MARK / PULL	표식 / 끌기	マーク／プル	標記／拉扯	标记／拉扯
+voyage_intent_bossdebrisvolley	Voyage boss intent	DEBRIS VOLLEY	잔해 연사	デブリ連射	碎片齊射	碎片齐射
+voyage_intent_bossgravitypull	Voyage boss intent	GRAVITY PULL	중력 끌기	重力プル	重力拉扯	重力拉扯
+voyage_intent_sweep	Voyage enemy intent	SWEEP	훑기	スイープ	掃過	扫过
+voyage_intent_gobble	Voyage enemy intent	GOBBLE	먹어치우기	捕食	吞食	吞食
+voyage_intent_quake	Voyage boss intent	QUAKE	지진	地震	地震	地震
+voyage_intent_lid	Voyage enemy intent	LID	뚜껑	ふた	蓋子	盖子
+voyage_intent_gust	Voyage enemy intent	GUST	돌풍	突風	陣風	阵风
+voyage_intent_twin	Voyage elite intent [MT]	TWIN	쌍격	双撃	雙擊	双击
+voyage_complete_space	Voyage completion result	SPACE SECTOR STABILIZED	우주 구역 안정화 완료	宇宙セクター安定化	太空區域已穩定	太空区域已稳定
+voyage_complete_seed	Voyage completion seed	SEED {0} · HASH {1}	시드 {0} · 해시 {1}	シード {0}・ハッシュ {1}	種子 {0}・雜湊 {1}	种子 {0}・哈希 {1}
+voyage_token_astral_spark	Voyage token	ASTRAL SPARK	천체 불꽃	アストラルスパーク	星體火花	星体火花
+voyage_token_astral_moon	Voyage token	ASTRAL MOON	천체 달	アストラルムーン	星體月亮	星体月亮
+voyage_token_astral_planet	Voyage token	ASTRAL PLANET	천체 행성	アストラルプラネット	星體行星	星体行星
+voyage_token_astral_star	Voyage token	ASTRAL STAR	천체 별	アストラルスター	星體恆星	星体恒星
+voyage_token_fire_ember	Voyage token	EMBER	불씨	残り火	餘燼	余烬
+voyage_token_fire_sun	Voyage token	SUN	태양	太陽	太陽	太阳
+voyage_token_rock_pebble	Voyage token	PEBBLE	조약돌	小石	小石	小石
+voyage_token_rock_boulder	Voyage token	BOULDER	바위	大岩	巨岩	巨岩
+voyage_token_debris_scrap	Voyage token	SCRAP	잔해	スクラップ	碎料	碎料
+voyage_token_tool_hammer	Voyage token	HAMMER	망치	ハンマー	錘子	锤子
+voyage_token_chicken_egg	Voyage token	EGG	달걀	卵	蛋	蛋
+voyage_token_chicken_chick	Voyage token	CHICK	병아리	ひよこ	小雞	小鸡
+voyage_token_chicken_hen	Voyage token	CHICKEN	닭	ニワトリ	雞	鸡
+voyage_token_phoenix_rising	Voyage token	PHOENIX	불사조	フェニックス	鳳凰	凤凰
+voyage_token_fire_flare	Voyage token	FLARE	신호탄	フレア	閃焰	闪焰
+voyage_token_rock_flint	Voyage token	FLINT	부싯돌	火打石	燧石	燧石
+voyage_token_debris_dust	Voyage token	DUST	먼지	ちり	塵埃	尘埃
+voyage_token_treasure_geode	Voyage token	GEODE	정동석	ジオード	晶洞	晶洞
+voyage_token_garden_seed	Voyage token	SEED	씨앗	たね	種子	种子
+voyage_token_garden_sprout	Voyage token	SPROUT	새싹	芽	嫩芽	嫩芽
+voyage_token_garden_sunflower	Voyage token	SUNFLOWER	해바라기	ひまわり	向日葵	向日葵
+voyage_token_astral_comet	Voyage token	COMET	혜성	彗星	彗星	彗星
+voyage_token_fire_keg	Voyage token	KEG	화약통	火薬樽	火藥桶	火药桶
+relic_maxed_label	Label for maxed relic	MAXED	최대치	最大値	已達上限	最大值
+multiplayer_status_play	Message in multiplayer menu	Please host or join a lobby to play.	플레이하려면 로비를 호스팅하거나 참가하세요.	プレイするにはロビーをホストするか参加してください。	請建立房間或加入房間以開始遊戲。	请创建或加入房间后开始游戏。
+multiplayer_status_hosting	Message in multiplayer menu	Now hosting. Please wait or invite an opponent.	호스팅 중입니다. 상대를 초대하거나 기다려 주세요.	ホストしています。相手を招待するか待機してください。	正在建立遊戲。請邀請對手或等待配對。	正在创建房间。请邀请对手或等待他人加入。
+multiplayer_status_quickmatch_failed	Message in multiplayer menu	Failed to find a host. Please wait or host yourself.	호스트를 찾을 수 없습니다. 기다리거나 직접 호스팅하세요.	ルームが見つかりません。待機するか自分でホストしてください。	找不到房間。請等待或自行建立房間。	未找到房主。请等待或亲自成创建房间。
+multiplayer_status_quickmatch_success	Message in multiplayer menu	Joined a host. Please wait for the match to start.	방에 참가했습니다. 경기 시작을 기다려 주세요.	ルームに参加しました。試合開始まで待機してください。	已加入房間。請等待比賽開始。	已加入房间。请等待比赛开始。
+multiplayer_status_disconnect	Message in multiplayer menu	Opponent has left the lobby.	상대가 로비를 떠났습니다.	相手がロビーから退場しました。	對手已離開房間。	对手已离开房间。
+multiplayer_status_ready	Message in multiplayer menu	An opponent has joined. Press START to begin the match.	상대가 참가했습니다. 시작을 눌러 경기를 시작하세요.	相手が参加しました。スタートを押すと試合を開始します。	對手已加入。按下開始以開始比賽。	对手已加入。按下开始开始比赛吧。
+options_resolution_label	Label to change resolutions	Resolution	해상도	解像度	解析度	分辨率
+tutorial_how_to_play	Label for tutorial pop-up	How to Play	게임 방법	遊び方	遊戲方法	游戏方法
+tutorial_basic_gameplay	Label for tutorial pop-up	Basic Gameplay	기본 플레이	基本プレイ	基本玩法	基本游戏
+tutorial_combine_planets	Header in tutorial pop-up	Combine Planets	행성을 합쳐요	惑星を重ねよう	合併行星	合并行星
+tutorial_desc_1_1	Description in tutorial pop-up	When two of the same planets combine, they level up into a higher-level planet. Refer to the image below to create bigger planets.	같은 행성이 2개 합쳐지면 다음 레벨의 행성으로 레벨업합니다. 아래 이미지를 참고해서 행성을 크게 만들어보세요.	同じ惑星を2つ重ねると、次のレベルの惑星にレベルアップします。 下の図を参照して惑星を大きくしていきましょう。	當2個相同行星合併時，會升級成下一等級的行星。 請參考下方圖示，讓行星變得越來越大。	2个相同的行星合并将升级为下一等级的行星。 请参考下方图片，培养更大的行星。
+tutorial_evolution_stages	Header in tutorial pop-up	Evolution Stages	진화의 단계	進化の段階	進化階段	进化阶段
+tutorial_desc_1_2	Description in tutorial pop-up	Pluto > Moon > Mercury > Mars > Venus > Earth > Star > Neptune > Uranus > Saturn > Jupiter	운석 > 달 > 수성 > 화성 > 금성 > 지구 > 앙별 > 해왕성 > 천왕성 > 토성 > 목성	隕石 → 月 → 水星 → 火星 → 金星 → 地球 → 星 → 海王星 → 天王星 → 土星 → 木星	隕石＞月球＞水星＞火星＞金星＞地球＞星星＞海王星＞天王星＞土星＞木星	陨石 > 月球 > 水星 > 火星 > 金星 > 地球 > 星球 > 海王星 > 天王星 > 土星 > 木星
+tutorial_big_bang	Header in tutorial pop-up	COUNTER ENEMY INTENT	적의 의도를 반격하세요	敵の意図をカウンター	反制敵人意圖	反制敌人意图
+tutorial_desc_2_1	Description in tutorial pop-up	Enemy intent reveals its target and release countdown. Make an explosive merge in the target to counter it. Counters and family transformations reduce Resolve; high-tier Astrals give slow fallback progress.	적의 의도는 대상과 남은 릴리스 수를 보여 줍니다. 대상 위치에서 폭발 합체로 반격하세요. 반격과 계열 변신은 결의를 낮추며, 높은 등급의 천체는 느린 보조 진척을 제공합니다.	敵の意図は対象と残りリリース数を表示します。対象で爆発マージしてカウンター。カウンターとファミリー変身でリゾルブを削り、高ティアのアストラルはゆっくり進行します。	敵人意圖會顯示目標與剩餘投放數。在目標處進行爆炸合併即可反制。反制與家族蛻變會削減決心，高階星體提供緩慢的保底進度。	敌人意图会显示目标与剩余投放数。在目标处进行爆炸合并即可反制。反制与家族蜕变会削减决心，高阶星体提供缓慢的保底进度。
+tutorial_defeat_monster	Header in tutorial pop-up	REDUCE RESOLVE	결의를 낮추세요	リゾルブを削ろう	削減決心	削减决心
+tutorial_desc_2_2	Description in tutorial pop-up	A Voyage has three Space encounters: normal, elite, and boss. Your board and deterministic bag persist between them. After normal and elite, choose one of two free bag rewards.	항해는 일반, 정예, 보스의 우주 전투 3개로 구성됩니다. 보드와 결정적 가방은 전투 사이에 유지됩니다. 일반과 정예 후 무료 가방 보상 2개 중 1개를 고르세요.	ボヤージュは宇宙の通常、エリート、ボスの3戦。盤面と決定論的バッグは維持されます。通常戦とエリート戦の後、2つの無料バッグ報酬から1つ選びます。	航行包含太空區域的普通、菁英與首領三場戰鬥。盤面與確定性袋子會持續保留。普通與菁英戰後，從兩個免費袋子獎勵中選一個。	航行包含太空区域的普通、精英与首领三场战斗。盘面与确定性袋子会持续保留。普通与精英战后，从两个免费袋子奖励中选一个。
+tutorial_desc_2_3	Description in tutorial pop-up	PRESSURE TYPE	압박 유형	圧力タイプ	壓力類型	压力类型
+tutorial_desc_2_4	Description in tutorial pop-up	RELEASES UNTIL INTENT	의도까지 남은 릴리스	意図までのリリース	意圖前剩餘投放	意图前剩余投放
+tutorial_desc_2_5	Description in tutorial pop-up	RESOLVE	결의	リゾルブ	決心	决心
+tutorial_obstacles	Header in tutorial pop-up	Obstacles	방해물	障害物	障礙物	障碍物
+tutorial_desc_3_1	Description in tutorial pop-up	Monsters generate obstacles at certain turns. Each stage features different effects. Most can be removed with solar energy, but not all of them.	몬스터가 일정 턴 마다 생성하는 방해물은 스테이지 마다 다른 효과가 있으며 이는 태양력으로 제거되지만 그렇지 않은 것도 있습니다.	モンスターが一定のターンごとに生成する障害物は ステージごとに異なる効果があり、 サンパワーで除去できるものと、できないものがあります。	怪物每隔一定回合生成的障礙物， 在每個關卡都有不同的效果。 有些可透過太陽之力清除，但有些則無法清除。	怪物每隔一定回合生成的障碍物 在每个关卡都具有不同的效果， 其中有一部分可以使用太阳能进行消除。
+anomaly_asteroid	Name of anomaly (obstacle)	Meteorite	운석	隕石	隕石	陨石
+anomaly_ice	Name of anomaly (obstacle)	Ice Orb	얼음구슬	氷のオーブ	冰球	冰球
+anomaly_dark	Name of anomaly (obstacle)	Dark Matter	암흑물질	暗黒物質	暗黑物質	暗物质
+anomaly_egg	Name of anomaly (obstacle)	Alien Egg	우주생물의 알	宇宙生物の卵	宇宙生物之卵	宇宙生物蛋
+anomaly_fish	Name of anomaly (obstacle)	Ancient Pufferfish	고대복어	古代フグ	古代河豚	远古河豚
+tutorial_collect_relics	Header in tutorial pop-up	Collect Relics	유물을 모아요	遺物を集めよう	收集遺物	收集遗物
+tutorial_desc_4_1	Description in tutorial pop-up	After clearing a stage, you can choose a relic. Relics grant abilities that help you progress through stages. If you're lucky, you might even get two at once?!	스테이지 클리어 마다 유물을 선택할 수 있습니다. 유물은 스테이지 진행에 도움을 주는 능력을 갖고 있습니다. 운이 좋다면 한번에 두 개를 얻을 수도?!	ステージをクリアするたびに遺物を選択できます。 遺物は、プレイに役立つ能力を宿しています。 運がよければ、一度に二つ手に入るかも!?	每次完成關卡都可選擇遺物。 遺物具有幫助關卡進行的能力。 如果運氣好的話，還可能一次獲得兩個？！	每次通过关卡时，可以选择遗物。 遗物拥有有助于关卡进行的能力。 运气好的话，说不定一次能获得两个哟？！
+tutorial_stardust	Header in tutorial pop-up	Stardust	별가루	星くず	星塵	星尘
+tutorial_desc_4_2	Description in tutorial pop-up	You earn Stardust after clearing any stage. Use Stardust to upgrade your relics! The amount of Stardust required increases with each upgrade level.	스테이지 클리어 시 별가루를 얻을 수 있습니다. 별가루를 모아 유물을 강화해보세요! 강화 레벨에 따라 필요한 별가루 갯수가 증가합니다.	ステージをクリアすると、星くずが手に入ります。 星くずを集めて遺物を強化しましょう！ 強化レベルに応じて必要な星くずの数が増加します。	完成所有關卡時，可獲得星塵。 透過收集星塵來強化遺物吧！ 所需的星塵數量會根據強化等級而增加。	通过所有关卡时，可以获得星尘。 收集星尘，强化遗物吧！ 根据强化等级，需要用到的星尘数量将会增加。
+tutorial_library	Label for tutorial pop-up	Constellation Library	별자리 도서관	星座の図書館	星座圖書館	星座图书馆
+tutorial_library_desc_1_1	Description in tutorial pop-up	A mysterious place where the knowledge of the universe is gathered, filled with countless books and incredible relics. Even more amazing: it’s all managed by one person.	우주의 지식이 모여있는 신비로운 곳으로 셀 수 없을 만큼 많은 책과 놀라운 유물들이 있는 곳입니다. 더 놀라운 건 이 거대한 곳을 혼자 관리한다는 거죠.	宇宙の知識が集まっている不思議な場所。 数えきれないほど大量の本と、素晴らしい遺物があります。 さらにすごいのは、この巨大な場所をたった一人が管理していることです。	這是匯集宇宙知識的神秘之地， 擁有數不盡的書籍和驚人的遺物。 更驚人的是，如此龐大的地方居然由一人獨自管理。	汇集宇宙知识的神秘之地， 拥有数不清的书籍和惊人遗物的地方。 更令人惊讶的是，这个巨大的地方竟然只有一个人独自管理。
+tutorial_girl_name	Header in tutorial pop-up	Nia the Library Scribe	도서관 서기 니아	図書館の書記ニア	圖書館書記妮亞	图书管书记妮雅
+tutorial_library_desc_1_2	Description in tutorial pop-up	The scribe who manages the massive library. She handles not only checkouts and returns but is also an expert in relic knowledge.  If you acquire a new relic, be sure to show it to Nia. She might help you uncover its hidden powers...?	거대한 도서관을 관리하는 서기로 대출 반납 기록은 물론, 유물에 대한 지식도 해박합니다.  새로운 유물을 획득했다면 니아에게 보여주세요. 숨겨진 유물의 힘을 찾을 수도...?	巨大な図書館を管理する書記。 貸出記録を把握しているだけでなく、遺物にも精通しています。  新しい遺物を獲得したらニアに見せてみましょう。 隠された遺物の力を発見できるかも…？	管理龐大圖書館的書記， 不僅負責書籍借還紀錄，對遺物的知識也很淵博。  如果獲得了新遺物，請拿給妮亞看看。 說不定能找到遺物潛藏的力量……？	管理巨大图书馆的书记， 不仅负责借阅归还的记录，还具有渊博的遗物知识。  如果获得了新遗物，记得拿给妮雅看看。 说不定能发现隐藏的遗物力量…？
+tutorial_library_relics	Label for tutorial pop-up	Relics	유물	遺物	遺物	遗物
+tutorial_library_desc_2_1	Description in tutorial pop-up	In Solo Play, in addition to clearing stages, clearing levels unlocks a random relic. Acquired relics will automatically apply their effects in the next Solo Play.	솔로플레이에서 스테이지 클리어 외에도 레벨을 클리어하면 임의의 유물 1개가 잠금해제 됩니다. 획득한 유물은 다음 솔로플레이에 자동으로 효과가 적용됩니다.	一人プレイでは、ステージクリア時のみならず レベルクリア時にも遺物1個のロックを解除できます。 獲得した遺物の効果は、次の一人プレイで自動的に適用されます。	在單人遊戲中除了完成關卡外， 完成等級後也會解鎖1個隨機遺物。 獲得的遺物會在下一次單人遊戲中自動生效。	在单人游戏中，除了通过关卡外， 通过一个等级也可以随机解锁1个遗物。 获得的遗物会在下次单人游戏中自动生效。
+tutorial_library_relics_levels	Label for tutorial pop-up	Relics Levels	Relics Levels	遺物のレベル	遺物等級	遗物等级
+tutorial_library_desc_2_2	Description in tutorial pop-up	You can upgrade relics using Stardust. The amount of Stardust required increases with each upgrade level. The maximum upgrade level is 5.	획득한 별가루로 유물을 업그레이드 할 수 있습니다. 강화 레벨에 따라 필요한 별가루 갯수가 증가합니다. 업그레이드 최대 레벨은 5입니다.	獲得した星くずで遺物をアップグレードできます。 強化レベルに応じて必要な星くずの数が増加します。 レベル5までアップグレードできます。	可使用獲得的星塵升級遺物。 所需的星塵數量會根據強化等級而增加。 升級的最高等級為5。	可以使用获得的星尘升级遗物。 根据强化等级，需要用到的星尘数量将会增加。 升级的最大等级为5级。
+tutorial_library_relics_reset	Label for tutorial pop-up	Reset Relics	유물 초기화	遺物のリセット	遺物重置	遗物初始化
+tutorial_library_desc_3_1	Description in tutorial pop-up	Want to enhance a different relic but out of Stardust? Try using the Reset Relics button. All relics will be reset, and all Stardust used for upgrades will be fully refunded. There’s no fee, so feel free to use it anytime!	다른 유물을 강화하고 싶은데 별가루가 없나요? 유물 초기화 버튼을 이용해보세요. 모든 유물이 초기화되며 강화에 사용한 별가루가 전부 돌아와요. 수수료도 없으니 맘 놓고 이용해주세요!	他の遺物を強化したいのに、星くずが足りませんか？ そんな時は、遺物リセットを押してみましょう。 すべての遺物が初期化され、強化に使用した星くずがすべて戻ってきます。 手数料は取りませんので、ガンガンお使いください！	想強化其他遺物但沒有星塵嗎？ 請使用遺物重置按鈕吧。 所有遺物將重置，並退還所有用於強化的星塵。 無需手續費，請放心使用！	想强化其他遗物，但没有星尘？ 试试遗物初始化按键吧。 所有遗物将被初始化，用于强化的所有星尘也将全数退还。 没有手续费，请放心使用！
+constellation_map_aries	Name of constellation display on map	Aries	양자리	おひつじ座	牡羊座	白羊座
+constellation_map_taurus	Name of constellation display on map	Taurus	황소자리	おうし座	金牛座	金牛座
+constellation_map_gemini	Name of constellation display on map	Gemini	쌍둥이자리	ふたご座	雙子座	双子座
+constellation_map_cancer	Name of constellation display on map	Cancer	게자리	かに座	巨蟹座	巨蟹座
+constellation_map_leo	Name of constellation display on map	Leo	사자자리	しし座	獅子座	狮子座
+constellation_map_virgo	Name of constellation display on map	Virgo	처녀자리	おとめ座	處女座	处女座
+constellation_map_libra	Name of constellation display on map	Libra	천칭자리	てんびん座	天秤座	天秤座
+constellation_map_scorpio	Name of constellation display on map	Scorpio	전갈자리	さそり座	天蠍座	天蝎座
+constellation_map_sagittarius	Name of constellation display on map	Sagittarius	사수자리	いて座	射手座	射手座
+constellation_map_capricorn	Name of constellation display on map	Capricorn	염소자리	やぎ座	摩羯座	摩羯座
+constellation_map_aquarius	Name of constellation display on map	Aquarius	물병자리	みずがめ座	水瓶座	水瓶座
+constellation_map_pisces	Name of constellation display on map	Pisces	물고기자리	うお座	雙魚座	双鱼座
+pause_exit_prompt_1	Warning text in menu to exit	Wait a moment!	잠시 기다려주세요!	しばしお待ちください！	請稍候！	请稍等！
+pause_exit_prompt_2	Warning text in menu to exit	Are you sure you want to return to the main menu? The stardust you collected and your progress will not be saved.	돌아가시겠습니까?	メインメニューに戻りますか？集めた星くずと進行状況は保存されませんのでご注意ください。	是否確定要返回？返回主選單可能會導致未儲存的進度消失。	是否返回？
+pause_exit_button_yes	Button to return to main menu	To Main Menu	메인 메뉴로	メインメニューへ	返回主選單	返回主菜单
+ui_generic_no	Generic UI text for no	No	아니요	いいえ	否	否
+game_ui_next	Text for Next planet	Next	다음	次へ	下一個	下一个
+astral_name_pluto	Name of astral (planet or other)	Pluto	명왕성	冥王星	冥王星	冥王星
+astral_name_moon	Name of astral (planet or other)	Moon	달	月	月球	月球
+astral_name_mercury	Name of astral (planet or other)	Mercury	수성	水星	水星	水星
+astral_name_mars	Name of astral (planet or other)	Mars	화성	火星	火星	火星
+astral_name_venus	Name of astral (planet or other)	Venus	금성	金星	金星	金星
+astral_name_earth	Name of astral (planet or other)	Earth	지구	地球	地球	地球
+astral_name_star	Name of astral (planet or other)	Star	별	星	星星	星球
+astral_name_neptune	Name of astral (planet or other)	Neptune	해왕성	海王星	海王星	海王星
+astral_name_uranus	Name of astral (planet or other)	Uranus	천황성	天王星	天王星	天王星
+astral_name_saturn	Name of astral (planet or other)	Saturn	토성	土星	土星	土星
+astral_name_jupiter	Name of astral (planet or other)	Jupiter	목성	木星	木星	木星
+game_ui_new_record	Text for New Record	NEW RECORD!	새로운 기록	新しい記録	新紀錄	新纪录
+ui_library_name	Text for library name	Zodiac Library	조디악의 서제	ゾディアックの書斎	黃道書齋	黄道书斋
+ui_help_text	Text for HELP (tutorial)	HELP	도움말	ヘルプ	幫助	帮助
+ui_luna_name	Name of Luna (librarian)	Luna	루나	ルナ	露娜	露娜
+tutorial_online_desc_1	Description in tutorial for online	Multiplayer - Online	친구랑하기 - 온라인	フレンドとプレイ - オンライン	好友同樂－線上	与友同乐 - 在线
+tutorial_online_desc_2	Description in tutorial for online	This is the mode where you travel and fight together with other travelers. Effects from your owned relics are not applied here.	다른 여행자들과 함께 여행하고 싸우는 모드입니다.	他の旅人たちと一緒に旅をして戦うモードです。	與其他旅行者一同旅行和戰鬥的模式。	与其他旅行者一起旅行、战斗的模式。
+tutorial_online_desc_3	Description in tutorial for online	Create Room	방 만들기	ルームを作成する	建立房間	创建房间
+tutorial_online_desc_4	Description in tutorial for online	The host creates a room. Invite another player with the generated 4-character code or the Steam invite function.	호스트가 방을 만듭니다. 생성된 4자리 코드나 Steam 초대 기능으로 다른 플레이어를 초대할 수 있습니다.	ホストがルームを作ります。生成された4文字のコードやSteamの招待機能で他のプレイヤーを招待できます。	由房主建立房間。可使用產生的 4 字元代碼或 Steam 邀請功能邀請其他玩家。	房主创建房间。可使用生成的 4 字符代码或 Steam 邀请功能邀请其他玩家。
+tutorial_online_desc_5	Description in tutorial for online	Join Room	방 참가하기	ルームに参加する	加入房間	加入房间
+tutorial_online_desc_6	Description in tutorial for online	Join a room with its 4-character code or an invitation from another player.	4자리 코드나 다른 플레이어의 초대로 방에 참가할 수 있습니다.	4文字のコードまたは他のプレイヤーからの招待でルームに参加できます。	可使用 4 字元代碼或其他玩家的邀請加入房間。	可使用 4 字符代码或其他玩家的邀请加入房间。
+tutorial_local_desc_1	Description in tutorial for local	Multiplayer - Local	친구랑하기 - 로컬	フレンドとプレイ - ローカル	好友同樂－本地	与友同乐 - 本地
+tutorial_local_desc_2	Description in tutorial for local	This is the mode where 1P and 2P battle each other. Relic effects are not applied.	1p와 2p가 서로 대결하는 모드입니다. 유물 효과는 적용되지 않습니다.	プレイヤー同士が一対一で対戦するモードです。遺物効果は適用されません。	1P與2P互相對決的模式。不適用遺物效果。	1P和2P相互对决的模式。遗物效果不生效。
+tutorial_versus_desc_1	Description in tutorial for versus	Multiplayer - Victory Protocol	친구랑하기 - 승리 프로토콜	フレンドとプレイ - 勝利プロトコル	好友同樂－勝利協議	与友同乐 - 胜利协议
+tutorial_versus_desc_2	Description in tutorial for versus	Overwhelm your opponent’s field until no actions remain. Solar-charged planets will crash into their domain as barriers. Harness the sun. Claim the stars. Dominate the void.	전투불능 상태가 되기전 까지 상대발 필드를 압도하세요. 태양을 충전하라	戦闘不能になる前に相手フィールドを圧倒しましょう。サンパワーをチャージせよ！	在陷入無法戰鬥的狀態前壓制對手場域。為太陽充能吧	压制对手的领域，直至陷入无法战斗状态。充能太阳吧
+arcade_ui_stage_info	Label for stage info in arcade menu	Stage info	스테이지 정보	ステージ情報	關卡資訊	关卡信息
+leaderboard_ui_rank	Label for rank on leaderboard	RANK	순위	順位	排名	名次
+leaderboard_ui_name	Label for name on leaderboard	NAME	이름	名前	名稱	名字
+lobby_online_label	Label for online in lobby menu	ONLINE	온라인	オンライン	線上	在线
+control_type_mouse	Name of control for in options menu	Mouse	마우스	マウス	滑鼠	鼠标
+control_type_keyboard	Name of control for in options menu	Keyboard	키보드	キーボード	鍵盤	键盘
+control_type_xbox	Name of control for in options menu	Xbox	Xbox	Xbox	Xbox	Xbox
+control_type_playstation	Name of control for in options menu	Playstation	플레이스테이션	PlayStation	PlayStation	PlayStation
+control_type_switch_joycon	Name of control for in options menu	Switch Joycon	스위치 조이콘	Switch Joy-Con	Switch Joy-Con	Switch Joy-Con
+control_type_switch_procon	Name of control for in options menu	Switch Procon	스위치 프로콘	Switch Proコントローラー	Switch Pro控制器	Switch Joy-Con
+options_label_settings	Label for button in options menu	Settings	환경설정	環境設定	環境設定	设置
+options_label_controls	Label for button in options menu	Controls	조작	操作	操作	操作
+title_classic_button	Button in title menu	CLASSIC	클래식	クラシック	經典模式	经典模式
+title_voyage_button	Button in title menu	VOYAGE	항해	航海	航行	航行
+title_singleplayer_button	Button in title menu	SINGLEPLAYER	싱글플레이	シングルプレイ	單人模式	单人模式
+multiplayer_status_enter_code	Message in multiplayer menu	Enter your friend's join code.	친구의 참가 코드를 입력하세요.	フレンドの参加コードを入力してください。	請輸入好友的加入代碼。	请输入好友的加入代码。
+multiplayer_status_invalid_code	Message in multiplayer menu	Invalid join code. Please check and try again.	참가 코드가 올바르지 않습니다. 확인 후 다시 시도하세요.	参加コードが無効です。確認して再試行してください。	加入代碼無效。請確認後再試一次。	加入代码无效。请确认后重试。
+multiplayer_status_joining	Message in multiplayer menu	Joining lobby...	로비에 참가하는 중...	ロビーに参加しています...	正在加入房間...	正在加入房间...
+multiplayer_status_join_timeout	Message in multiplayer menu	Couldn't reach that room. Please try again.	방에 연결하지 못했습니다. 다시 시도해 주세요.	ルームに接続できませんでした。もう一度お試しください。	無法連接該房間。請再試一次。	无法连接该房间。请重试。
+multiplayer_status_join_full	Message in multiplayer menu	That room is full.	방이 가득 찼습니다.	ルームが満員です。	該房間已滿。	该房间已满。
+multiplayer_status_join_failed	Message in multiplayer menu	Couldn't join that room. Please check the code and try again.	방에 참가하지 못했습니다. 코드를 확인하고 다시 시도하세요.	ルームに参加できませんでした。コードを確認して再試行してください。	無法加入該房間。請確認代碼後再試一次。	无法加入该房间。请确认代码后重试。
+multiplayer_status_code_copied	Message in multiplayer menu	Code copied to clipboard.	코드를 클립보드에 복사했습니다.	コードをクリップボードにコピーしました。	已複製代碼到剪貼簿。	已复制代码到剪贴板。
+multiplayer_join_button	Button in multiplayer menu	JOIN	참가	参加	加入	加入
+multiplayer_join_confirm_button	Button in multiplayer menu	CONNECT	연결	接続	連線	连接
+multiplayer_copy_button	Button to copy a lobby code	COPY	복사	コピー	複製	复制
+ui_cancel_button	Generic cancel button	CANCEL	취소	キャンセル	取消	取消
+ui_retry_button	Generic retry button	RETRY	다시 시도	再試行	重試	重试
+ui_exit_button	Generic exit button	EXIT	나가기	終了	離開	退出
+multiplayer_status_waiting_host	Guest lobby status	Waiting for the host to continue.	호스트가 계속하기를 기다리는 중입니다.	ホストが続行するのを待っています。	等待房主繼續。	正在等待房主继续。
+multiplayer_status_host_left	Guest lobby status when the host leaves	The host left the room.	호스트가 방을 나갔습니다.	ホストがルームを退出しました。	房主已離開房間。	房主已离开房间。
+multiplayer_status_loading_faceoff	Lobby transition status	Loading FaceOff...	대결 준비 화면을 불러오는 중...	対戦準備画面を読み込んでいます...	正在載入對戰準備畫面...	正在加载对战准备界面...
+faceoff_status_ready_online	Online FaceOff instruction	Press Drop to ready up.	드롭을 눌러 준비하세요.	ドロップを押して準備してください。	按下「投放」以準備。	按下“投放”准备。
+faceoff_status_ready_local	Local FaceOff instruction	Each player presses Drop to ready up.	각 플레이어는 드롭을 눌러 준비하세요.	各プレイヤーはドロップを押して準備してください。	每位玩家按下「投放」以準備。	每位玩家按下“投放”准备。
+faceoff_status_waiting_opponent	FaceOff waiting status	Waiting for your opponent to ready up.	상대가 준비하기를 기다리는 중입니다.	相手の準備を待っています。	等待對手準備。	正在等待对手准备。
+faceoff_status_launching	FaceOff launch-lock status	Starting the match...	게임을 시작하는 중입니다...	ゲームを開始しています...	正在開始遊戲...	正在开始游戏...
+faceoff_status_launch_timeout	FaceOff launch timeout	The match could not start. Return to the lobby and try again.	게임을 시작하지 못했습니다. 로비로 돌아가 다시 시도하세요.	ゲームを開始できませんでした。ロビーに戻って再試行してください。	無法開始遊戲。請返回房間再試一次。	无法开始游戏。请返回房间重试。
+faceoff_status_opponent_left	FaceOff opponent-left status	Your opponent left the FaceOff.	상대가 대결 준비 화면을 나갔습니다.	相手が対戦準備画面を退出しました。	對手已離開對戰準備畫面。	对手已离开对战准备界面。
+faceoff_status_host_left	FaceOff host-left status	The host left the FaceOff.	호스트가 대결 준비 화면을 나갔습니다.	ホストが対戦準備画面を退出しました。	房主已離開對戰準備畫面。	房主已离开对战准备界面。
+modehub_local_desc	Mode Hub Local card description [MT]	Two players, one screen. Grab a friend on the couch.	두 명이 한 화면에서. 소파에서 친구와 함께하세요.	2人で1つの画面。ソファで友だちと遊ぼう。	兩人共用一個畫面，找朋友一起坐上沙發吧。	两人共用一个画面，找朋友一起坐上沙发吧。
+modehub_local_foot	Mode Hub Local card footer [MT]	2P, same screen	2P, 같은 화면	2P・同じ画面	2P，同一畫面	2P，同一画面
+modehub_online_desc	Mode Hub Online card description [MT]	Battle a friend over Steam. Invite or join with a code.	Steam으로 친구와 대결하세요. 초대하거나 코드로 참가하세요.	Steamで友だちと対戦。招待するか、コードで参加しよう。	透過 Steam 與朋友對戰，邀請好友或輸入代碼加入。	通过 Steam 与朋友对战，邀请好友或输入代码加入。
+modehub_online_foot	Mode Hub Online card footer [MT]	2P, invite or code	2P, 초대 또는 코드	2P・招待またはコード	2P，邀請或代碼	2P，邀请或代码
+modehub_coop_soon	Mode Hub Coop stub status [MT]	Coming later	추후 공개	近日公開	敬請期待	敬请期待
+ui_nav_legend_choose	Input legend for card select screens [MT]	Left / Right: choose   Confirm: select   Cancel: back	좌 / 우: 고르기   확인: 선택   취소: 뒤로	左 / 右: えらぶ   決定: 選択   キャンセル: 戻る	左 / 右：選擇   確認：選定   取消：返回	左 / 右：选择   确认：选定   取消：返回
+faceoff_player1	FaceOff Player 1 nameplate [MT]	PLAYER 1	플레이어 1	プレイヤー1	玩家 1	玩家 1
+faceoff_player2	FaceOff Player 2 nameplate [MT]	PLAYER 2	플레이어 2	プレイヤー2	玩家 2	玩家 2
+faceoff_ready_banner	FaceOff ready banner on a player half [MT]	READY	준비 완료	準備OK	準備完成	准备完成
+faceoff_chip_ready	FaceOff per-player ready prompt chip [MT]	Press DROP to ready	드롭을 눌러 준비	ドロップで準備	按「投放」準備	按“投放”准备
+faceoff_leave_title	FaceOff leave confirmation title [MT]	Leave the face-off?	대결 준비 화면을 나갈까요?	対戦準備画面を退出しますか？	要離開對戰準備畫面嗎？	要离开对战准备界面吗？
+faceoff_leave_yes	FaceOff leave confirmation Yes button [MT]	Yes, leave	네, 나갈게요	はい、退出する	是，離開	是，离开
+faceoff_host_badge	FaceOff host badge, online only [MT]	HOST	호스트	ホスト	房主	房主
+lobby_idle_create_title	Lobby idle Create card title [MT]	Create a room	방 만들기	ルームを作る	建立房間	创建房间
+lobby_idle_create_desc	Lobby idle Create card description [MT]	Get a code your friend can join with, or invite them on Steam.	친구가 참가할 코드를 받거나 Steam으로 초대하세요.	フレンドが参加できるコードを発行するか、Steamで招待しよう。	取得好友可加入的代碼，或透過 Steam 邀請。	获取好友可加入的代码，或通过 Steam 邀请。
+lobby_idle_join_title	Lobby idle Join card title [MT]	Join a room	방 참가하기	ルームに参加	加入房間	加入房间
+lobby_idle_join_desc	Lobby idle Join card description [MT]	Enter the code your friend shared with you.	친구가 알려 준 코드를 입력하세요.	フレンドから届いたコードを入力しよう。	輸入好友分享給你的代碼。	输入好友分享给你的代码。
+lobby_room_code_caption	Lobby hosting caption above the room code [MT]	ROOM CODE	방 코드	ルームコード	房間代碼	房间代码
+lobby_room_code_share	Lobby hosting hint under the room code [MT]	Share it. Your friend joins with this.	친구에게 공유하세요. 이 코드로 참가합니다.	フレンドに伝えよう。このコードで参加できます。	分享給好友，對方用這個代碼加入。	分享给好友，对方用这个代码加入。
+lobby_code_hint	Lobby code entry hint under the cells [MT]	4 characters, letters and numbers	4자리, 영문자와 숫자	4文字・英字と数字	4 個字元，英文字母與數字	4 个字符，英文字母和数字
+lobby_continue_button	Lobby host Continue button (to FaceOff) [MT]	CONTINUE TO FACE-OFF	대결 준비로 계속	対戦準備へ進む	前往對戰準備	前往对战准备
+singleplayer_header	Singleplayer hub header chip [MT]	CHOOSE A JOURNEY	여정을 고르세요	旅を選ぼう	選擇旅程	选择旅程
+singleplayer_classic_desc	Singleplayer hub Classic card description [MT]	Endless score chase. Build Solar Fever. Climb the rank rope.	끝없는 점수 도전. 솔라 피버를 모으고 순위 사다리를 오르세요.	終わりなきスコアアタック。ソーラーフィーバーをためて、ランクを登ろう。	無盡的分數挑戰。累積太陽狂熱，攀登排名階梯。	无尽的分数挑战。积累太阳狂热，攀登排名阶梯。
+singleplayer_voyage_desc	Singleplayer hub Voyage card description [MT]	Three Space encounters. Persistent bag and board. Defeat Resolve.	우주 전투 3번. 가방과 보드는 계속 유지. 결의를 꺾으세요.	宇宙での3つの戦闘。バッグと盤面は持ち越し。リゾルブを削り切ろう。	三場太空戰鬥。袋子與盤面持續保留。擊潰決心。	三场太空战斗。袋子与盘面持续保留。击溃决心。
+faceoff_go_seal	FaceOff launch seal when both players are ready [MT]	GO!	시작!	ゴー！	開始！	开始！
+pause_exit_title_button	Pause menu button that opens the exit confirmation [MT]	EXIT TO TITLE	타이틀로 나가기	タイトルへ戻る	返回標題	返回标题
+pause_exit_confirm_title	Pause exit confirmation header [MT]	Exit to title?	타이틀로 나갈까요?	タイトルへ戻りますか？	要返回標題嗎？	要返回标题吗？
+pause_exit_confirm_detail	Pause exit confirmation detail [MT]	This run ends here.	이번 플레이는 여기서 끝납니다.	このプレイはここで終了します。	本次遊玩將在此結束。	本次游玩将在此结束。
+pause_online_continues	Online pause notice: the match keeps running [MT]	Match continues online	온라인 대전은 계속 진행됩니다	オンライン対戦は続いています	線上對戰仍在進行	在线对战仍在进行
+pause_legend	Input legend on the pause menu [MT]	Up / Down: choose   Confirm: select   Cancel: resume	위 / 아래: 고르기   확인: 선택   취소: 계속하기	上 / 下: えらぶ   決定: 選択   キャンセル: 再開	上 / 下：選擇   確認：選定   取消：繼續	上 / 下：选择   确认：选定   取消：继续
+pause_resume_hint	Small caption on the pause Resume button [MT]	wake everyone up	모두 깨우기	みんなを起こす	叫醒大家	叫醒大家
+pause_exit_hint	Small caption on the pause Exit to title button [MT]	abandons the run	이번 플레이 포기	プレイを中断	放棄本次遊玩	放弃本次游玩
+results_title	Classic results postcard title [MT]	RESULTS	결과	結果	結果	结果
+results_row_level	Classic results row: level (environment) reached [MT]	LEVEL	레벨	レベル	等級	等级
+results_row_merges	Classic results row: merges this run [MT]	MERGES	합체	合体	合併	合并
+results_row_duration	Classic results row: run duration (m:ss) [MT]	TIME	시간	タイム	時間	时间
+results_row_fill	Classic results row: highest board fill in percent [MT]	MAX FILL	최대 높이	最大の高さ	最高堆疊	最高堆叠
+results_row_combo	Classic results row: highest combo [MT]	MAX COMBO	최대 콤보	最大コンボ	最高連擊	最高连击
+results_row_fever	Classic results row: Solar Fever uses [MT]	FEVER	피버	フィーバー	狂熱	狂热
+results_row_reason	Classic results row: why the run ended [MT]	LOST BY	패배 원인	敗因	落敗原因	失败原因
+results_reason_overflow	Classic results loss reason: the board overflowed [MT]	Overflow	넘침	あふれた	溢出	溢出
+results_continue	Classic results legend: any key continues [MT]	Press any key	아무 키나 누르세요	いずれかのキーを押してください	按任意鍵	按任意键
+results_feat_perfect_orbit	Classic results feat stamp: pile at or under 25% within 1.5 s of a merge into Earth or larger [MT]	Perfect Orbit	완벽한 궤도	完璧な軌道	完美軌道	完美轨道
+results_feat_clutch	Classic results feat stamp: a merge while the board is at least 90% full [MT]	Clutch	기사회생	土壇場	絕處逢生	绝处逢生
+side_list_you	Classic side leaderboard: label on the player's own row, shown before the Steam name [MT: verify]	YOU	나	あなた	你	你
+jelly_item_prompt	Jelly mode item choice header [MT] [ko reviewed]	CHOOSE AN ITEM	아이템 선택	アイテムを選択してください。	請選擇道具。	请选择道具。
+jelly_item_name_ember_heart	Jelly mode item name [MT] [ko reviewed]	Ember Heart	불씨 심장	火種の心臓	火種之心	火种之心
+jelly_item_desc_ember_heart	Jelly mode item description: every fire's fuse lasts 1 more drop per level [MT] [ko reviewed]	Fires burn 1 drop longer before they blow.	불타는 행성이 터지기 전에 1드롭 더 버텨요.	燃えている惑星が、爆発するまでドロップ1回分長く持ちこたえます。	燃燒的行星在爆炸前可多撐1次投放。	燃烧的行星在爆炸前可多撑1次投放。
+jelly_item_name_solar_bellows	Jelly mode item name [MT] [ko reviewed]	Solar Bellows	태양 풀무	太陽のふいご	太陽風箱	太阳风箱
+jelly_item_desc_solar_bellows	Jelly mode item description: the sun (fireball meter) needs 2 fewer merges per level [MT] [ko reviewed]	The sun needs 2 fewer merges to fill.	태양을 채우는 데 필요한 합체가 2번 줄어요.	太陽を満たすのに必要な合体が2回減ります。	填滿太陽所需的合併次數減少2次。	填满太阳所需的合并次数减少2次。
+jelly_item_name_nova_core	Jelly mode item name [MT] [ko reviewed]	Nova Core	노바 코어	ノヴァコア	新星核心	新星核心
+jelly_item_desc_nova_core	Jelly mode item description: per level, burnout blasts get +20% reach and push and +1 score multiplier [MT] [ko reviewed]	Blasts are 20% bigger and stronger, and their multiplier goes up by 1.	폭발 범위와 위력이 20% 커지고, 폭발 배율이 1 올라가요.	爆発の範囲と威力が20%上がり、爆発の倍率が1上がります。	爆炸範圍與威力提升20%，爆炸倍率+1。	爆炸范围与威力提升20%，爆炸倍率+1。
+jelly_item_name_wildfire_charm	Jelly mode item name [MT] [ko reviewed]	Wildfire Charm	들불 부적	野火のお守り	野火護符	野火护符
+jelly_item_desc_wildfire_charm	Jelly mode item description: a burnout blast sets 1 more neighbour burning per level [MT] [ko reviewed]	Each blast sets 1 more nearby planet on fire.	폭발이 주변 행성 1개에 불을 더 붙여요.	爆発のたびに、近くの惑星にもう1つ火が燃え移ります。	每次爆炸會多點燃1顆附近的行星。	每次爆炸会多点燃1颗附近的行星。
+jelly_item_name_jelly_tonic	Jelly mode item name [MT] [ko reviewed]	Jelly Tonic	젤리 토닉	ゼリートニック	果凍補劑	果冻补剂
+jelly_item_desc_jelly_tonic	Jelly mode item description: planets 20% softer per level [MT] [ko reviewed]	Planets get 20% squishier, so the pile packs lower.	행성이 20% 더 말랑해져서 더 낮게 쌓여요.	惑星が20%やわらかくなり、山が低くまとまります。	行星變軟20%，堆得更低。	行星变软20%，堆得更低。
+jelly_item_name_comet_tail	Jelly mode item name [MT] [ko reviewed]	Comet Tail	혜성 꼬리	彗星の尾	彗星之尾	彗星之尾
+jelly_item_desc_comet_tail	Jelly mode item description: per level, combo window +1 s and combo bonus +10% per step [MT] [ko reviewed]	Combos last 1 second longer, and each combo step adds 10% more score.	콤보가 1초 더 이어지고, 콤보 단계마다 점수가 10% 더 붙어요.	コンボが1秒長く続き、コンボ1段ごとのスコアが10%増えます。	連擊多持續1秒，每段連擊的加分再提升10%。	连击多持续1秒，每段连击的加分再提升10%。
+jelly_item_name_stardust_magnet	Jelly mode item name [MT] [ko reviewed]	Stardust Magnet	별가루 자석	星屑マグネット	星塵磁鐵	星尘磁铁
+jelly_item_desc_stardust_magnet	Jelly mode item description: planets of the same kind close together pull toward each other, stronger per level [MT] [ko reviewed]	Matching planets near each other pull together.	가까이 있는 같은 행성끼리 서로 끌어당겨요.	近くにある同じ惑星どうしが引き寄せ合います。	相近的同種行星會互相吸引。	相近的同种行星会互相吸引。
+jelly_item_name_moon_pearl	Jelly mode item name [MT] [ko reviewed]	Moon Pearl	달 진주	月の真珠	月之珍珠	月之珍珠
+jelly_item_desc_moon_pearl	Jelly mode item description: the forecast shows 1 more planet per level [MT] [ko reviewed]	Shows 1 more upcoming planet.	다음 행성을 1개 더 미리 보여 줘요.	次に来る惑星をもう1つ表示します。	多顯示1顆即將出現的行星。	多显示1颗即将出现的行星。
+jelly_item_name_feather_halo	Jelly mode item name [MT] [ko reviewed]	Feather Halo	깃털 고리	羽の光輪	羽之光環	羽之光环
+jelly_item_desc_feather_halo	Jelly mode item description: the lose line's grace time +1 s per level [MT] [ko reviewed]	Planets can stay over the line 1 second longer before the run ends.	행성이 위험선을 넘어도 1초 더 버틸 수 있어요.	惑星がラインを越えたまま、1秒長く耐えられます。	行星越過界線後，可以多撐1秒。	行星越过界线后，可以多撑1秒。
+jelly_item_name_phoenix_feather	Jelly mode item name [MT] [ko reviewed]	Phoenix Feather	불사조 깃털	不死鳥の羽	不死鳥之羽	不死鸟之羽
+jelly_item_desc_phoenix_feather	Jelly mode item description: once per run, the planets near the lose line burn away instead of the run ending [MT] [ko reviewed]	Once per run, instead of losing, the top of the pile burns away.	한 판에 한 번, 게임 오버 대신 쌓인 행성의 윗부분이 불타 사라져요.	1回のプレイで1度だけ、ゲームオーバーの代わりに山の上の方が燃え尽きます。	每局限一次，即將落敗時改為燒掉堆疊頂端的行星。	每局限一次，即将失败时改为烧掉堆叠顶端的行星。
+jelly_results_row_blasts	Jelly mode results row: burning planets that blew up this run [MT] [ko reviewed]	BLASTS	폭발	爆発	爆炸	爆炸
+jelly_stage_label	Jelly Battle: label before the stage number (stage block, banner, results row) [MT] [ko reviewed]	STAGE	스테이지	ステージ	關卡	关卡
+jelly_banner_boss	Jelly Battle: banner when a boss enemy walks in [MT] [ko reviewed]	BOSS!	보스!	ボス！	頭目！	头目！
+jelly_results_row_defeated	Jelly Battle results row: enemies beaten this run [MT] [ko reviewed]	DEFEATED	처치한 적	撃破数	擊敗數	击败数
+jelly_stardust_label	Jelly results: the Stardust (permanent currency) the run earned [MT] [ko reviewed]	STARDUST	별가루	スターダスト	星塵	星尘
+jelly_results_part_score	Jelly results Stardust breakdown: the part paid for the score [MT] [ko reviewed]	Score	점수	スコア	分數	分数
+jelly_results_part_planet	Jelly results Stardust breakdown: the part paid for the biggest planet made (Endless) [MT] [ko reviewed]	Best planet	최고 행성	最大の惑星	最大行星	最大行星
+jelly_results_part_enemies	Jelly results Stardust breakdown: the part paid for the enemies beaten (Battle) [MT] [ko reviewed]	Enemies	적 처치	撃破	擊敗	击败
+jelly_results_part_bonus	Jelly results Stardust breakdown: the upgrade bonus in percent [MT] [ko reviewed]	Bonus	보너스	ボーナス	加成	加成
+jelly_hub_battle	Jelly hub menu button: start a Battle run [MT] [ko reviewed]	BATTLE	배틀	バトル	戰鬥	战斗
+jelly_hub_battle_hint	Jelly hub: small caption on the Battle button [MT] [ko reviewed]	enemy after enemy	적을 차례로 물리쳐요	敵を次々に倒そう	接連擊敗敵人	接连击败敌人
+jelly_hub_endless	Jelly hub menu button: start an Endless run [MT] [ko reviewed]	ENDLESS	엔드리스	エンドレス	無盡模式	无尽模式
+jelly_hub_endless_hint	Jelly hub: small caption on the Endless button [MT] [ko reviewed]	chase a high score	최고 점수에 도전해요	ハイスコアを目指そう	挑戰最高分	挑战最高分
+jelly_hub_upgrades	Jelly hub menu button and upgrade panel title [MT] [ko reviewed]	UPGRADES	업그레이드	アップグレード	升級	升级
+jelly_hub_upgrades_hint	Jelly hub: small caption on the Upgrades button [MT] [ko reviewed]	spend your Stardust	별가루로 강해져요	スターダストで強くなろう	用星塵變強	用星尘变强
+jelly_hub_records	Jelly hub: title of the records card [MT] [ko reviewed]	RECORDS	기록	記録	紀錄	纪录
+jelly_hub_best_stage	Jelly hub records: highest Battle stage reached [MT] [ko reviewed]	BEST STAGE	최고 스테이지	最高ステージ	最高關卡	最高关卡
+jelly_hub_best_score	Jelly hub records: best score [MT] [ko reviewed]	BEST SCORE	최고 점수	ベストスコア	最高分數	最高分数
+jelly_hub_runs	Jelly hub records: runs played [MT] [ko reviewed]	RUNS PLAYED	플레이 횟수	プレイ回数	遊玩次數	游玩次数
+jelly_hub_legend	Jelly hub: input legend at the bottom of the menu [MT] [ko reviewed]	Up / Down: choose   Confirm: select	위 / 아래: 고르기   확인: 선택	上 / 下: えらぶ   決定: 選択	上 / 下：選擇   確認：選定	上 / 下：选择   确认：选定
+jelly_exit_hub_button	Jelly pause menu button: leave the run for the hub menu [MT] [ko reviewed]	EXIT TO MENU	메뉴로 나가기	メニューへ戻る	返回選單	返回菜单
+jelly_results_hub_button	Jelly results button: back to the hub menu [MT] [ko reviewed]	MENU	메뉴	メニュー	選單	菜单
+jelly_branch_fire	Jelly upgrade tree: the Fire branch (column title) [MT] [ko reviewed]	FIRE	불꽃	ほのお	火焰	火焰
+jelly_branch_jelly	Jelly upgrade tree: the Jelly branch (column title) [MT] [ko reviewed]	JELLY	젤리	ゼリー	果凍	果冻
+jelly_branch_fortune	Jelly upgrade tree: the Fortune branch (column title) [MT] [ko reviewed]	FORTUNE	행운	幸運	幸運	幸运
+jelly_branch_battle	Jelly upgrade tree: the Battle branch (column title) [MT] [ko reviewed]	BATTLE	배틀	バトル	戰鬥	战斗
+jelly_upgrade_level	Jelly upgrade detail: level bought / last level [MT] [ko reviewed]	LEVEL {0}/{1}	레벨 {0}/{1}	レベル {0}/{1}	等級 {0}/{1}	等级 {0}/{1}
+jelly_upgrade_now	Jelly upgrade detail: label before the current effect [MT] [ko reviewed]	NOW	현재	いま	目前	目前
+jelly_upgrade_next	Jelly upgrade detail: label before the next level's effect [MT] [ko reviewed]	NEXT	다음	つぎ	下一級	下一级
+jelly_upgrade_none	Jelly upgrade detail: current effect of an upgrade not bought yet [MT] [ko reviewed]	not learned yet	아직 구매하지 않았어요	まだ覚えていない	尚未習得	尚未习得
+jelly_upgrade_max	Jelly upgrade: shown instead of the cost once every level is bought [MT] [ko reviewed]	MAX	MAX	MAX	MAX	MAX
+jelly_upgrade_needs	Jelly upgrade detail: a locked node's requirement ({0} = parent name, {1} = level) [MT] [ko reviewed]	Needs {0} level {1}	{0} {1}레벨 필요	{0} レベル{1}が必要	需要{0}達到等級{1}	需要{0}达到等级{1}
+jelly_upgrade_req	Jelly upgrade node: short requirement under a locked node, next to the parent's icon [MT] [ko reviewed]	Lv {0}	Lv {0}	Lv {0}	Lv {0}	Lv {0}
+jelly_upgrade_poor	Jelly upgrade detail: the wallet does not cover the next level [MT] [ko reviewed]	Not enough Stardust	별가루가 부족해요	スターダストが足りません	星塵不足	星尘不足
+jelly_upgrade_legend	Jelly upgrade panel: input legend [MT] [ko reviewed]	Confirm: buy   Cancel: back	확인: 구매   취소: 뒤로	決定: 購入   キャンセル: 戻る	確認：購買   取消：返回	确认：购买   取消：返回
+jelly_upgrade_name_sun_kindling	Jelly upgrade name [MT] [ko reviewed]	Sun Kindling	태양 불씨	太陽の火種	太陽火種	太阳火种
+jelly_upgrade_desc_sun_kindling	Jelly upgrade description: Sun Kindling [MT] [ko reviewed]	Every merge warms the sun a little more, so your fireball is ready sooner.	합체할 때마다 태양이 더 달아올라서 파이어볼이 더 빨리 준비돼요.	合体するたびに太陽が早く温まり、火の玉を早く使えます。	每次合併都讓太陽更快升溫，火球更早準備好。	每次合并都让太阳更快升温，火球更早准备好。
+jelly_upgrade_effect_sun_kindling	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Merges to fill the sun: -{0}	태양에 필요한 합체: -{0}	太陽に必要な合体: -{0}	填滿太陽所需合併：-{0}	填满太阳所需合并：-{0}
+jelly_upgrade_name_long_fuse	Jelly upgrade name [MT] [ko reviewed]	Long Fuse	긴 도화선	長い導火線	長導火線	长导火线
+jelly_upgrade_desc_long_fuse	Jelly upgrade description: Long Fuse [MT] [ko reviewed]	Burning planets hold out longer before they blow.	불타는 행성이 터지기 전까지 더 오래 버텨요.	燃えている惑星が、爆発するまで長く持ちこたえます。	燃燒的行星在爆炸前撐得更久。	燃烧的行星在爆炸前撑得更久。
+jelly_upgrade_effect_long_fuse	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Drops a fire lasts: +{0}	불이 버티는 드롭: +{0}	炎が持つドロップ: +{0}	火焰持續投放：+{0}	火焰持续投放：+{0}
+jelly_upgrade_name_hotter_embers	Jelly upgrade name [MT] [ko reviewed]	Hotter Embers	더 뜨거운 불씨	熱い残り火	更熱的餘燼	更热的余烬
+jelly_upgrade_desc_hotter_embers	Jelly upgrade description: Hotter Embers [MT] [ko reviewed]	Fire chains can climb to a higher multiplier.	불꽃 연쇄의 배율이 더 높이 올라가요.	炎の連鎖で、より高い倍率まで上がります。	火焰連鎖的倍率可以升得更高。	火焰连锁的倍率可以升得更高。
+jelly_upgrade_effect_hotter_embers	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Fire multiplier cap: +{0}	불꽃 배율 상한: +{0}	炎の倍率上限: +{0}	火焰倍率上限：+{0}	火焰倍率上限：+{0}
+jelly_upgrade_name_supernova	Jelly upgrade name [MT] [ko reviewed]	Supernova	초신성	超新星	超新星	超新星
+jelly_upgrade_desc_supernova	Jelly upgrade description: Supernova [MT] [ko reviewed]	Burnout blasts reach further and hit enemies harder.	폭발이 더 멀리 퍼지고, 적에게 더 큰 피해를 줘요.	燃え尽きた爆発がより遠くまで届き、敵に大きなダメージを与えます。	燃盡的爆炸範圍更廣，對敵人的傷害更高。	燃尽的爆炸范围更广，对敌人的伤害更高。
+jelly_upgrade_effect_supernova	Jelly upgrade effect line ({0}, {1} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Blast reach +{0}%, damage +{1}%	폭발 범위 +{0}%, 피해 +{1}%	爆発範囲 +{0}%、ダメージ +{1}%	爆炸範圍 +{0}%，傷害 +{1}%	爆炸范围 +{0}%，伤害 +{1}%
+jelly_upgrade_name_squish	Jelly upgrade name [MT] [ko reviewed]	Squish	말랑말랑	ぷにぷに	軟綿綿	软绵绵
+jelly_upgrade_desc_squish	Jelly upgrade description: Squish [MT] [ko reviewed]	Every planet gets softer and squishier, so the pile settles lower.	모든 행성이 더 말랑해져서 더 낮게 쌓여요.	すべての惑星がやわらかくなり、山が低く収まります。	所有行星變得更柔軟，堆得更低。	所有行星变得更柔软，堆得更低。
+jelly_upgrade_effect_squish	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Planet softness: +{0}%	행성 말랑함: +{0}%	惑星のやわらかさ: +{0}%	行星柔軟度：+{0}%	行星柔软度：+{0}%
+jelly_upgrade_name_star_sight	Jelly upgrade name [MT] [ko reviewed]	Star Sight	별의 눈	星の眼	星之眼	星之眼
+jelly_upgrade_desc_star_sight	Jelly upgrade description: Star Sight [MT] [ko reviewed]	See more of the planets that are coming.	다음 행성을 더 많이 미리 볼 수 있어요.	これから来る惑星を、もっと先まで見られます。	可以看到更多即將出現的行星。	可以看到更多即将出现的行星。
+jelly_upgrade_effect_star_sight	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Upcoming planets shown: +{0}	다음 행성 표시: +{0}	先に見える惑星: +{0}	預覽行星：+{0}	预览行星：+{0}
+jelly_upgrade_name_soft_landing	Jelly upgrade name [MT] [ko reviewed]	Soft Landing	사뿐 착지	ふんわり着地	輕柔著陸	轻柔着陆
+jelly_upgrade_desc_soft_landing	Jelly upgrade description: Soft Landing [MT] [ko reviewed]	Planets may stay over the line a little longer before the run ends.	행성이 위험선을 넘어도 조금 더 버틸 수 있어요.	惑星がラインを越えても、終了まで少し長く待ってくれます。	行星越線後，要再等久一點才會結束。	行星越线后，要再等久一点才会结束。
+jelly_upgrade_effect_soft_landing	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Lose line grace: +{0} s	위험선 유예: +{0}초	ラインの猶予: +{0}秒	越線寬限：+{0}秒	越线宽限：+{0}秒
+jelly_upgrade_name_small_start	Jelly upgrade name [MT] [ko reviewed]	Small Start	작은 시작	小さな始まり	小小開始	小小开始
+jelly_upgrade_desc_small_start	Jelly upgrade description: Small Start [MT] [ko reviewed]	The cat stops dropping the biggest of its planets.	고양이가 가장 큰 행성은 더 이상 떨어뜨리지 않아요.	猫がいちばん大きな惑星を落とさなくなります。	貓咪不再丟下最大的那種行星。	猫咪不再丢下最大的那种行星。
+jelly_upgrade_effect_small_start	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Kinds of planets dropped: {0}	나오는 행성 종류: {0}	落ちてくる惑星の種類: {0}	掉落行星種類：{0}	掉落行星种类：{0}
+jelly_upgrade_name_stardust_sense	Jelly upgrade name [MT] [ko reviewed]	Stardust Sense	별가루 감각	スターダスト感知	星塵感知	星尘感知
+jelly_upgrade_desc_stardust_sense	Jelly upgrade description: Stardust Sense [MT] [ko reviewed]	Every run pays more Stardust.	매 판 별가루를 더 많이 받아요.	毎回のプレイでもらえるスターダストが増えます。	每局獲得更多星塵。	每局获得更多星尘。
+jelly_upgrade_effect_stardust_sense	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Stardust: +{0}%	별가루: +{0}%	スターダスト: +{0}%	星塵：+{0}%	星尘：+{0}%
+jelly_upgrade_name_score_glow	Jelly upgrade name [MT] [ko reviewed]	Score Glow	반짝 점수	スコアの輝き	分數光芒	分数光芒
+jelly_upgrade_desc_score_glow	Jelly upgrade description: Score Glow [MT] [ko reviewed]	Every merge scores more.	모든 합체의 점수가 올라가요.	すべての合体のスコアが上がります。	每次合併得分更多。	每次合并得分更多。
+jelly_upgrade_effect_score_glow	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Score: +{0}%	점수: +{0}%	スコア: +{0}%	分數：+{0}%	分数：+{0}%
+jelly_upgrade_name_fourth_card	Jelly upgrade name [MT] [ko reviewed]	Fourth Card	네 번째 카드	4枚目のカード	第四張卡	第四张卡
+jelly_upgrade_desc_fourth_card	Jelly upgrade description: Fourth Card [MT] [ko reviewed]	Item offers show a fourth card.	아이템을 고를 때 카드가 한 장 더 나와요.	アイテムを選ぶとき、カードが1枚増えます。	選擇道具時多出一張卡。	选择道具时多出一张卡。
+jelly_upgrade_effect_fourth_card	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Cards per offer: {0}	아이템 카드: {0}장	アイテムカード: {0}枚	道具卡：{0}張	道具卡：{0}张
+jelly_upgrade_name_head_start	Jelly upgrade name [MT] [ko reviewed]	Head Start	한발 앞서	先手スタート	搶先起步	抢先起步
+jelly_upgrade_desc_head_start	Jelly upgrade description: Head Start [MT] [ko reviewed]	Start every run with random items.	매 판 무작위 아이템을 들고 시작해요.	毎回、ランダムなアイテムを持ってスタートします。	每局開始時獲得隨機道具。	每局开始时获得随机道具。
+jelly_upgrade_effect_head_start	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Random items at the start: {0}	시작 아이템: {0}개	開始時のアイテム: {0}個	開局道具：{0}個	开局道具：{0}个
+jelly_upgrade_name_sharp_stars	Jelly upgrade name [MT] [ko reviewed]	Sharp Stars	뾰족한 별	鋭い星	銳利之星	锐利之星
+jelly_upgrade_desc_sharp_stars	Jelly upgrade description: Sharp Stars [MT] [ko reviewed]	Every hit on an enemy does more damage.	적에게 주는 모든 피해가 커져요.	敵へのすべての攻撃のダメージが上がります。	對敵人的每次攻擊傷害更高。	对敌人的每次攻击伤害更高。
+jelly_upgrade_effect_sharp_stars	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Damage: +{0}%	피해: +{0}%	ダメージ: +{0}%	傷害：+{0}%	伤害：+{0}%
+jelly_upgrade_name_burning_blade	Jelly upgrade name [MT] [ko reviewed]	Burning Blade	불타는 칼날	燃える刃	燃燒之刃	燃烧之刃
+jelly_upgrade_desc_burning_blade	Jelly upgrade description: Burning Blade [MT] [ko reviewed]	Merges of burning planets hit enemies harder.	불타는 행성을 합체하면 적에게 더 큰 피해를 줘요.	燃えている惑星の合体は、敵に大きなダメージを与えます。	合併燃燒的行星對敵人傷害更高。	合并燃烧的行星对敌人伤害更高。
+jelly_upgrade_effect_burning_blade	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Burning merge damage: +{0}%	불타는 합체 피해: +{0}%	燃える合体のダメージ: +{0}%	燃燒合併傷害：+{0}%	燃烧合并伤害：+{0}%
+jelly_upgrade_name_star_shield	Jelly upgrade name [MT] [ko reviewed]	Star Shield	별 방패	星の盾	星之盾	星之盾
+jelly_upgrade_desc_star_shield	Jelly upgrade description: Star Shield [MT] [ko reviewed]	Blocks the first enemy attacks of every run.	매 판 처음 받는 적의 공격을 막아 줘요.	毎回、最初に受ける敵の攻撃を防ぎます。	每局抵擋最初的敵人攻擊。	每局抵挡最初的敌人攻击。
+jelly_upgrade_effect_star_shield	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Attacks blocked per run: {0}	판마다 막는 공격: {0}번	毎回防げる攻撃: {0}回	每局抵擋攻擊：{0}次	每局抵挡攻击：{0}次
+jelly_upgrade_name_bounty	Jelly upgrade name [MT] [ko reviewed]	Bounty	현상금	賞金	賞金	赏金
+jelly_upgrade_desc_bounty	Jelly upgrade description: Bounty [MT] [ko reviewed]	Defeated enemies pay more Stardust.	물리친 적이 별가루를 더 많이 줘요.	倒した敵からもらえるスターダストが増えます。	擊敗的敵人給予更多星塵。	击败的敌人给予更多星尘。
+jelly_upgrade_effect_bounty	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Stardust from enemies: +{0}%	적 처치 별가루: +{0}%	敵からのスターダスト: +{0}%	敵人星塵：+{0}%	敌人星尘：+{0}%
+jelly_stage_clear	Jelly Battle staging: banner when an enemy is beaten [MT] [ko reviewed]	STAGE CLEAR	스테이지 클리어	ステージクリア	關卡完成	关卡完成
+jelly_boss_plate	Jelly Battle staging: small word over the boss's name on its cut-in [MT] [ko reviewed]	BOSS	보스	ボス	頭目	头目
+jelly_boss_name_dragon	Jelly Battle staging: boss name on its cut-in (the Dragon enemy) [MT] [ko reviewed]	DRAGON	드래곤	ドラゴン	巨龍	巨龙
+jelly_boss_name_kutulu	Jelly Battle staging: boss name on its cut-in (the Kutulu enemy) [MT] [ko reviewed]	KUTULU	쿠툴루	クトゥル	克圖魯	克图鲁
+jelly_boss_name_guardian	Jelly Battle staging: boss name on its cut-in (the Guardian enemy) [MT] [ko reviewed]	GUARDIAN	수호자	ガーディアン	守護者	守护者
+jelly_item_name_twin_sun	Jelly mode item name [MT] [ko reviewed]	Twin Sun	쌍둥이 태양	双子の太陽	雙子太陽	双子太阳
+jelly_item_desc_twin_sun	Jelly mode item description: a landing fireball also lights the nearest other planet [MT] [ko reviewed]	A landing fireball also sets the nearest other planet on fire.	떨어진 파이어볼이 가장 가까운 다른 행성에도 불을 붙여요.	着弾した火の玉が、いちばん近い別の惑星にも火をつけます。	落地的火球也會點燃最近的另一顆行星。	落地的火球也会点燃最近的另一颗行星。
+jelly_item_name_iron_comet	Jelly mode item name [MT] [ko reviewed]	Iron Comet	강철 혜성	鋼鉄の彗星	鋼鐵彗星	钢铁彗星
+jelly_item_desc_iron_comet	Jelly mode item description: per level, drops fall 25% faster and stay heavier 0.5 s after landing [MT] [ko reviewed]	Drops fall 25% faster and stay heavy for 0.5 seconds after landing, pushing into gaps.	행성이 25% 더 빨리 떨어지고, 착지 후 0.5초 동안 무거워져 틈새로 파고들어요.	落とした惑星が25%速く落ち、着地後0.5秒間重くなって、すき間に押し入ります。	投下的行星落下快25%，著地後0.5秒內變重，會擠進縫隙。	投下的行星落下快25%，着地后0.5秒内变重，会挤进缝隙。
+jelly_item_name_star_hammer	Jelly mode item name [MT] [ko reviewed]	Star Hammer	별 망치	星のハンマー	星之錘	星之锤
+jelly_item_desc_star_hammer	Jelly mode item description: every 10th/8th/6th merge hits the enemy for 3x; in Endless it scores x2 [MT] [ko reviewed]	Every 10th merge (8th, then 6th as it levels) hits the enemy for 3x damage. In Endless it scores double.	10번째 합체마다(레벨이 오르면 8번째, 6번째) 적에게 3배 피해를 줘요. 엔드리스에서는 점수가 2배예요.	10回目の合体ごとに（レベルが上がると8回目、6回目）敵に3倍のダメージ。エンドレスではスコアが2倍になります。	每第10次合併（升級後為第8、第6次）對敵人造成3倍傷害。無盡模式中分數加倍。	每第10次合并（升级后为第8、第6次）对敌人造成3倍伤害。无尽模式中分数加倍。
+jelly_item_name_warm_mitten	Jelly mode item name [MT] [ko reviewed]	Warm Mitten	따뜻한 장갑	ぬくぬくミトン	溫暖手套	温暖手套
+jelly_item_desc_warm_mitten	Jelly mode item description: Battle only; frozen/cursed planets free 1 drop sooner, ice balls and curse orbs last 1 drop less [MT] [ko reviewed]	Battle only. Frozen and cursed planets free up 1 drop sooner; ice balls and curse orbs last 1 drop less.	배틀 전용. 얼거나 저주받은 행성이 1드롭 일찍 풀리고, 얼음 공과 저주 구슬도 1드롭 일찍 사라져요.	バトル専用。凍った惑星や呪われた惑星が1ドロップ早く解放され、氷の玉と呪いのオーブが1ドロップ早く消えます。	僅限戰鬥。冰凍與被詛咒的行星提早1次投放解除，冰球與詛咒寶珠少持續1次投放。	仅限战斗。冰冻与被诅咒的行星提早1次投放解除，冰球与诅咒宝珠少持续1次投放。
+jelly_item_name_lucky_comet	Jelly mode item name [MT] [ko reviewed]	Lucky Comet	행운의 혜성	幸運の彗星	幸運彗星	幸运彗星
+jelly_item_desc_lucky_comet	Jelly mode item description: per level, each merge has a 5% chance to drop a Stardust mote [MT] [ko reviewed]	Each merge has a 5% chance to drop a Stardust mote.	합체할 때마다 5% 확률로 별가루 조각이 떨어져요.	合体するたびに、5%の確率でスターダストのかけらが落ちます。	每次合併有5%機率掉落星塵碎片。	每次合并有5%几率掉落星尘碎片。
+jelly_item_name_shield_bubble	Jelly mode item name [MT] [ko reviewed]	Shield Bubble	거품 방패	シールドバブル	護盾泡泡	护盾泡泡
+jelly_item_desc_shield_bubble	Jelly mode item description: Battle only; each enemy's first attack is blocked [MT] [ko reviewed]	Battle only. Each enemy's first attack is blocked.	배틀 전용. 적마다 첫 공격을 막아 줘요.	バトル専用。それぞれの敵の最初の攻撃を防ぎます。	僅限戰鬥。擋下每個敵人的第一次攻擊。	仅限战斗。挡下每个敌人的第一次攻击。
+jelly_item_name_echo_chime	Jelly mode item name [MT] [ko reviewed]	Echo Chime	메아리 종	こだまのチャイム	迴響風鈴	回响风铃
+jelly_item_desc_echo_chime	Jelly mode item description: per level, a merge at combo 3+ gives back 1 sun charge [MT] [ko reviewed]	A merge at combo 3 or more gives 1 charge back to the sun.	콤보 3 이상의 합체가 태양 에너지를 1 돌려줘요.	コンボ3以上の合体で、太陽のチャージが1戻ります。	連擊3以上的合併會為太陽返還1格能量。	连击3以上的合并会为太阳返还1格能量。
+jelly_item_name_wish_star	Jelly mode item name [MT] [ko reviewed]	Wish Star	소원별	願い星	許願星	许愿星
+jelly_item_desc_wish_star	Jelly mode item description: per level, one reroll of an item offer per run [MT] [ko reviewed]	Reroll an item offer once per run.	한 판에 한 번, 아이템 카드를 다시 뽑을 수 있어요.	1回のプレイで1度、アイテムの候補を引き直せます。	每局可重新抽選一次道具選項。	每局可重新抽选一次道具选项。
+jelly_item_name_thorn_crown	Jelly mode item name [MT] [ko reviewed]	Thorn Crown	가시 왕관	いばらの冠	荊棘王冠	荆棘王冠
+jelly_item_desc_thorn_crown	Jelly mode item description: Battle only; per level, an enemy whose attack lands (not blocked) takes 2% of its max HP [MT] [ko reviewed]	Battle only. When an enemy's attack lands, it takes 2% of its max HP.	배틀 전용. 적의 공격이 적중하면 그 적이 최대 체력의 2% 피해를 입어요.	バトル専用。敵の攻撃が防がれずに当たると、その敵は最大HPの2%のダメージを受けます。	僅限戰鬥。敵人的攻擊未被擋下而命中時，該敵人會受到其最大生命值2%的傷害。	仅限战斗。敌人的攻击未被挡下而命中时，该敌人会受到其最大生命值2%的伤害。
+jelly_item_name_supernova_seed	Jelly mode item name [MT] [ko reviewed]	Supernova Seed	초신성 씨앗	超新星の種	超新星種子	超新星种子
+jelly_item_desc_supernova_seed	Jelly mode item description: when two top planets vanish, every hazard breaks and nearby planets catch fire; Battle: 300 damage [MT] [ko reviewed]	When two top planets vanish, every enemy hazard breaks and nearby planets catch fire. In Battle, the enemy takes 300 damage.	목성 두 개가 합쳐져 사라지면 방해물이 모두 부서지고 근처 행성에 불이 붙어요. 배틀에서는 적에게 300 피해를 줘요.	最大の惑星が2つ消えると、敵の障害物がすべて壊れ、近くの惑星に火がつきます。バトルでは敵に300ダメージ。	兩顆最大的行星消失時，敵人的障礙物全部破碎，附近的行星起火。戰鬥中對敵人造成300傷害。	两颗最大的行星消失时，敌人的障碍物全部破碎，附近的行星起火。战斗中对敌人造成300伤害。
+jelly_item_reroll	Jelly item choice: Wish Star reroll button label [MT] [ko reviewed]	REROLL	다시 뽑기	リロール	重新抽選	重新抽选
+jelly_results_part_motes	Jelly results Stardust breakdown: the part the Lucky Comet's motes brought [MT] [ko reviewed]	Comets	혜성	彗星	彗星	彗星
+jelly_hub_wardrobe	Jelly hub menu button and wardrobe panel title (cat skins) [MT] [ko reviewed]	WARDROBE	옷장	着せ替え	衣櫥	衣橱
+jelly_hub_wardrobe_hint	Jelly hub: small caption on the Wardrobe button [MT] [ko reviewed]	dress up the cat	고양이를 꾸며요	猫を着せ替えよう	幫貓咪換裝	帮猫咪换装
+jelly_options_shake	Jelly options: screen shake row label [MT] [ko reviewed]	SCREEN SHAKE	화면 흔들림	画面の揺れ	畫面震動	画面震动
+jelly_options_cutins	Jelly options: character cut-ins row label (full or short) [MT] [ko reviewed]	CUT-INS	컷인	カットイン	角色特寫	角色特写
+jelly_options_full	Jelly options value: full screen shake / full-length cut-ins [MT] [ko reviewed]	FULL	기본	フル	完整	完整
+jelly_options_reduced	Jelly options value: reduced screen shake [MT] [ko reviewed]	REDUCED	약하게	弱め	減弱	减弱
+jelly_options_off	Jelly options value: off (screen shake, full screen) [MT] [ko reviewed]	OFF	끔	オフ	關閉	关闭
+jelly_options_short	Jelly options value: short cut-ins [MT] [ko reviewed]	SHORT	짧게	短め	簡短	简短
+jelly_options_on	Jelly options value: on (full screen) [MT] [ko reviewed]	ON	켬	オン	開啟	开启
+jelly_options_legend	Jelly options panel: input legend [MT] [ko reviewed]	Up / Down: choose   Left / Right: change   Cancel: back	위 / 아래: 고르기   왼쪽 / 오른쪽: 바꾸기   취소: 뒤로	上 / 下: えらぶ   左 / 右: 変更   キャンセル: 戻る	上 / 下：選擇   左 / 右：變更   取消：返回	上 / 下：选择   左 / 右：更改   取消：返回
+jelly_skin_name_white	Jelly wardrobe: cat skin name [MT] [ko reviewed]	White Kitty	하얀 냥이	しろねこ	白貓	白猫
+jelly_skin_name_tiger	Jelly wardrobe: cat skin name [MT] [ko reviewed]	Tiger Kitty	호랑 냥이	トラねこ	虎斑貓	虎斑猫
+jelly_skin_name_soda_space	Jelly wardrobe: cat skin name (soda-coloured space cat) [MT] [ko reviewed]	Soda Space Kitty	소다 우주 냥이	ソーダ宇宙ねこ	汽水宇宙貓	汽水宇宙猫
+jelly_skin_equipped	Jelly wardrobe: the skin the cat wears now [MT] [ko reviewed]	EQUIPPED	착용 중	着用中	穿戴中	穿戴中
+jelly_skin_owned	Jelly wardrobe: a bought skin that is not worn now [MT] [ko reviewed]	OWNED	보유	所持	已擁有	已拥有
+jelly_wardrobe_legend	Jelly wardrobe: input legend [MT] [ko reviewed]	Left / Right: choose   Confirm: buy or wear   Cancel: back	왼쪽 / 오른쪽: 고르기   확인: 구매 또는 착용   취소: 뒤로	左 / 右: えらぶ   決定: 購入・着用   キャンセル: 戻る	左 / 右：選擇   確認：購買或穿戴   取消：返回	左 / 右：选择   确认：购买或穿戴   取消：返回
+jelly_tip_drop_kb	Jelly tutorial, opening tip (keyboard and mouse): move and drop; stays until two drops [MT] [ko reviewed]	Move with the mouse or A / D, then click or press Space to drop a planet.	마우스나 A / D로 움직이고, 클릭이나 스페이스로 행성을 떨어뜨려요.	マウスか A / D で動かして、クリックかスペースで惑星を落とそう。	用滑鼠或 A / D 移動，點擊或按空白鍵放下行星。	用鼠标或 A / D 移动，点击或按空格键放下行星。
+jelly_tip_drop_pad	Jelly tutorial, opening tip (gamepad): move and drop [MT] [ko reviewed]	Move with the stick, then press A to drop a planet.	스틱으로 움직이고, A 버튼으로 행성을 떨어뜨려요.	スティックで動かして、A ボタンで惑星を落とそう。	用搖桿移動，按 A 放下行星。	用摇杆移动，按 A 放下行星。
+jelly_tip_merge	Jelly tutorial, after the first merge [MT] [ko reviewed]	Two same planets merge into a bigger one. Bigger planets score more!	같은 행성 둘이 만나면 더 큰 행성으로 합체해요. 클수록 점수가 높아요!	同じ惑星がくっつくと大きな惑星に! 大きいほど高得点だよ。	兩顆相同的行星會合成更大的行星，越大分數越高！	两颗相同的行星会合成更大的行星，越大分数越高！
+jelly_tip_sun_kb	Jelly tutorial, first full sun (keyboard and mouse): arm the fireball, burning merges pay x2 to x6, a fire left alone explodes [MT] [ko reviewed]	Sun full! Q or right-click arms a fireball. Burning merges pay x2-x6, but fire left alone explodes.	태양 가득! Q·우클릭: 파이어볼 준비. 불타는 합체 x2~x6, 놔두면 펑!	太陽が満タン! Q か右クリックで火の玉。燃える合体は x2~x6、放っておくと爆発!	太陽滿了！按 Q 或右鍵準備火球。燃燒合成得分 x2~x6，放著不管會爆炸。	太阳满了！按 Q 或右键准备火球。燃烧合成得分 x2~x6，放着不管会爆炸。
+jelly_tip_sun_pad	Jelly tutorial, first full sun (gamepad): arm the fireball, burning merges pay x2 to x6, a fire left alone explodes [MT] [ko reviewed]	Sun full! Press X to arm a fireball. Burning merges pay x2-x6, but fire left alone explodes.	태양 가득! X 버튼: 파이어볼 준비. 불타는 합체 x2~x6, 놔두면 펑!	太陽が満タン! X ボタンで火の玉。燃える合体は x2~x6、放っておくと爆発!	太陽滿了！按 X 準備火球。燃燒合成得分 x2~x6，放著不管會爆炸。	太阳满了！按 X 准备火球。燃烧合成得分 x2~x6，放着不管会爆炸。
+jelly_tip_cards	Jelly tutorial, first item offer (shown just before the cards are dealt) [MT] [ko reviewed]	Item cards! Pick one: it helps for the rest of this run. Pick it again to level it up.	아이템 카드! 한 장 고르면 이번 판 내내 도와줘요. 또 고르면 레벨 업!	アイテムカード! 1枚えらぶと今回ずっと効くよ。また選ぶとレベルアップ!	道具卡！選一張，本局一直有效。再選一次就會升級！	道具卡！选一张，本局一直有效。再选一次就会升级！
+jelly_tip_lose_line	Jelly tutorial, first danger: the lose line [MT] [ko reviewed]	Careful! If planets stay above the red line too long, the run ends.	조심! 행성이 빨간 위험선 위에 너무 오래 있으면 게임 오버예요.	気をつけて! 惑星が赤い線の上にいすぎると、そこで終わり。	小心！行星在紅線上方停留太久，這局就結束了。	小心！行星在红线上方停留太久，这局就结束了。
+jelly_tip_enemy	Jelly tutorial, first Battle: the enemy's HP number, every merge hits it, the drops-to-attack clock [MT] [ko reviewed]	Every merge hits the enemy's HP. The clock counts your drops until it attacks!	합체할 때마다 적의 체력이 깎여요. 시계는 적의 공격까지 남은 드롭 수예요!	合体するたびに敵の体力が減るよ。時計は敵の攻撃までの残り回数!	每次合成都會打掉敵人的體力。時鐘是牠攻擊前剩下的投放次數！	每次合成都会打掉敌人的体力。时钟是它攻击前剩下的投放次数！
+jelly_tip_rock	Jelly tutorial, first enemy rock (shown with its art) [MT] [ko reviewed]	Rocks never merge and crumble after a while. Fire and blasts break them at once.	바위는 합체되지 않고 시간이 지나면 부서져요. 불이나 폭발에 바로 깨져요.	岩は合体せず、しばらくすると崩れるよ。火や爆発ならすぐ壊せる。	岩石不會合成，過一陣子會碎掉。火焰和爆炸能馬上打碎。	岩石不会合成，过一阵子会碎掉。火焰和爆炸能马上打碎。
+jelly_tip_freeze	Jelly tutorial, first frozen planet (an enemy's freeze attack) [MT] [ko reviewed]	Frozen planets can't merge for a few drops. They thaw on their own.	얼어붙은 행성은 몇 드롭 동안 합체할 수 없어요. 곧 저절로 녹아요.	凍った惑星はしばらく合体できないよ。そのうち自然にとける。	結冰的行星暫時不能合成，過幾次就會自己融化。	结冰的行星暂时不能合成，过几次就会自己融化。
+jelly_tip_puffer	Jelly tutorial, first puffer bomb (shown with its art) [MT] [ko reviewed]	The puffer swells, then pops and shoves planets up. A merge next to it pops it early.	복어는 부풀다가 펑 터지며 행성을 밀어 올려요. 옆에서 합체하면 일찍 터져요.	フグはふくらんで破裂し、惑星を押し上げる。となりで合体すると先に割れるよ。	河豚會膨脹後爆開，把行星往上推。在旁邊合成能提早戳破牠。	河豚会膨胀后爆开，把行星往上推。在旁边合成能提早戳破它。
+jelly_tip_curse	Jelly tutorial, first curse orb (shown with its art) [MT] [ko reviewed]	Planets touching the curse orb can't merge. Fire and blasts break the orb.	저주 구슬에 닿은 행성은 합체할 수 없어요. 불이나 폭발로 구슬을 깨요.	呪いのオーブにふれた惑星は合体できない。火や爆発でオーブを壊そう。	碰到詛咒寶珠的行星不能合成。用火焰或爆炸打碎寶珠。	碰到诅咒宝珠的行星不能合成。用火焰或爆炸打碎宝珠。
+jelly_tip_ice_ball	Jelly tutorial, first ice ball (shown with its art) [MT] [ko reviewed]	The heavy ice ball freezes what it lands on, then melts. Fire and blasts break it.	무거운 얼음 공은 닿은 행성을 얼린 뒤 녹아요. 불이나 폭발에 깨져요.	重い氷の玉は落ちた所の惑星を凍らせ、やがてとける。火や爆発で壊せる。	沉重的冰球會凍住落點的行星，之後融化。火焰和爆炸能打碎它。	沉重的冰球会冻住落点的行星，之后融化。火焰和爆炸能打碎它。
+jelly_tip_sting	Jelly tutorial, first sting: the next planet turned into a big one [MT] [ko reviewed]	Stung! Your next planet turned into a big one. Find a good spot for it.	쏘였어요! 다음 행성이 큰 행성으로 바뀌었어요. 놓을 자리를 잘 골라요.	刺された! 次の惑星が大きくなったよ。置く場所を考えよう。	被螫了！下一顆行星變大了，幫它找個好位置。	被蜇了！下一颗行星变大了，帮它找个好位置。
+jelly_tip_wisp	Jelly tutorial, first wisp: sun charge drained [MT] [ko reviewed]	A wisp stole some of the sun's charge. Keep merging to fill it again.	도깨비불이 태양 에너지를 훔쳐 갔어요. 계속 합체해서 다시 채워요.	ウィスプが太陽の力をうばった! 合体を続けてまたためよう。	鬼火偷走了太陽的能量。繼續合成把它補滿。	鬼火偷走了太阳的能量。继续合成把它补满。
+jelly_tip_dragon_egg	Jelly tutorial, first dragon egg (shown with its art) [MT] [ko reviewed]	The dragon egg hatches into rocks after a few drops. Burn it first!	드래곤 알은 몇 드롭 뒤 바위로 부화해요. 그 전에 태워 버려요!	ドラゴンの卵はしばらくすると岩にかえる。その前に燃やそう!	龍蛋過幾次就會孵出岩石。趁早燒掉它！	龙蛋过几次就会孵出岩石。趁早烧掉它！
+jelly_tip_stone_shield	Jelly tutorial, first stone shield (shown with its art) [MT] [ko reviewed]	The stone shield takes the hits first. Burning merges break it twice as fast.	돌 방패가 피해를 먼저 막아요. 불타는 합체는 두 배로 빨리 부숴요.	石の盾が先に攻撃を受け止める。燃える合体なら2倍の速さで壊せる。	石盾會先擋下攻擊。燃燒合成能用兩倍速度打破它。	石盾会先挡下攻击。燃烧合成能用两倍速度打破它。
+jelly_tip_phase_two	Jelly tutorial, first boss phase 2 (shown with the boss) [MT] [ko reviewed]	Half health: the boss is furious! It attacks sooner and switches attacks.	체력 절반! 보스가 화났어요. 더 빨리, 번갈아 가며 공격해요.	体力半分でボスが本気に! 攻撃が早まり、技を切りかえてくるよ。	體力剩一半，頭目發怒了！攻擊更快，還會輪流換招。	体力剩一半，头目发怒了！攻击更快，还会轮流换招。
+jelly_tip_next_kb	Jelly tutorial: how to go on, keyboard and mouse [MT] [ko reviewed]	Space or click: next	스페이스 / 클릭: 다음	スペース / クリック: 次へ	空白鍵 / 點擊：下一步	空格键 / 点击：下一步
+jelly_tip_next_pad	Jelly tutorial: how to go on and how to reach Skip, gamepad [MT] [ko reviewed]	Any button: next   Down: skip	아무 버튼: 다음   아래: 건너뛰기	ボタン: 次へ   下: スキップ	任意鍵：下一步   下：略過	任意键：下一步   下：跳过
+jelly_tip_next_drops	Jelly tutorial: the opening tip goes on by itself after two drops [MT] [ko reviewed]	Drop two planets to go on	행성을 두 번 떨어뜨리면 다음으로	惑星を2回落とすと次へ	放下兩顆行星後繼續	放下两颗行星后继续
+jelly_tip_skip	Jelly tutorial: the Skip button, ends the whole tutorial [MT] [ko reviewed]	Skip tutorial	튜토리얼 건너뛰기	説明をスキップ	略過教學	跳过教程
+jelly_options_tutorial	Jelly options: tutorial row label (its value replays the first-run tips) [MT] [ko reviewed]	TUTORIAL	튜토리얼	チュートリアル	教學	教程
+jelly_options_replay	Jelly options value: replay the tutorial (an action) [MT] [ko reviewed]	REPLAY	다시 보기	もう一度	重看	重看
+jelly_options_replay_done	Jelly options value: the tutorial will show again [MT] [ko reviewed]	DONE!	완료!	完了!	完成！	完成！
+jelly_hub_trophies	Jelly hub menu button and Trophies panel title [MT] [ko reviewed]	TROPHIES	트로피	トロフィー	獎盃	奖杯
+jelly_hub_trophies_hint	Jelly hub: caption on the Trophies button, {0} unlocked of {1} [MT] [ko reviewed]	{0}/{1} unlocked	{0}/{1} 달성	{0}/{1} 獲得	已獲得 {0}/{1}	已获得 {0}/{1}
+jelly_hub_collection	Jelly hub menu button and Collection panel title (enemies and items met) [MT] [ko reviewed]	COLLECTION	도감	図鑑	圖鑑	图鉴
+jelly_hub_collection_hint	Jelly hub: caption on the Collection button [MT] [ko reviewed]	enemies and items	적과 아이템	敵とアイテム	敵人與道具	敌人与道具
+jelly_hub_legend2	Jelly hub: input legend under the two-column menu [MT] [ko reviewed]	Arrows: choose   Confirm: select	방향키: 고르기   확인: 선택	方向キー: 選ぶ   決定: 選択	方向鍵：選擇   確認：決定	方向键：选择   确认：决定
+jelly_trophies_total	Jelly Trophies panel: trophies unlocked, {0} of {1} [MT] [ko reviewed]	UNLOCKED {0} / {1}	달성 {0} / {1}	獲得 {0} / {1}	已獲得 {0} / {1}	已获得 {0} / {1}
+jelly_trophies_rewards	Jelly Trophies panel: Stardust the trophies paid so far, {0} of {1} (beside the Stardust icon) [MT] [ko reviewed]	{0} / {1} from trophies	트로피 보상 {0} / {1}	トロフィー報酬 {0} / {1}	獎盃獎勵 {0} / {1}	奖杯奖励 {0} / {1}
+jelly_trophies_legend	Jelly Trophies panel: input legend [MT] [ko reviewed]	Arrows: choose   Cancel: back	방향키: 고르기   취소: 뒤로	方向キー: 選ぶ   キャンセル: 戻る	方向鍵：選擇   取消：返回	方向键：选择   取消：返回
+jelly_trophy_unlocked	Jelly trophy toast: small line over the trophy's name when one unlocks [MT] [ko reviewed]	TROPHY UNLOCKED!	트로피 달성!	トロフィー獲得!	獲得獎盃！	获得奖杯！
+jelly_trophy_unlocked_state	Jelly Trophies panel detail: the trophy is unlocked [MT] [ko reviewed]	UNLOCKED!	달성!	獲得済み!	已獲得！	已获得！
+jelly_trophy_locked_state	Jelly Trophies panel detail: the trophy is not unlocked yet [MT] [ko reviewed]	LOCKED	미달성	未獲得	未獲得	未获得
+jelly_trophy_progress	Jelly Trophies panel detail: label over the progress bar [MT] [ko reviewed]	PROGRESS	진행도	進行度	進度	进度
+jelly_trophy_reward	Jelly Trophies panel detail: label beside the Stardust reward [MT] [ko reviewed]	REWARD	보상	報酬	獎勵	奖励
+jelly_trophy_family_merge	Jelly trophy family name (a column of the Trophies panel) [MT] [ko reviewed]	MERGE	합체	合体	合成	合成
+jelly_trophy_family_fire	Jelly trophy family name (a column of the Trophies panel) [MT] [ko reviewed]	FIRE	불꽃	炎	火焰	火焰
+jelly_trophy_family_hunter	Jelly trophy family name (a column of the Trophies panel) [MT] [ko reviewed]	HUNTER	사냥	ハンター	獵人	猎人
+jelly_trophy_family_boss	Jelly trophy family name (a column of the Trophies panel) [MT] [ko reviewed]	BOSS	보스	ボス	頭目	头目
+jelly_trophy_family_stardust	Jelly trophy family name (a column of the Trophies panel) [MT] [ko reviewed]	STARDUST	별가루	スターダスト	星塵	星尘
+jelly_trophy_family_collector	Jelly trophy family name (a column of the Trophies panel) [MT] [ko reviewed]	COLLECTOR	수집	コレクター	收藏家	收藏家
+jelly_trophy_family_survivor	Jelly trophy family name (a column of the Trophies panel) [MT] [ko reviewed]	SURVIVOR	생존	サバイバー	生存者	生存者
+jelly_trophy_family_endless	Jelly trophy family name (a column of the Trophies panel) [MT] [ko reviewed]	ENDLESS	엔드리스	エンドレス	無盡	无尽
+jelly_trophy_tier_bronze	Jelly trophy tier (reward 25 Stardust) [MT] [ko reviewed]	BRONZE	브론즈	ブロンズ	銅	铜
+jelly_trophy_tier_silver	Jelly trophy tier (reward 100 Stardust) [MT] [ko reviewed]	SILVER	실버	シルバー	銀	银
+jelly_trophy_tier_gold	Jelly trophy tier (reward 300 Stardust) [MT] [ko reviewed]	GOLD	골드	ゴールド	金	金
+jelly_trophy_name_merges_250	Jelly trophy name [MT] [ko reviewed]	Squishy Start	말랑한 첫걸음	ぷにぷにの第一歩	軟Q起步	软Q起步
+jelly_trophy_cond_merges_250	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Make {0} merges.	합체 {0}번 하기	合体を{0}回する。	合成 {0} 次。	合成 {0} 次。
+jelly_trophy_name_jupiter	Jelly trophy name [MT] [ko reviewed]	Giant Planet	거대 행성	巨大惑星	巨大行星	巨大行星
+jelly_trophy_cond_jupiter	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Make a Jupiter, the biggest planet.	가장 큰 행성인 목성 만들기	いちばん大きな惑星、木星を作る。	合成出最大的行星：木星。	合成出最大的行星：木星。
+jelly_trophy_name_merges_5000	Jelly trophy name [MT] [ko reviewed]	Merge Maestro	합체의 달인	合体マイスター	合成大師	合成大师
+jelly_trophy_cond_merges_5000	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Make {0} merges in total.	합체 총 {0}번 하기	合体を合計{0}回する。	累計合成 {0} 次。	累计合成 {0} 次。
+jelly_trophy_name_twin_giants	Jelly trophy name [MT] [ko reviewed]	Twin Giants	쌍둥이 거인	ふたごの巨人	雙子巨人	双子巨人
+jelly_trophy_cond_twin_giants	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Merge two Jupiters so they vanish.	목성 두 개를 합체해서 사라지게 하기	木星どうしを合体させて消す。	讓兩顆木星合成後消失。	让两颗木星合成后消失。
+jelly_trophy_name_fireballs_10	Jelly trophy name [MT] [ko reviewed]	Sun Thrower	태양 투수	太陽なげ	投擲太陽	投掷太阳
+jelly_trophy_cond_fireballs_10	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Throw {0} fireballs.	파이어볼 {0}번 던지기	火の玉を{0}回投げる。	投出火球 {0} 次。	投出火球 {0} 次。
+jelly_trophy_name_detonations_50	Jelly trophy name [MT] [ko reviewed]	Chain Blast	연쇄 폭발	連鎖爆発	連鎖爆炸	连锁爆炸
+jelly_trophy_cond_detonations_50	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Let {0} burning planets explode.	불타는 행성 {0}개 터뜨리기	燃える惑星を{0}回爆発させる。	讓燃燒的行星爆炸 {0} 次。	让燃烧的行星爆炸 {0} 次。
+jelly_trophy_name_fireballs_100	Jelly trophy name [MT] [ko reviewed]	Solar Storm	태양 폭풍	ソーラーストーム	太陽風暴	太阳风暴
+jelly_trophy_cond_fireballs_100	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Throw {0} fireballs in total.	파이어볼 총 {0}번 던지기	火の玉を合計{0}回投げる。	累計投出火球 {0} 次。	累计投出火球 {0} 次。
+jelly_trophy_name_inferno	Jelly trophy name [MT] [ko reviewed]	Inferno	대화염	大火炎	烈焰地獄	烈焰地狱
+jelly_trophy_cond_inferno	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Make a burning merge pay x{0}.	불타는 합체로 x{0} 점수 받기	燃える合体で x{0} を出す。	讓燃燒合成拿到 x{0}。	让燃烧合成拿到 x{0}。
+jelly_trophy_name_defeats_10	Jelly trophy name [MT] [ko reviewed]	Star Hunter	별 사냥꾼	スターハンター	星之獵人	星之猎人
+jelly_trophy_cond_defeats_10	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Defeat {0} enemies.	적을 {0}번 물리치기	敵を{0}体倒す。	擊敗 {0} 個敵人。	击败 {0} 个敌人。
+jelly_trophy_name_defeats_100	Jelly trophy name [MT] [ko reviewed]	Veteran Hunter	노련한 사냥꾼	ベテランハンター	老練獵人	老练猎人
+jelly_trophy_cond_defeats_100	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Defeat {0} enemies in total.	적을 총 {0}번 물리치기	敵を合計{0}体倒す。	累計擊敗 {0} 個敵人。	累计击败 {0} 个敌人。
+jelly_trophy_name_field_guide	Jelly trophy name [MT] [ko reviewed]	Field Guide	탐험 수첩	敵図鑑コンプリート	敵人圖鑑完成	敌人图鉴完成
+jelly_trophy_cond_field_guide	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Defeat each of the {0} regular enemies at least once.	일반 적 {0}종을 모두 한 번씩 물리치기	通常の敵{0}種をそれぞれ1回は倒す。	把 {0} 種一般敵人各擊敗一次。	把 {0} 种普通敌人各击败一次。
+jelly_trophy_name_defeats_500	Jelly trophy name [MT] [ko reviewed]	Hunter Legend	전설의 사냥꾼	伝説のハンター	傳說獵人	传说猎人
+jelly_trophy_cond_defeats_500	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Defeat {0} enemies in total.	적을 총 {0}번 물리치기	敵を合計{0}体倒す。	累計擊敗 {0} 個敵人。	累计击败 {0} 个敌人。
+jelly_trophy_name_dragon_down	Jelly trophy name [MT] [ko reviewed]	Dragon Tamer	드래곤 조련사	ドラゴン使い	馴龍高手	驯龙高手
+jelly_trophy_cond_dragon_down	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Defeat the Dragon.	드래곤 물리치기	ドラゴンを倒す。	擊敗巨龍。	击败巨龙。
+jelly_trophy_name_kutulu_down	Jelly trophy name [MT] [ko reviewed]	Deep Sleep	깊은 잠	深い眠り	沉睡深海	沉睡深海
+jelly_trophy_cond_kutulu_down	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Defeat Kutulu.	쿠툴루 물리치기	クトゥルを倒す。	擊敗克圖魯。	击败克图鲁。
+jelly_trophy_name_guardian_down	Jelly trophy name [MT] [ko reviewed]	Shield Breaker	방패 파괴자	盾くだき	破盾者	破盾者
+jelly_trophy_cond_guardian_down	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Defeat the Guardian.	수호자 물리치기	ガーディアンを倒す。	擊敗守護者。	击败守护者。
+jelly_trophy_name_swift_finish	Jelly trophy name [MT] [ko reviewed]	Swift Finish	번개 마무리	電光石火	閃電終結	闪电终结
+jelly_trophy_cond_swift_finish	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Beat a boss in phase 2 before it attacks again.	2페이즈 보스를 다음 공격 전에 물리치기	第2形態のボスを次の攻撃の前に倒す。	在頭目第二階段再次攻擊前擊敗它。	在头目第二阶段再次攻击前击败它。
+jelly_trophy_name_stardust_1000	Jelly trophy name [MT] [ko reviewed]	Stardust Saver	별가루 저금	スターダスト貯金	星塵存錢筒	星尘存钱罐
+jelly_trophy_cond_stardust_1000	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Earn {0} Stardust from runs.	플레이로 별가루 {0} 모으기	プレイでスターダストを{0}かせぐ。	從遊戲中賺取 {0} 星塵。	从游戏中赚取 {0} 星尘。
+jelly_trophy_name_big_payday	Jelly trophy name [MT] [ko reviewed]	Big Payday	대박 한 판	大もうけ	大豐收	大丰收
+jelly_trophy_cond_big_payday	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Earn {0} Stardust in one run.	한 판에 별가루 {0} 받기	1回のプレイでスターダストを{0}かせぐ。	一局賺取 {0} 星塵。	一局赚取 {0} 星尘。
+jelly_trophy_name_stardust_10000	Jelly trophy name [MT] [ko reviewed]	Stardust Hoard	별가루 산더미	スターダストの山	星塵寶庫	星尘宝库
+jelly_trophy_cond_stardust_10000	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Earn {0} Stardust from runs in total.	플레이로 별가루 총 {0} 모으기	プレイでスターダストを合計{0}かせぐ。	從遊戲中累計賺取 {0} 星塵。	从游戏中累计赚取 {0} 星尘。
+jelly_trophy_name_stardust_50000	Jelly trophy name [MT] [ko reviewed]	Galaxy Rich	은하 부자	銀河の大富豪	銀河富翁	银河富翁
+jelly_trophy_cond_stardust_50000	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Earn {0} Stardust from runs in total.	플레이로 별가루 총 {0} 모으기	プレイでスターダストを合計{0}かせぐ。	從遊戲中累計賺取 {0} 星塵。	从游戏中累计赚取 {0} 星尘。
+jelly_trophy_name_item_maxed	Jelly trophy name [MT] [ko reviewed]	Fully Charged	완전 충전	フルパワー	火力全開	火力全开
+jelly_trophy_cond_item_maxed	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Take an item to its top level in a run.	한 판에서 아이템 하나를 최고 레벨까지 올리기	1回のプレイでアイテムを最大レベルにする。	在一局中把一個道具升到最高等級。	在一局中把一个道具升到最高等级。
+jelly_trophy_name_all_items_seen	Jelly trophy name [MT] [ko reviewed]	Item Collector	아이템 수집가	アイテムコレクター	道具收藏家	道具收藏家
+jelly_trophy_cond_all_items_seen	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	See all {0} items on the cards.	카드로 아이템 {0}종을 모두 만나기	カードで{0}種のアイテムをすべて見る。	在卡片上見過全部 {0} 種道具。	在卡片上见过全部 {0} 种道具。
+jelly_trophy_name_all_skins	Jelly trophy name [MT] [ko reviewed]	Fashion Cat	멋쟁이 고양이	おしゃれネコ	時尚貓咪	时尚猫咪
+jelly_trophy_cond_all_skins	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Own all {0} cat skins.	고양이 스킨 {0}종을 모두 갖기	ネコのスキン{0}種をすべて持つ。	擁有全部 {0} 款貓咪造型。	拥有全部 {0} 款猫咪造型。
+jelly_trophy_name_all_upgrades	Jelly trophy name [MT] [ko reviewed]	Every Branch	모든 가지	すべての枝	枝繁葉茂	枝繁叶茂
+jelly_trophy_cond_all_upgrades	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Buy each of the {0} upgrades at least once.	업그레이드 {0}종을 한 번씩 사기	{0}種のアップグレードをそれぞれ1回は買う。	把 {0} 種升級各買一次。	把 {0} 种升级各买一次。
+jelly_trophy_name_stage_10	Jelly trophy name [MT] [ko reviewed]	Steady Paws	든든한 발바닥	しっかり肉球	穩穩肉球	稳稳肉球
+jelly_trophy_cond_stage_10	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Reach stage {0} in Battle.	배틀 스테이지 {0} 도달하기	バトルでステージ{0}に到達する。	在戰鬥中抵達第 {0} 關。	在战斗中抵达第 {0} 关。
+jelly_trophy_name_hazard_juggler	Jelly trophy name [MT] [ko reviewed]	Hazard Juggler	방해물 곡예사	あぶない曲芸師	危險雜耍師	危险杂耍师
+jelly_trophy_cond_hazard_juggler	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Have {0} enemy pieces in the jar at once, then drop {1} more planets without losing.	병에 방해물이 한 번에 {0}개 있을 때, 지지 않고 행성 {1}번 더 떨어뜨리기	ビンに敵のじゃま物が{0}個ある状態から、負けずに惑星をあと{1}回落とす。	瓶中同時有 {0} 個敵人的障礙物時，不輸地再放下 {1} 顆行星。	瓶中同时有 {0} 个敌人的障碍物时，不输地再放下 {1} 颗行星。
+jelly_trophy_name_stage_20	Jelly trophy name [MT] [ko reviewed]	Unshakable	흔들림 없이	ゆるがない心	屹立不搖	屹立不摇
+jelly_trophy_cond_stage_20	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Reach stage {0} in Battle.	배틀 스테이지 {0} 도달하기	バトルでステージ{0}に到達する。	在戰鬥中抵達第 {0} 關。	在战斗中抵达第 {0} 关。
+jelly_trophy_name_stage_30	Jelly trophy name [MT] [ko reviewed]	Starbound	별을 향해	星をめざして	奔向星辰	奔向星辰
+jelly_trophy_cond_stage_30	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Reach stage {0} in Battle.	배틀 스테이지 {0} 도달하기	バトルでステージ{0}に到達する。	在戰鬥中抵達第 {0} 關。	在战斗中抵达第 {0} 关。
+jelly_trophy_name_score_10k	Jelly trophy name [MT] [ko reviewed]	Rising Star	떠오르는 별	期待の新星	明日之星	明日之星
+jelly_trophy_cond_score_10k	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Score {0} in Endless.	엔드리스에서 {0}점 얻기	エンドレスで{0}点とる。	在無盡模式拿到 {0} 分。	在无尽模式拿到 {0} 分。
+jelly_trophy_name_score_25k	Jelly trophy name [MT] [ko reviewed]	Shining Star	빛나는 별	かがやく星	閃耀之星	闪耀之星
+jelly_trophy_cond_score_25k	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Score {0} in Endless.	엔드리스에서 {0}점 얻기	エンドレスで{0}点とる。	在無盡模式拿到 {0} 分。	在无尽模式拿到 {0} 分。
+jelly_trophy_name_score_50k	Jelly trophy name [MT] [ko reviewed]	Superstar	슈퍼스타	スーパースター	超級巨星	超级巨星
+jelly_trophy_cond_score_50k	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Score {0} in Endless.	엔드리스에서 {0}점 얻기	エンドレスで{0}点とる。	在無盡模式拿到 {0} 分。	在无尽模式拿到 {0} 分。
+jelly_trophy_name_score_100k	Jelly trophy name [MT] [ko reviewed]	Endless Legend	끝없는 전설	果てなき伝説	無盡傳說	无尽传说
+jelly_trophy_cond_score_100k	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko reviewed]	Score {0} in Endless.	엔드리스에서 {0}점 얻기	エンドレスで{0}点とる。	在無盡模式拿到 {0} 分。	在无尽模式拿到 {0} 分。
+jelly_collection_tab_enemies	Jelly Collection tab: the Enemies page, {0} met of {1} [MT] [ko reviewed]	ENEMIES {0}/{1}	적 {0}/{1}	敵 {0}/{1}	敵人 {0}/{1}	敌人 {0}/{1}
+jelly_collection_tab_items	Jelly Collection tab: the Items page, {0} seen of {1} [MT] [ko reviewed]	ITEMS {0}/{1}	아이템 {0}/{1}	アイテム {0}/{1}	道具 {0}/{1}	道具 {0}/{1}
+jelly_collection_defeated	Jelly Collection, an enemy: times defeated [MT] [ko reviewed]	DEFEATED {0}	처치 {0}	撃破 {0}	擊敗 {0}	击败 {0}
+jelly_collection_met	Jelly Collection, an enemy: times met [MT] [ko reviewed]	Met {0} times	만남 {0}번	遭遇 {0}回	遭遇 {0} 次	遭遇 {0} 次
+jelly_collection_best	Jelly Collection, an item: the best level reached in a run, {0} of {1} [MT] [ko reviewed]	BEST LEVEL {0}/{1}	최고 레벨 {0}/{1}	最高レベル {0}/{1}	最高等級 {0}/{1}	最高等级 {0}/{1}
+jelly_collection_unknown	Jelly Collection: name of an enemy not met or an item not offered yet [MT] [ko reviewed]	???	???	???	???	???
+jelly_collection_not_met	Jelly Collection: an enemy not met yet [MT] [ko reviewed]	Not met yet. It shows up in Battle.	아직 못 만났어요. 배틀에서 나타나요.	まだ出会っていない。バトルで出てくるよ。	還沒遇到。會在戰鬥中出現。	还没遇到。会在战斗中出现。
+jelly_collection_not_seen	Jelly Collection: an item never offered yet [MT] [ko reviewed]	Not offered yet. Items come on the cards.	아직 나온 적 없어요. 아이템은 카드로 나와요.	まだ出ていない。アイテムはカードで出てくるよ。	還沒出現。道具會出現在卡片上。	还没出现。道具会出现在卡片上。
+jelly_collection_battle_only	Jelly Collection, an item: only offered in Battle [MT] [ko reviewed]	BATTLE ONLY	배틀 전용	バトル専用	戰鬥限定	战斗限定
+jelly_collection_legend	Jelly Collection panel: input legend (Up from the grid reaches the page tabs) [MT] [ko reviewed]	Arrows: choose   Up: pages   Cancel: back	방향키: 고르기   위: 페이지   취소: 뒤로	方向キー: 選ぶ   上: ページ   キャンセル: 戻る	方向鍵：選擇   上：切換頁面   取消：返回	方向键：选择   上：切换页面   取消：返回
+jelly_enemy_name_cloudsheep	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	CLOUD SHEEP	구름양	くもひつじ	雲朵羊	云朵羊
+jelly_enemy_name_drone	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	DRONE	드론	ドローン	無人機	无人机
+jelly_enemy_name_fish	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	PUFFER FISH	복어	フグ	河豚	河豚
+jelly_enemy_name_foxfire	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	FOXFIRE	여우불	きつね火	狐火	狐火
+jelly_enemy_name_ice_golem	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	ICE GOLEM	얼음 골렘	アイスゴーレム	冰霜魔像	冰霜魔像
+jelly_enemy_name_jellyfish	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	JELLYFISH	해파리	クラゲ	水母	水母
+jelly_enemy_name_naga	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	NAGA	나가	ナーガ	娜迦	娜迦
+jelly_enemy_name_snake	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	SNAKE	뱀	ヘビ	蛇	蛇
+jelly_enemy_name_snowfluff	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	SNOWFLUFF	눈뭉치	ゆきもふ	雪絨球	雪绒球
+jelly_enemy_name_snowfox	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	SNOW FOX	눈여우	ゆきギツネ	雪狐	雪狐
+jelly_enemy_name_spiritling	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	SPIRITLING	꼬마 정령	ちび精霊	小精靈	小精灵
+jelly_enemy_name_wizard	Jelly Collection: enemy name (the bosses use jelly_boss_name_*) [MT] [ko reviewed]	WIZARD	마법사	魔法使い	魔法師	魔法师
+jelly_attack_name_rocks	Jelly Collection: an enemy's attack name [MT] [ko reviewed]	ROCKS	바위	岩	岩石	岩石
+jelly_attack_name_freeze	Jelly Collection: an enemy's attack name [MT] [ko reviewed]	FREEZE	빙결	凍結	冰凍	冰冻
+jelly_attack_name_puffer	Jelly Collection: an enemy's attack name [MT] [ko reviewed]	PUFFER BOMB	복어 폭탄	フグ爆弾	河豚炸彈	河豚炸弹
+jelly_attack_name_curse	Jelly Collection: an enemy's attack name [MT] [ko reviewed]	CURSE ORB	저주 구슬	呪いのオーブ	詛咒寶珠	诅咒宝珠
+jelly_attack_name_ice_ball	Jelly Collection: an enemy's attack name [MT] [ko reviewed]	ICE BALL	얼음 공	氷の玉	冰球	冰球
+jelly_attack_name_sting	Jelly Collection: an enemy's attack name [MT] [ko reviewed]	STING	독침	毒針	螫刺	蜇刺
+jelly_attack_name_wisp	Jelly Collection: an enemy's attack name [MT] [ko reviewed]	WISP	도깨비불	ウィスプ	鬼火	鬼火
+jelly_attack_name_dragon_egg	Jelly Collection: an enemy's attack name [MT] [ko reviewed]	DRAGON EGG	드래곤 알	ドラゴンの卵	龍蛋	龙蛋
+jelly_attack_name_stone_shield	Jelly Collection: an enemy's attack name [MT] [ko reviewed]	STONE SHIELD	돌 방패	石の盾	石盾	石盾
+jelly_attack_desc_sting	Jelly Collection: what the Jellyfish's sting does [MT] [ko reviewed]	Its sting turns your next planet into a big one. Find a good spot for it!	독침에 쏘이면 다음 행성이 큰 행성으로 바뀌어요. 놓을 자리를 잘 골라요!	次の惑星を大きな惑星に変えてしまう。置く場所を考えよう!	會把下一顆行星變成大行星。幫它找個好位置！	会把下一颗行星变成大行星。帮它找个好位置！
+jelly_attack_desc_wisp	Jelly Collection: what the Foxfire's wisp does [MT] [ko reviewed]	Its wisp steals sun charge. Keep merging to fill the sun again.	도깨비불이 태양 에너지를 훔쳐 가요. 계속 합체해서 다시 채워요.	ウィスプが太陽の力をうばう。合体を続けてまたためよう。	鬼火會偷走太陽的能量。繼續合成把它補滿。	鬼火会偷走太阳的能量。继续合成把它补满。
+jelly_boss_name_comet_whale	Jelly Battle staging: boss name on its cut-in (the Comet Whale boss) [MT] [ko reviewed]	COMET WHALE	혜성 고래	コメットホエール	彗星鯨	彗星鲸
+jelly_boss_name_clockwork_moon	Jelly Battle staging: boss name on its cut-in (the Clockwork Moon boss) [MT] [ko reviewed]	CLOCKWORK MOON	태엽 달	からくりムーン	發條月亮	发条月亮
+jelly_boss_name_nebula_witch	Jelly Battle staging: boss name on its cut-in (the Nebula Witch boss) [MT] [ko reviewed]	NEBULA WITCH	성운 마녀	ネビュラウィッチ	星雲魔女	星云魔女
+jelly_attack_name_tilt	Jelly Collection: an enemy's attack name (the Comet Whale's board gimmick) [MT] [ko reviewed]	TIDAL TILT	기우뚱 물결	タイダルチルト	潮汐傾斜	潮汐倾斜
+jelly_attack_name_squeeze	Jelly Collection: an enemy's attack name (the Clockwork Moon's board gimmick) [MT] [ko reviewed]	SQUEEZE	조여들기	スクイーズ	擠壓	挤压
+jelly_attack_name_float	Jelly Collection: an enemy's attack name (the Nebula Witch's board gimmick) [MT] [ko reviewed]	FLOAT	둥실둥실	ふわふわ	飄浮	飘浮
+jelly_attack_desc_tilt	Jelly Collection: what the Comet Whale's tidal tilt does [MT] [ko reviewed]	Gravity leans to one side for 3 drops. Drop on the high side!	3드롭 동안 중력이 한쪽으로 기울어요. 높은 쪽을 노려요!	3回落とすあいだ重力が片方にかたむく。高い側に落とそう!	三次投放期間重力偏向一邊。往高的那邊放！	三次投放期间重力偏向一边。往高的那边放！
+jelly_attack_desc_squeeze	Jelly Collection: what the Clockwork Moon's squeeze does [MT] [ko reviewed]	The jar's walls close in for 3 drops, then spring back.	3드롭 동안 병의 벽이 좁아졌다가 다시 튕겨 나가요.	3回落とすあいだビンの壁がせまり、そのあと元にもどる。	三次投放期間瓶壁向內擠，之後彈回原位。	三次投放期间瓶壁向内挤，之后弹回原位。
+jelly_attack_desc_float	Jelly Collection: what the Nebula Witch's float does [MT] [ko reviewed]	Gravity drops low for 3 drops. Planets drift and bob.	3드롭 동안 중력이 약해져요. 행성이 둥실둥실 떠다녀요.	3回落とすあいだ重力が弱まる。惑星がふわふわただよう。	三次投放期間重力變弱。行星會漂浮晃動。	三次投放期间重力变弱。行星会漂浮晃动。
+jelly_tip_tilt	Jelly tutorial, first tidal tilt (shown with the Comet Whale) [MT] [ko reviewed]	Tidal tilt! Gravity leans the arrow's way for 3 drops. Drop on the high side.	기우뚱 물결! 3드롭 동안 중력이 화살표 쪽으로 기울어요. 높은 쪽을 노려요.	タイダルチルト! 3回のあいだ重力が矢印の方へ。高い側に落とそう。	潮汐傾斜！三次內重力偏向箭頭那邊。往高的那邊放。	潮汐倾斜！三次内重力偏向箭头那边。往高的那边放。
+jelly_tip_squeeze	Jelly tutorial, first squeeze (shown with the Clockwork Moon) [MT] [ko reviewed]	Squeeze! The walls close in for 3 drops. The red line waits meanwhile.	조여들기! 3드롭 동안 벽이 좁아져요. 그동안 위험선은 기다려 줘요.	スクイーズ! 3回のあいだ壁がせまる。そのあいだ赤い線は待ってくれる。	擠壓！三次內瓶壁向內擠。這段期間紅線會等你。	挤压！三次内瓶壁向内挤。这段期间红线会等你。
+jelly_tip_float	Jelly tutorial, first float (shown with the Nebula Witch) [MT] [ko reviewed]	Float! Gravity is weak for 3 drops. Planets drift, so aim with care.	둥실둥실! 3드롭 동안 중력이 약해요. 행성이 떠다니니 잘 조준해요.	ふわふわ! 3回のあいだ重力が弱い。惑星がただようから、よく狙おう。	飄浮！三次內重力變弱。行星會飄，瞄準要小心。	飘浮！三次内重力变弱。行星会飘，瞄准要小心。
+jelly_branch_cosmos	Jelly upgrade tree: the Cosmos branch (column title; opens at 30 levels owned) [MT] [ko reviewed]	COSMOS	우주	コスモス	宇宙	宇宙
+jelly_branch_cosmos_lock	Jelly upgrade tree: line on the closed Cosmos column ({0} = upgrade levels owned in all that open it) [MT] [ko reviewed]	Opens at {0} levels	총 {0}레벨에 열려요	合計{0}レベルで開放	總等級達{0}時開啟	总等级达{0}时开启
+jelly_upgrade_cosmos_lock	Jelly upgrade detail: the Cosmos root's lock ({0} = levels needed, {1} = levels owned now) [MT] [ko reviewed]	Opens once you own {0} upgrade levels ({1}/{0})	업그레이드 레벨을 {0} 모으면 열려요 ({1}/{0})	アップグレードを合計{0}レベル集めると開きます（{1}/{0}）	升級等級總計達{0}後開啟（{1}/{0}）	升级等级总计达{0}后开启（{1}/{0}）
+jelly_upgrade_name_twin_fireball	Jelly upgrade name [MT] [ko reviewed]	Twin Fireball	쌍둥이 파이어볼	ツイン火の玉	雙子火球	双子火球
+jelly_upgrade_desc_twin_fireball	Jelly upgrade description: Twin Fireball [MT] [ko reviewed]	The sun can hold a second fireball: it fills again while one is ready.	태양에 파이어볼을 하나 더 담을 수 있어요. 하나가 준비된 동안에도 다시 차올라요.	太陽に2つ目の火の玉をためられます。1つ準備できていても、またたまっていきます。	太陽可以再儲存一顆火球：準備好一顆時也會繼續充能。	太阳可以再储存一颗火球：准备好一颗时也会继续充能。
+jelly_upgrade_effect_twin_fireball	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Fireballs the sun holds: {0}	태양이 담는 파이어볼: {0}개	太陽にためられる火の玉: {0}個	太陽可儲存火球：{0}顆	太阳可储存火球：{0}颗
+jelly_upgrade_name_ultra_squish	Jelly upgrade name [MT] [ko reviewed]	Ultra Squish	왕말랑	ウルトラぷにぷに	超軟綿綿	超软绵绵
+jelly_upgrade_desc_ultra_squish	Jelly upgrade description: Ultra Squish [MT] [ko reviewed]	Combos last longer and fresh planets merge sooner.	콤보가 더 오래 이어지고, 새 행성이 더 빨리 합체해요.	コンボが長く続き、新しい惑星がより早く合体します。	連擊持續更久，新的行星更快合併。	连击持续更久，新的行星更快合并。
+jelly_upgrade_effect_ultra_squish	Jelly upgrade effect line ({0}, {1} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Combo window +{0} s, merge delay -{1}%	콤보 시간 +{0}초, 합체 대기 -{1}%	コンボ時間 +{0}秒、合体待ち -{1}%	連擊時間 +{0}秒，合併等待 -{1}%	连击时间 +{0}秒，合并等待 -{1}%
+jelly_upgrade_name_golden_comet	Jelly upgrade name [MT] [ko reviewed]	Golden Comet	황금 혜성	黄金の彗星	黃金彗星	黄金彗星
+jelly_upgrade_desc_golden_comet	Jelly upgrade description: Golden Comet [MT] [ko reviewed]	Now and then a merge comes out golden and pays ten times its Stardust.	가끔 합체한 행성이 황금빛이 되어 별가루를 10배로 줘요.	ときどき合体した惑星が金色になり、スターダストを10倍もらえます。	合併有時會變成金色，給予10倍星塵。	合并有时会变成金色，给予10倍星尘。
+jelly_upgrade_effect_golden_comet	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Golden merge chance: {0}%	황금 합체 확률: {0}%	金色の合体の確率: {0}%	金色合併機率：{0}%	金色合并概率：{0}%
+jelly_upgrade_name_critical_star	Jelly upgrade name [MT] [ko reviewed]	Critical Star	치명타 별	クリティカルスター	暴擊之星	暴击之星
+jelly_upgrade_desc_critical_star	Jelly upgrade description: Critical Star [MT] [ko reviewed]	Merges can land critical hits on enemies for double damage.	합체가 적에게 치명타로 들어가면 피해가 2배가 돼요.	合体が敵にクリティカルし、ダメージが2倍になることがあります。	合併有機會對敵人造成暴擊，傷害加倍。	合并有机会对敌人造成暴击，伤害加倍。
+jelly_upgrade_effect_critical_star	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Critical chance: {0}% (x2 damage)	치명타 확률: {0}% (피해 2배)	クリティカル率: {0}%（ダメージ2倍）	暴擊機率：{0}%（傷害2倍）	暴击概率：{0}%（伤害2倍）
+jelly_upgrade_name_starting_sun	Jelly upgrade name [MT] [ko reviewed]	Starting Sun	시작의 태양	はじまりの太陽	初升太陽	初升太阳
+jelly_upgrade_desc_starting_sun	Jelly upgrade description: Starting Sun [MT] [ko reviewed]	Every run starts with the sun partly charged.	매 판 태양이 조금 차오른 채로 시작해요.	毎回、太陽が少したまった状態で始まります。	每局開始時太陽已部分充能。	每局开始时太阳已部分充能。
+jelly_upgrade_effect_starting_sun	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Sun at the start: {0}%	시작할 때 태양: {0}%	開始時の太陽: {0}%	開局太陽：{0}%	开局太阳：{0}%
+jelly_upgrade_name_boss_bounty	Jelly upgrade name [MT] [ko reviewed]	Boss Bounty	보스 현상금	ボス賞金	頭目賞金	头目赏金
+jelly_upgrade_desc_boss_bounty	Jelly upgrade description: Boss Bounty [MT] [ko reviewed]	Defeated bosses pay more Stardust.	물리친 보스가 별가루를 더 많이 줘요.	倒したボスからもらえるスターダストが増えます。	擊敗的頭目給予更多星塵。	击败的头目给予更多星尘。
+jelly_upgrade_effect_boss_bounty	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Stardust from bosses: +{0}%	보스 별가루: +{0}%	ボスからのスターダスト: +{0}%	頭目星塵：+{0}%	头目星尘：+{0}%
+jelly_upgrade_name_second_wind	Jelly upgrade name [MT] [ko reviewed]	Second Wind	두 번째 바람	セカンドウィンド	第二口氣	第二口气
+jelly_upgrade_desc_second_wind	Jelly upgrade description: Second Wind (works after the Phoenix Feather item, never on the same loss) [MT] [ko reviewed]	Once per run, the first loss blows the top two rows of planets away instead. The Phoenix Feather goes first.	한 판에 한 번, 게임 오버 대신 맨 위 두 줄의 행성을 날려 버려요. 불사조 깃털이 먼저 쓰여요.	1回のプレイで1度だけ、最初の負けの代わりに上の2段の惑星が吹き飛びます。不死鳥の羽が先に使われます。	每局一次，第一次落敗時改為吹走最上面兩排行星。不死鳥之羽會先生效。	每局一次，第一次失败时改为吹走最上面两排行星。不死鸟之羽会先生效。
+jelly_upgrade_effect_second_wind	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText: rows blown away) [MT] [ko reviewed]	Rows blown away once per run: {0}	한 판에 한 번 날리는 줄: {0}줄	1回だけ吹き飛ばす段: {0}段	每局一次吹走：{0}排	每局一次吹走：{0}排
+jelly_upgrade_name_constellation	Jelly upgrade name [MT] [ko reviewed]	Constellation	별자리	星座	星座	星座
+jelly_upgrade_desc_constellation	Jelly upgrade description: Constellation [MT] [ko reviewed]	Every stage you clear in a run adds to your score and your damage, up to +50%.	한 판에서 스테이지를 깰 때마다 점수와 피해가 늘어나요. 최대 +50%.	1回のプレイでステージをクリアするたびに、スコアとダメージが上がります（最大+50%）。	每局每通過一個關卡，分數和傷害都會提高，最多+50%。	每局每通过一个关卡，分数和伤害都会提高，最多+50%。
+jelly_upgrade_effect_constellation	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko reviewed]	Per stage cleared: +{0}% score and damage	스테이지당 점수와 피해 +{0}%	ステージごとに: スコアとダメージ +{0}%	每過一關：分數與傷害 +{0}%	每过一关：分数与伤害 +{0}%
+jelly_daily_title	Jelly daily challenge: title of the hub card, the run's banner and the results ribbon [MT] [ko reviewed]	DAILY CHALLENGE	오늘의 도전	デイリーチャレンジ	每日挑戰	每日挑战
+jelly_daily_bonus_title	Jelly daily challenge: banner title when stage 5 pays the day's bonus [MT] [ko reviewed]	DAILY BONUS	오늘의 보너스	デイリーボーナス	每日獎勵	每日奖励
+jelly_daily_date	Jelly daily challenge: the date ({0} = month number, {1} = English short month, {2} = day) [MT] [ko reviewed]	{1} {2}	{0}월 {2}일	{0}月{2}日	{0}月{2}日	{0}月{2}日
+jelly_daily_best	Jelly daily hub card: today's best stage ({0} = stage) [MT] [ko reviewed]	Best today: stage {0}	오늘 최고: 스테이지 {0}	今日の最高: ステージ{0}	今日最佳：第{0}關	今日最佳：第{0}关
+jelly_daily_best_none	Jelly daily hub card: no daily run today yet [MT] [ko reviewed]	Not played yet today	오늘은 아직 안 했어요	今日はまだ遊んでいません	今天還沒挑戰	今天还没挑战
+jelly_daily_streak	Jelly daily hub card: the streak of days ({0} = days, 2 or more) [MT] [ko reviewed]	Streak: {0} days	연속 {0}일	連続{0}日	連續{0}天	连续{0}天
+jelly_daily_streak_one	Jelly daily hub card: a streak of one day [MT] [ko reviewed]	Streak: 1 day	연속 1일	連続1日	連續1天	连续1天
+jelly_daily_streak_none	Jelly daily hub card: no streak (never played, or a day was missed) [MT] [ko reviewed]	No streak yet	아직 연속 도전 없음	連続記録なし	尚無連續紀錄	尚无连续纪录
+jelly_daily_bonus_open	Jelly daily hub card: the bonus clearing stage 5 pays today ({0} = Stardust) [MT] [ko reviewed]	Clear stage 5: +{0} Stardust	스테이지 5 클리어: 별가루 +{0}	ステージ5クリア: スターダスト+{0}	通過第5關：星塵 +{0}	通过第5关：星尘 +{0}
+jelly_daily_bonus_done	Jelly daily hub card: today's stage-5 bonus was collected [MT] [ko reviewed]	Today's bonus collected	오늘 보너스 받았어요	今日のボーナス獲得済み	已領取今日獎勵	已领取今日奖励
+jelly_results_part_daily	Jelly results Stardust breakdown: the daily challenge's stage-5 bonus [MT] [ko reviewed]	Daily	도전	デイリー	每日	每日
+jelly_daily_rule_name_long_fuses	Jelly daily rule name [MT] [ko reviewed]	Long Fuses	긴 도화선	長い導火線	長導火線	长导火线
+jelly_daily_rule_desc_long_fuses	Jelly daily rule: what it does [MT] [ko reviewed]	Fires burn 2 more drops before they blow.	불이 터지기 전까지 2드롭 더 버텨요.	火が爆発するまで2回多くもちます。	火焰爆炸前多撐2次投放。	火焰爆炸前多撑2次投放。
+jelly_daily_rule_name_double_rocks	Jelly daily rule name [MT] [ko reviewed]	Rock Storm	바위 폭풍	岩の嵐	岩石風暴	岩石风暴
+jelly_daily_rule_desc_double_rocks	Jelly daily rule: what it does [MT] [ko reviewed]	Rock attacks drop twice as many rocks.	바위 공격에 바위가 두 배로 떨어져요.	岩の攻撃で落ちる岩が2倍になります。	岩石攻擊落下的岩石加倍。	岩石攻击落下的岩石加倍。
+jelly_daily_rule_name_late_start	Jelly daily rule name [MT] [ko reviewed]	Late Start	늦은 출발	遅めのスタート	延後出發	延后出发
+jelly_daily_rule_desc_late_start	Jelly daily rule: what it does [MT] [ko reviewed]	The run starts at stage 3.	스테이지 3부터 시작해요.	ステージ3から始まります。	從第3關開始。	从第3关开始。
+jelly_daily_rule_name_frost_family	Jelly daily rule name [MT] [ko reviewed]	Frost Front	서리 전선	寒波	寒流來襲	寒流来袭
+jelly_daily_rule_desc_frost_family	Jelly daily rule: what it does [MT] [ko reviewed]	Only frost enemies come (bosses still do).	얼음 적만 나와요 (보스는 그대로).	氷の敵だけが出ます（ボスはそのまま）。	只會出現冰霜敵人（頭目照常）。	只会出现冰霜敌人（头目照常）。
+jelly_daily_rule_name_stone_family	Jelly daily rule name [MT] [ko reviewed]	Stone Crowd	돌팔매 부대	岩の群れ	岩石大軍	岩石大军
+jelly_daily_rule_desc_stone_family	Jelly daily rule: what it does [MT] [ko reviewed]	Only rock throwers come (bosses still do).	바위를 던지는 적만 나와요 (보스는 그대로).	岩を投げる敵だけが出ます（ボスはそのまま）。	只會出現丟岩石的敵人（頭目照常）。	只会出现丢岩石的敌人（头目照常）。
+jelly_daily_rule_name_trick_family	Jelly daily rule name [MT] [ko reviewed]	Trick Parade	장난꾸러기 행진	いたずら行進	惡作劇遊行	恶作剧游行
+jelly_daily_rule_desc_trick_family	Jelly daily rule: what it does [MT] [ko reviewed]	Only tricksters come (bosses still do).	장난꾸러기 적만 나와요 (보스는 그대로).	いたずら好きの敵だけが出ます（ボスはそのまま）。	只會出現搗蛋的敵人（頭目照常）。	只会出现捣蛋的敌人（头目照常）。
+jelly_daily_rule_name_moon_gravity	Jelly daily rule name [MT] [ko reviewed]	Moon Gravity	달 중력	月の重力	月球重力	月球重力
+jelly_daily_rule_desc_moon_gravity	Jelly daily rule: what it does [MT] [ko reviewed]	Gravity is low on even stages.	짝수 스테이지에서는 중력이 약해요.	偶数ステージは重力が弱くなります。	偶數關卡重力變弱。	偶数关卡重力变弱。
+jelly_daily_rule_name_two_cards	Jelly daily rule name [MT] [ko reviewed]	Slim Pickings	아쉬운 선택	少ない選択肢	選擇不多	选择不多
+jelly_daily_rule_desc_two_cards	Jelly daily rule: what it does [MT] [ko reviewed]	Item offers show only 2 cards.	아이템 카드가 2장만 나와요.	アイテムの候補が2枚だけになります。	道具只會出現2張卡。	道具只会出现2张卡。
+jelly_daily_rule_name_double_stardust	Jelly daily rule name [MT] [ko reviewed]	Stardust Shower	별가루 소나기	スターダストシャワー	星塵雨	星尘雨
+jelly_daily_rule_desc_double_stardust	Jelly daily rule: what it does [MT] [ko reviewed]	This run's Stardust is doubled.	이번 판은 별가루가 두 배예요.	このプレイのスターダストが2倍になります。	本局星塵加倍。	本局星尘加倍。
+jelly_daily_rule_name_tough_enemies	Jelly daily rule name [MT] [ko reviewed]	Tough Crowd	튼튼한 적들	タフな敵たち	強悍敵群	强悍敌群
+jelly_daily_rule_desc_tough_enemies	Jelly daily rule: what it does [MT] [ko reviewed]	Enemies have 30% more health.	적의 체력이 30% 더 많아요.	敵の体力が30%多くなります。	敵人生命值增加30%。	敌人生命值增加30%。
+jelly_options_opening	Jelly options: opening row label (its value replays the hub's opening) [MT] [ko reviewed]	OPENING	오프닝	オープニング	開場動畫	开场动画
+jelly_opening_skip	Jelly opening: how to skip it (any button or a click) [MT] [ko reviewed]	Any button: skip	아무 버튼: 건너뛰기	ボタン: スキップ	任意鍵：略過	任意键：跳过
+jelly_skill_name_moon_vortex	Jelly cat skill name (White Kitty's skill) [MT] [ko glossary]	Moon Vortex	달빛 소용돌이	月のうずまき	月光漩渦	月光漩涡
+jelly_skill_desc_moon_vortex	Jelly cat skill description (wardrobe): a vortex under the cat pulls planets in, matches merge at once and keep the combo [MT] [ko glossary]	A moon vortex opens under the cat and pulls planets in. Matching planets merge at once and keep the combo going.	냥이 아래에 달빛 소용돌이가 열려 행성을 끌어당겨요. 같은 행성은 바로 합체하고 콤보가 계속 이어져요.	ねこの下に月のうずまきが開いて惑星を引き寄せます。同じ惑星はすぐに合体し、コンボが続きます。	貓咪下方打開月光漩渦，把行星吸過來。同種行星立刻合成，連擊持續不斷。	猫咪下方打开月光漩涡，把行星吸过来。同种行星立刻合成，连击持续不断。
+jelly_skill_hint_moon_vortex	Jelly cat skill, one short line for the tutorial tip ({1}) [MT] [ko glossary]	a vortex pulls planets together.	소용돌이가 행성을 끌어모아요.	うずが惑星を引き寄せます。	漩渦把行星聚在一起。	漩涡把行星聚在一起。
+jelly_skill_name_tiger_claw	Jelly cat skill name (Tiger Kitty's skill) [MT] [ko glossary]	Tiger Claw	호랑 발톱	タイガークロー	猛虎爪擊	猛虎爪击
+jelly_skill_desc_tiger_claw	Jelly cat skill description (wardrobe): three slashes, small planets shatter for points, hazards on the lines break, Battle: a big hit [MT] [ko glossary]	Three claw slashes cut across the pile. Small planets shatter for points and hazards on the lines break. In Battle, the enemy takes a big hit.	발톱 세 줄기가 행성 더미를 가르고 지나가요. 작은 행성은 부서져 점수가 되고 선 위의 방해물도 깨져요. 배틀에서는 적에게 큰 피해를 줘요.	3本のツメが惑星の山を切り裂きます。小さな惑星は砕けて得点になり、線上の障害物も壊れます。バトルでは敵に大ダメージ。	三道爪痕劃過行星堆。小行星碎裂變成分數，線上的障礙物也會破碎。戰鬥中對敵人造成重擊。	三道爪痕划过行星堆。小行星碎裂变成分数，线上的障碍物也会破碎。战斗中对敌人造成重击。
+jelly_skill_hint_tiger_claw	Jelly cat skill, one short line for the tutorial tip ({1}) [MT] [ko glossary]	claws shatter small planets.	발톱이 작은 행성을 부숴요.	ツメが小さな惑星を砕きます。	爪擊擊碎小行星。	爪击击碎小行星。
+jelly_skill_name_soda_fizz	Jelly cat skill name (Soda Space Kitty's skill) [MT] [ko glossary]	Soda Fizz	톡톡 소다	シュワシュワソーダ	氣泡汽水	气泡汽水
+jelly_skill_desc_soda_fizz	Jelly cat skill description (wardrobe): bubbles lift and resettle the pile, frees frozen/cursed planets, orbs and ice balls fizz away, next 5 merges x2 [MT] [ko glossary]	Fizzing bubbles lift the pile so it settles again. Frozen and cursed planets go free, curse orbs and ice balls fizz away, and the next 5 merges score double.	보글보글 거품이 행성 더미를 띄워 다시 자리 잡게 해요. 얼거나 저주받은 행성이 풀려나고 저주 구슬과 얼음 공은 녹아 없어지며, 다음 합체 5번은 점수가 두 배예요.	シュワシュワの泡が惑星の山を持ち上げ、もう一度落ち着かせます。凍った惑星や呪われた惑星は自由になり、呪いのオーブと氷の玉は消え、次の5回の合体はスコア2倍。	氣泡把行星堆托起，讓它重新落定。結冰或被詛咒的行星會解放，詛咒寶珠和冰球會消失，接下來5次合成分數加倍。	气泡把行星堆托起，让它重新落定。结冰或被诅咒的行星会解放，诅咒宝珠和冰球会消失，接下来5次合成分数加倍。
+jelly_skill_hint_soda_fizz	Jelly cat skill, one short line for the tutorial tip ({1}) [MT] [ko glossary]	bubbles loosen the pile and free stuck planets.	거품이 더미를 풀고 묶인 행성을 풀어 줘요.	泡が山をほぐし、動けない惑星を自由にします。	氣泡鬆開行星堆，解放被困的行星。	气泡松开行星堆，解放被困的行星。
+jelly_skill_name_meteor_rain	Jelly cat skill name (Ember Kitty's skill, phase 2) [MT] [ko glossary]	Meteor Rain	유성비	流星雨	流星雨	流星雨
+jelly_skill_desc_meteor_rain	Jelly cat skill description (wardrobe): three meteors set the biggest planet in each third of the jar burning; hazards they hit break [MT] [ko glossary]	Three meteors fall on the biggest planet in each third of the jar and set it burning. Hazards they hit break.	유성 세 개가 병의 세 구역에서 가장 큰 행성에 떨어져 불을 붙여요. 맞은 방해물은 깨져요.	3つの流星が、びんの3つの区画でいちばん大きな惑星に落ちて火をつけます。当たった障害物は壊れます。	三顆流星落在瓶子三個區域中最大的行星上，讓它燃燒。被擊中的障礙物會破碎。	三颗流星落在瓶子三个区域中最大的行星上，让它燃烧。被击中的障碍物会破碎。
+jelly_skill_hint_meteor_rain	Jelly cat skill, one short line for the tutorial tip ({1}) [MT] [ko glossary]	meteors set the biggest planets burning.	유성이 큰 행성에 불을 붙여요.	流星が大きな惑星に火をつけます。	流星點燃最大的行星。	流星点燃最大的行星。
+jelly_skill_name_aurora_veil	Jelly cat skill name (Aurora Kitty's skill, phase 2) [MT] [ko glossary]	Aurora Veil	오로라 장막	オーロラのベール	極光帷幕	极光帷幕
+jelly_skill_desc_aurora_veil	Jelly cat skill description (wardrobe): 8 s veil, the lose line waits, the top is pressed down; Battle: blocks the next attack [MT] [ko glossary]	An aurora veil settles over the pile for 8 seconds: the red line waits and the top is pressed down. In Battle, it also blocks the enemy's next attack.	8초 동안 오로라 장막이 행성 더미를 덮어요. 빨간 위험선이 기다려 주고 위쪽 행성을 눌러 줘요. 배틀에서는 적의 다음 공격도 막아요.	8秒間、オーロラのベールが惑星の山をおおいます。赤い線は待ってくれて、上の惑星を押し下げます。バトルでは敵の次の攻撃も防ぎます。	極光帷幕覆蓋行星堆8秒：紅線會等待，上方的行星被壓下。戰鬥中還能擋下敵人的下一次攻擊。	极光帷幕覆盖行星堆8秒：红线会等待，上方的行星被压下。战斗中还能挡下敌人的下一次攻击。
+jelly_skill_hint_aurora_veil	Jelly cat skill, one short line for the tutorial tip ({1}) [MT] [ko glossary]	a veil holds the red line and presses the top down.	장막이 위험선을 지키고 위쪽을 눌러 줘요.	ベールが赤い線を守り、上を押し下げます。	帷幕守住紅線，把上方壓下。	帷幕守住红线，把上方压下。
+jelly_skin_name_ember	Jelly wardrobe: cat skin name (ash-rose cat with ember markings, phase 2) [MT] [ko glossary]	Ember Kitty	불씨 냥이	ひのこねこ	火花貓	火花猫
+jelly_skin_name_aurora	Jelly wardrobe: cat skin name (cream cat with an aurora scarf, phase 2) [MT] [ko glossary]	Aurora Kitty	오로라 냥이	オーロラねこ	極光貓	极光猫
+jelly_skin_skill	Jelly wardrobe: label over the skin's skill on its card [MT] [ko glossary]	SKILL	스킬	スキル	技能	技能
+jelly_skill_ready	Jelly HUD: pop over the skill meter when it fills [MT] [ko glossary]	SKILL READY!	스킬 준비!	スキル準備OK!	技能就緒！	技能就绪！
+jelly_skill_fizz_bonus	Jelly board popup over a Soda Fizz bonus merge (score x2) [MT] [ko glossary]	FIZZ x2	톡톡 x2	シュワ x2	氣泡 x2	气泡 x2
+jelly_tip_skill_kb	Jelly tutorial, first full skill meter (keyboard and mouse); {0} = the worn cat's skill name, {1} = its hint line [MT] [ko glossary]	Skill ready! Shift or middle-click casts {0}: {1} Merges fill it again, big ones faster.	스킬 준비! Shift·휠 클릭으로 {0}! {1} 합체로 다시 차요.	スキル準備OK! Shift/ホイールクリックで{0}！{1}合体でまたたまります。	技能就緒！按 Shift 或滑鼠中鍵施放{0}：{1}合成會再充能，越大越快。	技能就绪！按 Shift 或鼠标中键施放{0}：{1}合成会再充能，越大越快。
+jelly_tip_skill_pad	Jelly tutorial, first full skill meter (gamepad); {0} = the worn cat's skill name, {1} = its hint line [MT] [ko glossary]	Skill ready! Press RB to cast {0}: {1} Merges fill it again, big ones faster.	스킬 준비! RB 버튼으로 {0}! {1} 합체로 다시 차요.	スキル準備OK! RBで{0}！{1}合体でまたたまります。	技能就緒！按 RB 施放{0}：{1}合成會再充能，越大越快。	技能就绪！按 RB 施放{0}：{1}合成会再充能，越大越快。
+jelly_tip_sun_hunger	Jelly tutorial, the first fireball down: each fireball makes the sun need more merges for the next one, its count shows it (fire pressure) [MT] [ko glossary]	The sun got hungrier! Each fireball makes the next one need more merges. Watch its count.	태양이 더 배고파졌어요! 파이어볼마다 다음 파이어볼엔 합체가 더 필요해요.	太陽がもっと腹ぺこに! 火の玉を使うたび、次はもっと合体が必要。	太陽更餓了！每用一顆火球，下一顆就要更多次合成。	太阳更饿了！每用一颗火球，下一颗就要更多次合成。
+jelly_trophy_family_skill	Jelly trophy family name (a column of the Trophies panel) [MT] [ko glossary]	SKILL	스킬	スキル	技能	技能
+jelly_trophy_name_skill_casts_10	Jelly trophy name [MT] [ko glossary]	Paw Magic	냥냥 마법	にゃんにゃんマジック	喵喵魔法	喵喵魔法
+jelly_trophy_cond_skill_casts_10	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko glossary]	Cast your cat's skill {0} times.	냥이 스킬 {0}번 쓰기	ねこのスキルを{0}回使う。	施放貓咪技能 {0} 次。	施放猫咪技能 {0} 次。
+jelly_trophy_name_skill_casts_100	Jelly trophy name [MT] [ko glossary]	Skill Master	스킬 달인	スキルの達人	技能大師	技能大师
+jelly_trophy_cond_skill_casts_100	Jelly trophy condition ({0} = the goal, already grouped like 5,000) [MT] [ko glossary]	Cast skills {0} times in total.	스킬 총 {0}번 쓰기	スキルを合計{0}回使う。	累計施放技能 {0} 次。	累计施放技能 {0} 次。
+jelly_trophy_name_big_moment	Jelly trophy name [MT] [ko glossary]	Perfect Moment	완벽한 한 방	かんぺきな一撃	完美一擊	完美一击
+jelly_trophy_cond_big_moment	Jelly trophy condition ({0} = the goal): one cast's yield (merges in the vortex, shatters and broken hazards, rescues, merges under the veil; Meteor Rain: planets lit, hazards broken and the merges its fires pay) [MT] [ko glossary]	Get {0} merges, shatters or rescues from one skill (Meteor Rain: its fires' merges count).	스킬 한 번으로 합체·파괴·해제 {0}번 하기 (유성비는 불꽃 합체 포함)	1回のスキルで合体・破壊・解放を{0}回する（流星雨は炎の合体も含む）。	一次技能達成 {0} 次合成、擊碎或解放（流星雨計入火焰合成）。	一次技能达成 {0} 次合成、击碎或解放（流星雨计入火焰合成）。
+jelly_trophy_name_cats_finish	Jelly trophy name [MT] [ko glossary]	Cat's Finish	냥이의 마무리	ねこのフィニッシュ	貓咪終結技	猫咪终结技
+jelly_trophy_cond_cats_finish	Jelly trophy condition: the hit that beats a boss came from a skill, or from a merge it helped (in the vortex, fizzy, carrying a meteor's fire, under the veil) [MT] [ko glossary]	Beat a boss with a skill's hit or a merge it helped.	스킬의 공격이나 스킬이 도운 합체로 보스 물리치기	スキルの攻撃か、スキルが助けた合体でボスを倒す。	用技能的攻擊或技能助攻的合成打倒頭目。	用技能的攻击或技能助攻的合成打倒头目。
+jelly_upgrade_name_quick_paws	Jelly upgrade name [MT] [ko glossary]	Quick Paws	재빠른 발	すばやい肉球	敏捷肉球	敏捷肉球
+jelly_upgrade_desc_quick_paws	Jelly upgrade description: Quick Paws [MT] [ko glossary]	Your cat's skill meter needs less charge.	냥이 스킬 게이지가 더 빨리 차요.	ねこのスキルゲージが早くたまります。	貓咪的技能量表充得更快。	猫咪的技能量表充得更快。
+jelly_upgrade_effect_quick_paws	Jelly upgrade effect line ({0} = numbers from JellyUpgradeText) [MT] [ko glossary]	Skill meter: -{0}%	스킬 게이지: -{0}%	スキルゲージ: -{0}%	技能量表：-{0}%	技能量表：-{0}%
+jelly_hub_expedition	Jelly hub button: the Expedition mode [MT] [ko glossary]	EXPEDITION	원정	遠征	遠征	远征
+jelly_hub_expedition_hint	Jelly hub Expedition card, one line under the title [MT] [ko glossary]	three sectors to the final boss	세 구역을 지나 마지막 보스까지	3つのセクターをこえて最後のボスへ	穿越三個星區，直達最終頭目	穿越三个星区，直达最终首领
+jelly_hub_expedition_best	Jelly hub Expedition card: best result ({0} = sector number) [MT] [ko glossary]	Best: sector {0}	최고 기록: 구역 {0}	ベスト：セクター{0}	最佳：星區 {0}	最佳：星区 {0}
+jelly_hub_expedition_cleared	Jelly hub Expedition card: clears so far [MT] [ko glossary]	Cleared x{0}	클리어 {0}회	クリア {0}回	通關 {0} 次	通关 {0} 次
+jelly_hub_expedition_continue	Jelly hub Expedition card: a saved expedition can be resumed ({0} = sector) [MT] [ko glossary]	Continue: sector {0}	이어하기: 구역 {0}	つづきから：セクター{0}	繼續：星區 {0}	继续：星区 {0}
+jelly_hub_expedition_locked	Jelly hub Expedition card while locked [MT] [ko glossary]	Opens after your first boss in Battle	배틀에서 첫 보스를 물리치면 열려요	バトルで最初のボスを倒すと開放	在戰鬥中擊敗第一個頭目後開放	在战斗中击败第一个首领后开放
+jelly_exp_start_title	Jelly Expedition Set Out panel title [MT] [ko glossary]	SET OUT	출발 준비	出発準備	出發準備	出发准备
+jelly_exp_start_rank	Jelly Expedition Set Out panel: the chosen Star Rank [MT] [ko glossary]	STAR RANK {0}	별 등급 {0}	スターランク {0}	星級 {0}	星级 {0}
+jelly_exp_start_go	Jelly Expedition Set Out panel: start button [MT] [ko glossary]	SET OUT	출발하기	出発する	出發	出发
+jelly_exp_start_best	Jelly Expedition Set Out panel: best result at this rank ({0} = cleared or a sector line) [MT] [ko glossary]	Best: {0}	최고 기록: {0}	ベスト：{0}	最佳：{0}	最佳：{0}
+jelly_exp_start_cleared	Jelly Expedition Set Out panel: this rank was cleared [MT] [ko glossary]	cleared	클리어	クリア	已通關	已通关
+jelly_exp_start_locked	Jelly Expedition Set Out panel: a locked rank ({0} = the rank to clear first) [MT] [ko glossary]	Clear Star Rank {0} to open	별 등급 {0} 클리어로 열려요	スターランク{0}をクリアで開放	通關星級 {0} 後開放	通关星级 {0} 后开放
+jelly_exp_start_legend	Jelly Expedition Set Out panel input legend [MT] [ko glossary]	Left / Right: rank   Confirm: set out   Cancel: back	왼쪽 / 오른쪽: 등급   확인: 출발   취소: 뒤로	左 / 右：ランク   決定：出発   キャンセル：戻る	左 / 右：星級   確認：出發   取消：返回	左 / 右：星级   确认：出发   取消：返回
+jelly_exp_abandon	Jelly Expedition pause menu: give up the run [MT] [ko glossary]	Abandon expedition	원정 포기	遠征をあきらめる	放棄遠征	放弃远征
+jelly_exp_abandon_confirm	Jelly Expedition: confirm abandoning [MT] [ko glossary]	Abandon this expedition? You keep the Stardust earned so far.	이번 원정을 포기할까요? 지금까지 모은 별가루는 그대로 받아요.	この遠征をあきらめますか？ここまでのスターダストはもらえます。	要放棄這次遠征嗎？目前獲得的星塵會保留。	要放弃这次远征吗？目前获得的星尘会保留。
+jelly_exp_rank_rule_0	Jelly Expedition Star Rank 0 rule [MT] [ko glossary]	No extra rules.	추가 규칙이 없어요.	追加ルールなし。	沒有額外規則。	没有额外规则。
+jelly_exp_rank_rule_1	Jelly Expedition Star Rank 1 rule [MT] [ko glossary]	Elites gain one more power.	정예 적의 특성이 하나 늘어나요.	エリートの特性が1つ増える。	精英多一個特性。	精英多一个特性。
+jelly_exp_rank_rule_2	Jelly Expedition Star Rank 2 rule [MT] [ko glossary]	Enemies have +10% health.	적의 체력이 10% 늘어나요.	敵の体力+10%。	敵人體力 +10%。	敌人体力 +10%。
+jelly_exp_rank_rule_3	Jelly Expedition Star Rank 3 rule [MT] [ko glossary]	Shop prices +25%.	상점 가격이 25% 올라요.	ショップの価格+25%。	商店價格 +25%。	商店价格 +25%。
+jelly_exp_rank_rule_4	Jelly Expedition Star Rank 4 rule [MT] [ko glossary]	Bosses attack one drop sooner.	보스가 1드롭 더 빨리 공격해요.	ボスの攻撃が1回早まる。	頭目提早一次攻擊。	首领提早一次攻击。
+jelly_exp_rank_rule_5	Jelly Expedition Star Rank 5 rule [MT] [ko glossary]	Start with 2 hearts.	하트 2개로 시작해요.	ハート2つでスタート。	以 2 顆愛心開始。	以 2 颗爱心开始。
+jelly_exp_rank_rule_6	Jelly Expedition Star Rank 6 rule [MT] [ko glossary]	Moonstone rewards -25%.	월장석 보상이 25% 줄어요.	ムーンストーンの報酬-25%。	月長石獎勵 -25%。	月长石奖励 -25%。
+jelly_exp_rank_rule_7	Jelly Expedition Star Rank 7 rule (replaces rank 2's +10%) [MT] [ko glossary]	Enemies have +20% health instead.	적의 체력이 대신 20% 늘어나요.	敵の体力が代わりに+20%。	敵人體力改為 +20%。	敌人体力改为 +20%。
+jelly_exp_rank_rule_8	Jelly Expedition Star Rank 8 rule [MT] [ko glossary]	The Nebula Queen gains a power, and her third phase starts at 35%.	성운 여왕이 특성을 얻고, 체력 35%에서 3페이즈가 시작돼요.	星雲の女王に特性がつき、体力35%で第3形態に。	星雲女王獲得特性，體力 35% 時進入第三階段。	星云女王获得特性，体力 35% 时进入第三阶段。
+jelly_exp_rank_unlocked	Jelly Expedition toast: a new Star Rank opened [MT] [ko glossary]	Star Rank {0} unlocked!	별 등급 {0} 열림!	スターランク{0} 開放！	星級 {0} 已開放！	星级 {0} 已开放！
+jelly_exp_sector	Jelly Expedition map title ({0} = 1..3) [MT] [ko glossary]	SECTOR {0}	구역 {0}	セクター{0}	星區 {0}	星区 {0}
+jelly_exp_sector_name_1	Jelly Expedition sector 1 name (the Pisces constellation) [MT] [ko glossary]	Pisces Drift	물고기자리 표류	うお座の漂流	雙魚座漂流帶	双鱼座漂流带
+jelly_exp_sector_name_2	Jelly Expedition sector 2 name (the Aquarius constellation) [MT] [ko glossary]	Aquarius Stream	물병자리 물길	みずがめ座の流れ	水瓶座星流	水瓶座星流
+jelly_exp_sector_name_3	Jelly Expedition sector 3 name (the Capricorn constellation) [MT] [ko glossary]	Capricorn Rift	염소자리 균열	やぎ座の裂け目	摩羯座裂隙	摩羯座裂隙
+jelly_exp_map_legend	Jelly Expedition map input legend [MT] [ko glossary]	Arrows: choose   Confirm: go	방향키: 고르기   확인: 이동	矢印：選ぶ   決定：進む	方向鍵：選擇   確認：前進	方向键：选择   确认：前进
+jelly_exp_tag	Jelly Expedition HUD tag beside the stage title ({0} = sector, {1} = node kind) [MT] [ko glossary]	SECTOR {0} · {1}	구역 {0} · {1}	セクター{0}・{1}	星區 {0} · {1}	星区 {0} · {1}
+jelly_exp_moonstones	Jelly Expedition run currency label [MT] [ko glossary]	MOONSTONES	월장석	ムーンストーン	月長石	月长石
+jelly_exp_hearts	Jelly Expedition hearts label [MT] [ko glossary]	HEARTS	하트	ハート	愛心	爱心
+jelly_exp_info_family	Jelly Expedition map info: the enemy type of a fight node ({0} = family) [MT] [ko glossary]	Enemy type: {0}	적 유형: {0}	敵のタイプ：{0}	敵人類型：{0}	敌人类型：{0}
+jelly_exp_info_affixes	Jelly Expedition map info: an elite's powers ({0} = names) [MT] [ko glossary]	Powers: {0}	특성: {0}	特性：{0}	特性：{0}	特性：{0}
+jelly_exp_family_frost	Jelly Expedition enemy family (Ice Golem, Snowfox, Snowfluff) [MT] [ko glossary]	Frost	서리	氷	冰霜	冰霜
+jelly_exp_family_stone	Jelly Expedition enemy family (Cloudsheep, Drone, Snake, Spiritling) [MT] [ko glossary]	Stone	돌	岩	岩石	岩石
+jelly_exp_family_trick	Jelly Expedition enemy family (Fish, Foxfire, Jellyfish, Naga, Wizard) [MT] [ko glossary]	Trick	장난	いたずら	惡作劇	恶作剧
+jelly_exp_node_battle	Jelly Expedition node: a regular fight [MT] [ko glossary]	ENEMY	적	敵	敵人	敌人
+jelly_exp_node_battle_desc	Jelly Expedition node description [MT] [ko glossary]	A regular fight. Win Moonstones and item cards.	일반 전투예요. 이기면 월장석과 아이템 카드를 받아요.	通常の戦い。勝つとムーンストーンとアイテムカード。	一般戰鬥。獲勝可得月長石和道具卡。	一般战斗。获胜可得月长石和道具卡。
+jelly_exp_node_elite	Jelly Expedition node: an elite fight [MT] [ko glossary]	ELITE	정예 적	エリート	精英	精英
+jelly_exp_node_elite_desc	Jelly Expedition node description [MT] [ko glossary]	A tough enemy with special powers. Better rewards and a rare card.	특성을 가진 강한 적이에요. 보상이 더 좋고 희귀 카드도 나와요.	特性をもつ強敵。報酬が多く、レアカードも出る。	擁有特性的強敵。獎勵更好，還有稀有卡。	拥有特性的强敌。奖励更好，还有稀有卡。
+jelly_exp_node_event	Jelly Expedition node: an event [MT] [ko glossary]	EVENT	이벤트	イベント	事件	事件
+jelly_exp_node_event_desc	Jelly Expedition node description [MT] [ko glossary]	Something happens out here. Choose wisely.	무언가 일어나요. 잘 골라요.	何かが起こる。よく考えて選ぼう。	這裡會發生一些事。好好選擇。	这里会发生一些事。好好选择。
+jelly_exp_node_shop	Jelly Expedition node: the shop [MT] [ko glossary]	STAR SHOP	별 상점	星のショップ	星星商店	星星商店
+jelly_exp_node_shop_desc	Jelly Expedition node description [MT] [ko glossary]	Spend Moonstones on items and help.	월장석으로 아이템과 도움을 사요.	ムーンストーンでアイテムや助けを買える。	用月長石購買道具和幫助。	用月长石购买道具和帮助。
+jelly_exp_node_rest	Jelly Expedition node: a campfire rest [MT] [ko glossary]	REST	휴식	休憩	休息	休息
+jelly_exp_node_rest_desc	Jelly Expedition node description [MT] [ko glossary]	Mend a heart, tidy the jar or polish an item.	하트 회복, 병 정리, 아이템 강화 중 하나를 골라요.	ハート回復、瓶の整理、アイテム強化から1つ。	回復愛心、整理瓶子或強化道具，三選一。	回复爱心、整理瓶子或强化道具，三选一。
+jelly_exp_node_treasure	Jelly Expedition node: a treasure chest [MT] [ko glossary]	TREASURE	보물	宝物	寶藏	宝藏
+jelly_exp_node_treasure_desc	Jelly Expedition node description [MT] [ko glossary]	A chest of rare items.	희귀 아이템이 든 상자예요.	レアアイテム入りの宝箱。	裝著稀有道具的寶箱。	装着稀有道具的宝箱。
+jelly_exp_node_boss	Jelly Expedition node: the sector boss [MT] [ko glossary]	BOSS	보스	ボス	頭目	首领
+jelly_exp_node_boss_desc	Jelly Expedition node description [MT] [ko glossary]	The sector's boss. Beat it to cross into the next sector.	구역의 보스예요. 물리치면 다음 구역으로 넘어가요.	セクターのボス。倒すと次のセクターへ。	星區的頭目。擊敗它就能前往下一個星區。	星区的首领。击败它就能前往下一个星区。
+jelly_exp_node_final_desc	Jelly Expedition node description (sector 3 boss) [MT] [ko glossary]	The last boss of the expedition. Good luck!	원정의 마지막 보스예요. 힘내요!	遠征の最後のボス。がんばって！	遠征的最終頭目。加油！	远征的最终首领。加油！
+jelly_affix_name_armored	Jelly elite power name [MT] [ko glossary]	ARMORED	철갑	装甲	裝甲	装甲
+jelly_affix_hint_armored	Jelly elite power: rule and counter, one line [MT] [ko glossary]	Takes half damage until a burning hit cracks its armour.	불타는 공격으로 갑옷을 깨기 전까지 피해를 절반만 받아요.	燃える攻撃で鎧を割るまで、ダメージは半分。	被燃燒攻擊打破裝甲前，只受一半傷害。	被燃烧攻击打破装甲前，只受一半伤害。
+jelly_affix_name_swift	Jelly elite power name [MT] [ko glossary]	SWIFT	신속	迅速	迅捷	迅捷
+jelly_affix_hint_swift	Jelly elite power: rule and counter, one line [MT] [ko glossary]	Attacks one drop sooner. Shields help.	1드롭 더 빨리 공격해요. 방패가 도움이 돼요.	攻撃が1回早い。シールドが役に立つ。	提早一次攻擊。護盾很有用。	提早一次攻击。护盾很有用。
+jelly_affix_name_splitter	Jelly elite power name [MT] [ko glossary]	SPLITTER	분열	分裂	分裂	分裂
+jelly_affix_hint_splitter	Jelly elite power: rule and counter, one line [MT] [ko glossary]	At half health it throws rocks. Keep fire ready.	체력이 절반이 되면 바위를 던져요. 불을 준비해요.	体力半分で岩を投げる。火を用意しよう。	體力剩一半時會丟岩石。先準備好火焰。	体力剩一半时会丢岩石。先准备好火焰。
+jelly_affix_name_mirror	Jelly elite power name [MT] [ko glossary]	MIRROR	거울	ミラー	鏡面	镜面
+jelly_affix_hint_mirror	Jelly elite power: rule and counter, one line [MT] [ko glossary]	Reflects big hits as a curse orb. Small hits crack the mirror.	큰 공격은 저주 구슬로 반사해요. 작은 공격으로 거울을 깨요.	大きな攻撃は呪いのオーブではね返す。小さな攻撃で鏡を割ろう。	大攻擊會被反射成詛咒寶珠。用小攻擊打碎鏡子。	大攻击会被反射成诅咒宝珠。用小攻击打碎镜子。
+jelly_affix_name_vampiric	Jelly elite power name [MT] [ko glossary]	VAMPIRIC	흡혈	吸血	吸血	吸血
+jelly_affix_hint_vampiric	Jelly elite power: rule and counter, one line [MT] [ko glossary]	Heals when its attack lands. Blocked attacks heal nothing.	공격이 맞으면 체력을 회복해요. 막으면 회복하지 못해요.	攻撃が当たると回復する。防げば回復しない。	攻擊命中時會回復。擋下就不會回復。	攻击命中时会回复。挡下就不会回复。
+jelly_affix_name_frenzied	Jelly elite power name [MT] [ko glossary]	FRENZIED	광폭	狂暴	狂暴	狂暴
+jelly_affix_hint_frenzied	Jelly elite power: rule and counter, one line [MT] [ko glossary]	Below 30% health it attacks twice as often. Finish it fast.	체력 30% 아래에서는 두 배로 자주 공격해요. 빨리 끝내요.	体力30%以下で攻撃が2倍に。一気に倒そう。	體力低於 30% 時攻擊加倍。快點解決它。	体力低于 30% 时攻击加倍。快点解决它。
+jelly_affix_name_quaking	Jelly elite power name [MT] [ko glossary]	QUAKING	지진	地震	地震	地震
+jelly_affix_hint_quaking	Jelly elite power: rule and counter, one line [MT] [ko glossary]	Its attacks shake the whole jar. Keep the pile low and wide.	공격할 때 병 전체를 흔들어요. 행성을 낮고 넓게 쌓아요.	攻撃で瓶全体がゆれる。低く広く積もう。	攻擊時會搖晃整個瓶子。堆得又低又寬。	攻击时会摇晃整个瓶子。堆得又低又宽。
+jelly_affix_name_shrouded	Jelly elite power name [MT] [ko glossary]	SHROUDED	안개	霧隠れ	迷霧	迷雾
+jelly_affix_hint_shrouded	Jelly elite power: rule and counter, one line [MT] [ko glossary]	Hides your next planets. A burning hit clears the fog.	다음 행성을 가려요. 불타는 공격으로 안개를 걷어요.	次の惑星をかくす。燃える攻撃で霧が晴れる。	遮住接下來的行星。燃燒攻擊能吹散迷霧。	遮住接下来的行星。燃烧攻击能吹散迷雾。
+jelly_affix_frenzy	Jelly elite pop when Frenzied starts [MT] [ko glossary]	FRENZY!	광폭화!	狂暴化！	狂暴化！	狂暴化！
+jelly_exp_fx_moonstones	Jelly Expedition event effect / result: Moonstones gained [MT] [ko glossary]	+{0} Moonstones	월장석 +{0}	ムーンストーン+{0}	月長石 +{0}	月长石 +{0}
+jelly_exp_fx_moonstones_cost	Jelly Expedition event effect: Moonstones paid [MT] [ko glossary]	-{0} Moonstones	월장석 -{0}	ムーンストーン-{0}	月長石 -{0}	月长石 -{0}
+jelly_exp_fx_nothing	Jelly Expedition event effect: nothing happens [MT] [ko glossary]	Nothing happens.	아무 일도 없어요.	何も起こらない。	什麼也沒發生。	什么也没发生。
+jelly_exp_ev_leave	Jelly Expedition event / shop: leave button [MT] [ko glossary]	Leave	떠나기	立ち去る	離開	离开
+jelly_exp_ev_continue	Jelly Expedition event: continue after the result [MT] [ko glossary]	Continue	계속	つづける	繼續	继续
+jelly_exp_ev_needs_moonstones	Jelly Expedition: a choice or ware cannot be paid [MT] [ko glossary]	Not enough Moonstones	월장석이 부족해요	ムーンストーンが足りない	月長石不足	月长石不足
+jelly_exp_ev_needs_hearts	Jelly Expedition: a choice needs hearts ({0} = count) [MT] [ko glossary]	Needs {0} hearts	하트 {0}개가 필요해요	ハートが{0}つ必要	需要 {0} 顆愛心	需要 {0} 颗爱心
+jelly_exp_ev_needs_sun	Jelly Expedition: a choice needs the sun half full [MT] [ko glossary]	Needs a half-full sun	태양 에너지가 절반 이상 필요해요	太陽エネルギーが半分以上必要	需要一半以上的太陽能量	需要一半以上的太阳能量
+jelly_exp_ev_title_drifting_comet	Jelly Expedition event title [MT] [ko glossary]	Drifting Comet	떠도는 혜성	さすらい彗星	漂流彗星	漂流彗星
+jelly_exp_ev_text_drifting_comet	Jelly Expedition event text [MT] [ko glossary]	A blazing comet drifts past the jar, two planets tumbling in its tail.	불타는 혜성이 병 옆을 스쳐 가요. 꼬리에 행성 두 개가 휘말려 있어요.	燃える彗星が瓶のそばを流れていく。尾には惑星が2つ。	燃燒的彗星從瓶邊飄過，尾巴裡捲著兩顆行星。	燃烧的彗星从瓶边飘过，尾巴里卷着两颗行星。
+jelly_exp_ev_a_drifting_comet	Jelly Expedition event choice [MT] [ko glossary]	Catch it	붙잡기	つかまえる	抓住它	抓住它
+jelly_exp_ev_a_fx_drifting_comet	Jelly Expedition event choice effect ({0} = planets) [MT] [ko glossary]	{0} burning planets fall into the jar, then pick an item.	불타는 행성 {0}개가 병에 떨어지고, 아이템을 골라요.	燃える惑星{0}つが瓶に落ち、アイテムを1つ選ぶ。	{0} 顆燃燒的行星落入瓶中，然後選一個道具。	{0} 颗燃烧的行星落入瓶中，然后选一个道具。
+jelly_exp_ev_b_drifting_comet	Jelly Expedition event choice [MT] [ko glossary]	Wave it on	보내 주기	見送る	揮手送別	挥手送别
+jelly_exp_ev_title_jelly_rain	Jelly Expedition event title [MT] [ko glossary]	Jelly Rain	젤리 비	ゼリーの雨	果凍雨	果冻雨
+jelly_exp_ev_text_jelly_rain	Jelly Expedition event text [MT] [ko glossary]	A soft cloud rains little jelly moons. Your jar could catch them.	몽글몽글 구름에서 작은 젤리 달이 쏟아져요. 병으로 받을 수 있어요.	ふわふわの雲から小さなゼリーの月が降ってくる。瓶で受けとめられそう。	柔軟的雲朵下起小小的果凍月亮雨，瓶子接得住。	柔软的云朵下起小小的果冻月亮雨，瓶子接得住。
+jelly_exp_ev_a_jelly_rain	Jelly Expedition event choice [MT] [ko glossary]	Open the lid	뚜껑 열기	ふたを開ける	打開蓋子	打开盖子
+jelly_exp_ev_a_fx_jelly_rain	Jelly Expedition event choice effect ({0} = planets, {1} = Moonstones) [MT] [ko glossary]	{0} small planets rain into the jar. +{1} Moonstones	작은 행성 {0}개가 병에 쏟아져요. 월장석 +{1}	小さな惑星{0}個が瓶に降る。ムーンストーン+{1}	{0} 顆小行星落進瓶中。月長石 +{1}	{0} 颗小行星落进瓶中。月长石 +{1}
+jelly_exp_ev_b_jelly_rain	Jelly Expedition event choice [MT] [ko glossary]	Keep it shut	닫아 두기	閉じておく	蓋著不動	盖着不动
+jelly_exp_ev_title_black_hole	Jelly Expedition event title [MT] [ko glossary]	Black Hole Bloom	피어난 블랙홀	ブラックホールの花	黑洞綻放	黑洞绽放
+jelly_exp_ev_text_black_hole	Jelly Expedition event text [MT] [ko glossary]	A tiny black hole blooms beside the jar. It looks hungry.	병 옆에 작은 블랙홀이 피어났어요. 배가 고파 보여요.	瓶のそばに小さなブラックホールが咲いた。おなかがすいているみたい。	瓶邊綻放出一個小黑洞，看起來很餓。	瓶边绽放出一个小黑洞，看起来很饿。
+jelly_exp_ev_a_black_hole	Jelly Expedition event choice [MT] [ko glossary]	Let it feed	먹이 주기	食べさせる	讓它吃	让它吃
+jelly_exp_ev_a_fx_black_hole	Jelly Expedition event choice effect [MT] [ko glossary]	Everything above the jar's middle is pulled away. The sun empties.	병 가운데보다 위에 있는 건 모두 빨려 들어가요. 태양 에너지도 비워져요.	瓶の真ん中より上はすべて吸いこまれる。太陽エネルギーも空になる。	瓶子中間以上的東西全被吸走，太陽能量也會清空。	瓶子中间以上的东西全被吸走，太阳能量也会清空。
+jelly_exp_ev_b_black_hole	Jelly Expedition event choice ({0} = Moonstones) [MT] [ko glossary]	Feed it {0} Moonstones	월장석 {0}개 주기	ムーンストーンを{0}個あげる	餵它 {0} 個月長石	喂它 {0} 个月长石
+jelly_exp_ev_b_fx_black_hole	Jelly Expedition event choice effect ({0} = cards) [MT] [ko glossary]	Pick one of {0} rare items.	희귀 아이템 {0}개 중 하나를 골라요.	レアアイテム{0}つから1つ選ぶ。	從 {0} 個稀有道具中選一個。	从 {0} 个稀有道具中选一个。
+jelly_exp_ev_c_black_hole	Jelly Expedition event choice [MT] [ko glossary]	Back away	물러나기	離れる	後退	后退
+jelly_exp_ev_title_lost_pluto	Jelly Expedition event title [MT] [ko glossary]	Lost Pluto	길 잃은 명왕성	迷子の冥王星	迷路的冥王星	迷路的冥王星
+jelly_exp_ev_text_lost_pluto	Jelly Expedition event text [MT] [ko glossary]	A teary little Pluto has lost its way home.	눈물 글썽한 작은 명왕성이 집으로 가는 길을 잃었어요.	涙ぐんだ小さな冥王星が、おうちへの道に迷っている。	淚汪汪的小冥王星找不到回家的路。	泪汪汪的小冥王星找不到回家的路。
+jelly_exp_ev_a_lost_pluto	Jelly Expedition event choice [MT] [ko glossary]	Carry it home	집에 데려다주기	おうちまで運ぶ	送它回家	送它回家
+jelly_exp_ev_a_fx_lost_pluto	Jelly Expedition event choice effect [MT] [ko glossary]	Pluto rides in your jar. Keep it there until the boss falls: +1 heart and a rare item.	명왕성이 병에 타요. 보스를 물리칠 때까지 지키면 하트 +1과 희귀 아이템!	冥王星が瓶に乗る。ボスを倒すまで守ればハート+1とレアアイテム！	冥王星搭上你的瓶子。守到擊敗頭目：愛心 +1 和稀有道具！	冥王星搭上你的瓶子。守到击败首领：爱心 +1 和稀有道具！
+jelly_exp_ev_b_lost_pluto	Jelly Expedition event choice [MT] [ko glossary]	Point the way	길 알려 주기	道を教える	幫它指路	帮它指路
+jelly_exp_pluto_boarded	Jelly Expedition result line [MT] [ko glossary]	Pluto is riding with you!	명왕성이 함께 타고 가요!	冥王星がいっしょに乗っている！	冥王星和你一起出發了！	冥王星和你一起出发了！
+jelly_exp_pluto_saved	Jelly Expedition: Pluto reached home at the boss [MT] [ko glossary]	Pluto made it home! +1 heart	명왕성이 집에 도착했어요! 하트 +1	冥王星がおうちに着いた！ハート+1	冥王星回到家了！愛心 +1	冥王星回到家了！爱心 +1
+jelly_exp_pluto_lost	Jelly Expedition: the passenger Pluto was lost [MT] [ko glossary]	Oh no, Pluto fell out of the jar...	앗, 명왕성이 병에서 떨어졌어요...	ああ、冥王星が瓶から落ちちゃった…	糟糕，冥王星掉出瓶子了……	糟糕，冥王星掉出瓶子了……
+jelly_exp_ev_title_ring_toss	Jelly Expedition event title [MT] [ko glossary]	Saturn's Ring Toss	토성의 고리 던지기	土星の輪投げ	土星套圈圈	土星套圈圈
+jelly_exp_ev_text_ring_toss	Jelly Expedition event text [MT] [ko glossary]	Saturn spins its rings and winks. Fancy a game?	토성이 고리를 빙글빙글 돌리며 윙크해요. 한 판 할까요?	土星が輪を回してウインク。ひと勝負する？	土星轉著光環眨眨眼：來玩一局嗎？	土星转着光环眨眨眼：来玩一局吗？
+jelly_exp_ev_a_ring_toss	Jelly Expedition event choice [MT] [ko glossary]	Play	하기	遊ぶ	玩	玩
+jelly_exp_ev_a_fx_ring_toss	Jelly Expedition event choice effect ({0} = drops, {1} = Moonstones each) [MT] [ko glossary]	Drop {0} planets into the glowing ring: +{1} Moonstones each, all {0} for an item level.	빛나는 고리 안에 행성 {0}개를 떨어뜨려요. 하나에 월장석 +{1}, 모두 넣으면 아이템 레벨 업!	光る輪に惑星を{0}つ落とそう。1つにつき+{1}、全部入ればアイテムがレベルアップ！	把 {0} 顆行星投進發光的圈裡：每顆月長石 +{1}，全中則道具升級！	把 {0} 颗行星投进发光的圈里：每颗月长石 +{1}，全中则道具升级！
+jelly_exp_ev_b_ring_toss	Jelly Expedition event choice [MT] [ko glossary]	Pass	넘어가기	やめておく	跳過	跳过
+jelly_exp_ring_left	Jelly Expedition HUD during ring toss ({0} = drops left) [MT] [ko glossary]	Ring toss: {0} left	고리 던지기: {0}번 남음	輪投げ：あと{0}回	套圈圈：剩 {0} 次	套圈圈：剩 {0} 次
+jelly_exp_ring_result	Jelly Expedition ring toss result ({0} in the ring of {1}, {2} Moonstones) [MT] [ko glossary]	{0} of {1} in the ring! +{2} Moonstones	{1}개 중 {0}개 성공! 월장석 +{2}	{1}つ中{0}つ成功！ムーンストーン+{2}	{1} 顆中進了 {0} 顆！月長石 +{2}	{1} 颗中进了 {0} 颗！月长石 +{2}
+jelly_exp_ev_title_space_current	Jelly Expedition event title [MT] [ko glossary]	Space Current	우주 해류	宇宙海流	宇宙洋流	宇宙洋流
+jelly_exp_ev_text_space_current	Jelly Expedition event text [MT] [ko glossary]	A strong current of starlight pulls sideways.	별빛 해류가 옆으로 세차게 흘러요.	星の光の海流が横へ強く流れている。	強勁的星光洋流往旁邊流去。	强劲的星光洋流往旁边流去。
+jelly_exp_ev_a_space_current	Jelly Expedition event choice [MT] [ko glossary]	Ride it	타고 가기	乗っていく	順流而行	顺流而行
+jelly_exp_ev_a_fx_space_current	Jelly Expedition event choice effect [MT] [ko glossary]	Next fight: the jar tilts the whole time. Its cards show one more, and one is rare.	다음 전투 내내 병이 기울어요. 대신 카드가 한 장 더, 그중 한 장은 희귀!	次の戦いはずっと瓶が傾く。カードが1枚増え、1枚はレア！	下一場戰鬥瓶子全程傾斜。卡片多一張，其中一張稀有！	下一场战斗瓶子全程倾斜。卡片多一张，其中一张稀有！
+jelly_exp_ev_b_space_current	Jelly Expedition event choice [MT] [ko glossary]	Steer around	돌아가기	迂回する	繞過去	绕过去
+jelly_exp_chip_current	Jelly Expedition HUD chip: the space current tilts this fight [MT] [ko glossary]	CURRENT	해류	海流	洋流	洋流
+jelly_exp_ev_title_bouncy_nebula	Jelly Expedition event title [MT] [ko glossary]	Bouncy Nebula	통통 성운	ぽよぽよ星雲	彈彈星雲	弹弹星云
+jelly_exp_ev_text_bouncy_nebula	Jelly Expedition event text [MT] [ko glossary]	A pink nebula makes everything wobbly and bouncy.	분홍 성운 안에서는 모든 게 말랑말랑 통통 튀어요.	ピンクの星雲の中では、なんでもぷるぷる弾む。	粉紅星雲裡的一切都軟綿綿、彈彈的。	粉红星云里的一切都软绵绵、弹弹的。
+jelly_exp_ev_a_bouncy_nebula	Jelly Expedition event choice [MT] [ko glossary]	Dive in	뛰어들기	飛びこむ	衝進去	冲进去
+jelly_exp_ev_a_fx_bouncy_nebula	Jelly Expedition event choice effect ({0} = percent) [MT] [ko glossary]	Next fight: planets are softer and bouncier, every hit +{0}%.	다음 전투: 행성이 더 말랑하고 잘 튀어요. 모든 피해 +{0}%	次の戦い：惑星がやわらかく弾み、ダメージ+{0}%。	下一場戰鬥：行星更軟更彈，傷害 +{0}%。	下一场战斗：行星更软更弹，伤害 +{0}%。
+jelly_exp_ev_b_bouncy_nebula	Jelly Expedition event choice [MT] [ko glossary]	Fly around	비켜 가기	よけて進む	避開	避开
+jelly_exp_chip_bouncy	Jelly Expedition HUD chip: bouncy nebula this fight ({0} = percent) [MT] [ko glossary]	BOUNCY +{0}%	통통 +{0}%	ぽよぽよ +{0}%	彈彈 +{0}%	弹弹 +{0}%
+jelly_exp_ev_title_foxfire_lanterns	Jelly Expedition event title [MT] [ko glossary]	Foxfire's Lanterns	여우불의 등불	きつね火の提灯	狐火的燈籠	狐火的灯笼
+jelly_exp_ev_text_foxfire_lanterns	Jelly Expedition event text [MT] [ko glossary]	Foxfire grins. "One lantern hides a prize. Care to guess?"	여우불이 씩 웃어요. "등불 하나에 선물이 있어. 맞혀 볼래?"	きつね火がにやり。「提灯のひとつに宝物。当ててみる？」	狐火笑嘻嘻：「有一盞燈籠藏著獎品，猜猜看？」	狐火笑嘻嘻：「有一盏灯笼藏着奖品，猜猜看？」
+jelly_exp_ev_a_foxfire_lanterns	Jelly Expedition event choice ({0} = Moonstones) [MT] [ko glossary]	Pay {0} and pick a lantern	월장석 {0}개 내고 등불 고르기	{0}払って提灯を選ぶ	付 {0} 選一盞燈籠	付 {0} 选一盏灯笼
+jelly_exp_ev_a_fx_foxfire_lanterns	Jelly Expedition event choice effect ({0} = Moonstones) [MT] [ko glossary]	A rare item, {0} Moonstones, or a curse orb in your jar.	희귀 아이템, 월장석 {0}개, 아니면 병에 저주 구슬!	レアアイテム、ムーンストーン{0}個、それとも瓶に呪いのオーブ！	稀有道具、{0} 個月長石，或是瓶中的詛咒寶珠！	稀有道具、{0} 个月长石，或是瓶中的诅咒宝珠！
+jelly_exp_lantern_pick	Jelly Expedition: pick one of three lanterns [MT] [ko glossary]	Pick a lantern	등불을 골라요	提灯を選ぼう	選一盞燈籠	选一盏灯笼
+jelly_exp_lantern_rare	Jelly Expedition lantern result [MT] [ko glossary]	A rare find!	희귀 아이템이에요!	レアなお宝！	稀有的寶物！	稀有的宝物！
+jelly_exp_lantern_curse	Jelly Expedition lantern result [MT] [ko glossary]	Foxfire giggles. A curse orb drops into the jar!	여우불이 킥킥 웃어요. 병에 저주 구슬이 떨어져요!	きつね火がくすくす。瓶に呪いのオーブが落ちてきた！	狐火咯咯笑。詛咒寶珠掉進瓶子裡了！	狐火咯咯笑。诅咒宝珠掉进瓶子里了！
+jelly_exp_ev_title_frozen_cache	Jelly Expedition event title [MT] [ko glossary]	Frozen Cache	얼어붙은 보물	凍った宝物	冰封的寶物	冰封的宝物
+jelly_exp_ev_text_frozen_cache	Jelly Expedition event text [MT] [ko glossary]	A trinket sleeps inside a block of ice.	얼음 덩어리 안에 아이템이 잠들어 있어요.	氷のかたまりの中でアイテムが眠っている。	一件道具沉睡在冰塊裡。	一件道具沉睡在冰块里。
+jelly_exp_ev_a_frozen_cache	Jelly Expedition event choice [MT] [ko glossary]	Melt it with the sun	태양으로 녹이기	太陽でとかす	用太陽融化	用太阳融化
+jelly_exp_ev_a_fx_frozen_cache	Jelly Expedition event choice effect [MT] [ko glossary]	The sun empties; pick an item.	태양 에너지를 비우고 아이템을 골라요.	太陽エネルギーを使い切り、アイテムを1つ選ぶ。	太陽能量清空，選一個道具。	太阳能量清空，选一个道具。
+jelly_exp_ev_b_frozen_cache	Jelly Expedition event choice [MT] [ko glossary]	Chip it out	깨서 꺼내기	割って取り出す	敲開取出	敲开取出
+jelly_exp_ev_b_fx_frozen_cache	Jelly Expedition event choice effect ({0} = planets) [MT] [ko glossary]	Pick an item, but {0} planets in the jar freeze.	아이템을 고르지만, 병 속 행성 {0}개가 얼어요.	アイテムを選べるが、瓶の惑星{0}つが凍る。	可以選道具，但瓶中 {0} 顆行星會結冰。	可以选道具，但瓶中 {0} 颗行星会结冰。
+jelly_exp_ev_c_frozen_cache	Jelly Expedition event choice [MT] [ko glossary]	Leave it	두고 가기	そのままにする	留在原地	留在原地
+jelly_exp_ev_title_star_forge	Jelly Expedition event title [MT] [ko glossary]	Star Forge	별의 대장간	星の鍛冶場	星之鍛造爐	星之锻造炉
+jelly_exp_ev_text_star_forge	Jelly Expedition event text [MT] [ko glossary]	A tiny forge glows with molten starlight.	녹아내린 별빛으로 작은 대장간이 빛나요.	とけた星の光で小さな鍛冶場が輝いている。	小小的鍛造爐閃著熔化的星光。	小小的锻造炉闪着熔化的星光。
+jelly_exp_ev_a_star_forge	Jelly Expedition event choice [MT] [ko glossary]	Offer a heart	하트 바치기	ハートをささげる	獻上愛心	献上爱心
+jelly_exp_ev_a_fx_star_forge	Jelly Expedition event choice effect [MT] [ko glossary]	-1 heart: two of your items gain a level.	하트 -1: 아이템 두 개의 레벨이 올라요.	ハート-1：アイテム2つがレベルアップ。	愛心 -1：兩個道具升一級。	爱心 -1：两个道具升一级。
+jelly_exp_ev_b_star_forge	Jelly Expedition event choice ({0} = Moonstones) [MT] [ko glossary]	Pay {0} Moonstones	월장석 {0}개 내기	ムーンストーンを{0}個払う	付 {0} 個月長石	付 {0} 个月长石
+jelly_exp_ev_b_fx_star_forge	Jelly Expedition event choice effect [MT] [ko glossary]	One item of your choice gains a level.	고른 아이템 하나의 레벨이 올라요.	選んだアイテム1つがレベルアップ。	選一個道具升一級。	选一个道具升一级。
+jelly_exp_shop_polish	Jelly Expedition shop / rest: level up an owned item [MT] [ko glossary]	Polish	아이템 강화	アイテム強化	強化道具	强化道具
+jelly_exp_shop_polish_desc	Jelly Expedition shop / rest description [MT] [ko glossary]	One of your items gains a level.	보유한 아이템 하나의 레벨이 올라요.	持っているアイテム1つがレベルアップ。	一個持有的道具升一級。	一个持有的道具升一级。
+jelly_exp_shop_clean	Jelly Expedition shop ware [MT] [ko glossary]	Clean the jar	병 청소	瓶のおそうじ	清理瓶子	清理瓶子
+jelly_exp_shop_clean_desc	Jelly Expedition shop ware description [MT] [ko glossary]	Every rock and hazard breaks; frozen and cursed planets go free.	바위와 방해물이 모두 깨지고, 얼거나 저주받은 행성이 풀려나요.	岩と障害物がすべて壊れ、凍った惑星や呪われた惑星が元に戻る。	所有岩石和障礙物都會碎掉，結冰或被詛咒的行星恢復自由。	所有岩石和障碍物都会碎掉，结冰或被诅咒的行星恢复自由。
+jelly_exp_shop_skill	Jelly Expedition shop ware [MT] [ko glossary]	Skill charge	스킬 충전	スキルチャージ	技能充能	技能充能
+jelly_exp_shop_skill_desc	Jelly Expedition shop ware description [MT] [ko glossary]	Fills the skill meter.	스킬 게이지를 가득 채워요.	スキルゲージを満タンにする。	填滿技能量表。	填满技能量表。
+jelly_exp_shop_heart	Jelly Expedition shop ware [MT] [ko glossary]	Heart	하트	ハート	愛心	爱心
+jelly_exp_shop_heart_desc	Jelly Expedition shop ware description [MT] [ko glossary]	+1 heart (one per shop).	하트 +1 (상점마다 한 번).	ハート+1（ショップごとに1回）。	愛心 +1（每間商店一次）。	爱心 +1（每间商店一次）。
+jelly_exp_shop_restock	Jelly Expedition shop ware [MT] [ko glossary]	Restock	새로 진열	入れかえ	重新上架	重新上架
+jelly_exp_shop_restock_desc	Jelly Expedition shop ware description [MT] [ko glossary]	New item cards.	아이템 카드를 새로 바꿔요.	アイテムカードを入れかえる。	換一批道具卡。	换一批道具卡。
+jelly_exp_shop_sold	Jelly Expedition shop: a sold ware [MT] [ko glossary]	SOLD	판매 완료	売り切れ	已售出	已售出
+jelly_exp_shop_legend	Jelly Expedition shop input legend [MT] [ko glossary]	Arrows: choose   Confirm: buy   Cancel: leave	방향키: 고르기   확인: 구매   취소: 나가기	矢印：選ぶ   決定：買う   キャンセル：出る	方向鍵：選擇   確認：購買   取消：離開	方向键：选择   确认：购买   取消：离开
+jelly_exp_rest_mend	Jelly Expedition rest choice [MT] [ko glossary]	Mend	회복	回復	回復	回复
+jelly_exp_rest_mend_desc	Jelly Expedition rest choice description [MT] [ko glossary]	+1 heart.	하트 +1.	ハート+1。	愛心 +1。	爱心 +1。
+jelly_exp_rest_tidy	Jelly Expedition rest choice [MT] [ko glossary]	Tidy	정리	整理	整理	整理
+jelly_exp_rest_tidy_desc	Jelly Expedition rest choice description [MT] [ko glossary]	The top two rows burn away and every hazard breaks.	맨 위 두 줄이 타서 사라지고 방해물이 모두 깨져요.	上の2段が燃えて消え、障害物もすべて壊れる。	最上面兩排燒掉，障礙物全部碎掉。	最上面两排烧掉，障碍物全部碎掉。
+jelly_exp_pick_item	Jelly Expedition owned-item picker title [MT] [ko glossary]	Choose an item to level up	레벨을 올릴 아이템을 골라요	レベルを上げるアイテムを選ぼう	選擇要升級的道具	选择要升级的道具
+jelly_exp_pick_none	Jelly Expedition owned-item picker: nothing can level up [MT] [ko glossary]	No item can level up	레벨을 올릴 수 있는 아이템이 없어요	レベルを上げられるアイテムがない	沒有可以升級的道具	没有可以升级的道具
+jelly_exp_treasure_pick	Jelly Expedition treasure: the rare cards [MT] [ko glossary]	Pick a rare item	희귀 아이템을 골라요	レアアイテムを選ぼう	選一個稀有道具	选一个稀有道具
+jelly_exp_card_rare	Jelly Expedition: tag on a rare item card [MT] [ko glossary]	RARE	희귀	レア	稀有	稀有
+jelly_exp_heart_lost	Jelly Expedition banner when a heart breaks [MT] [ko glossary]	HEART -1	하트 -1	ハート-1	愛心 -1	爱心 -1
+jelly_exp_heart_gained	Jelly Expedition pop when a heart is gained [MT] [ko glossary]	HEART +1	하트 +1	ハート+1	愛心 +1	爱心 +1
+jelly_exp_last_heart	Jelly Expedition warning: one heart left [MT] [ko glossary]	LAST HEART!	마지막 하트!	最後のハート！	最後一顆愛心！	最后一颗爱心！
+jelly_exp_sector_clear	Jelly Expedition banner after a sector boss [MT] [ko glossary]	SECTOR CLEAR	구역 클리어	セクタークリア	星區完成	星区完成
+jelly_exp_clear	Jelly Expedition banner after the final boss [MT] [ko glossary]	EXPEDITION CLEAR	원정 클리어	遠征クリア	遠征完成	远征完成
+jelly_boss_name_nebula_queen	Jelly final boss name (the crowned Nebula Witch) [MT] [ko glossary]	NEBULA QUEEN	성운 여왕	ネビュラクイーン	星雲女王	星云女王
+jelly_exp_grand_spell	Jelly Expedition banner: the Nebula Queen's third phase [MT] [ko glossary]	GRAND SPELL	대마법	大魔法	大魔法	大魔法
+jelly_attack_name_grand_spell	Jelly attack name (the Nebula Queen's third phase) [MT] [ko glossary]	GRAND SPELL	대마법	大魔法	大魔法	大魔法
+jelly_attack_desc_grand_spell	Jelly attack description (collection) [MT] [ko glossary]	Bends the jar with a spell and throws a curse orb at the same time.	병을 휘게 하는 마법과 저주 구슬을 한꺼번에 써요.	瓶をゆがめる魔法と呪いのオーブを同時に使う。	同時施放扭曲瓶子的魔法和詛咒寶珠。	同时施放扭曲瓶子的魔法和诅咒宝珠。
+jelly_collection_queen_phase_1	Jelly collection line for the Nebula Queen [MT] [ko glossary]	Phase 1: Float and curse orbs.	1페이즈: 둥실둥실과 저주 구슬.	第1形態：ふわふわと呪いのオーブ。	第一階段：飄浮與詛咒寶珠。	第一阶段：飘浮与诅咒宝珠。
+jelly_collection_queen_phase_2	Jelly collection line for the Nebula Queen [MT] [ko glossary]	Phase 2: Tilt, Squeeze and Float in turn.	2페이즈: 기우뚱 물결, 조여들기, 둥실둥실을 차례로.	第2形態：チルト、しめつけ、ふわふわを順番に。	第二階段：輪流使出傾斜、擠壓、飄浮。	第二阶段：轮流使出倾斜、挤压、飘浮。
+jelly_collection_queen_phase_3	Jelly collection line for the Nebula Queen [MT] [ko glossary]	Phase 3: Grand Spell, a bend and a curse orb at once.	3페이즈: 대마법, 병이 휘면서 저주 구슬까지!	第3形態：大魔法、ゆがみと呪いのオーブを同時に。	第三階段：大魔法，扭曲加詛咒寶珠一起來。	第三阶段：大魔法，扭曲加诅咒宝珠一起来。
+jelly_collection_not_met_expedition	Jelly collection: the final boss before she is met [MT] [ko glossary]	Not met yet. She waits at the end of an Expedition.	아직 만나지 못했어요. 원정의 끝에서 기다리고 있어요.	まだ会っていない。遠征の最後で待っている。	還沒遇過。她在遠征的盡頭等著。	还没遇过。她在远征的尽头等着。
+jelly_tip_exp_map	Jelly tutorial tip: the expedition map [MT] [ko glossary]	Pick your path! Fights, events and shops lead to each sector's boss.	길을 골라요! 전투, 이벤트, 상점을 지나 구역 보스에게 가요.	道を選ぼう！戦い、イベント、ショップをこえてボスへ。	選擇路線！穿過戰鬥、事件和商店，前往星區頭目。	选择路线！穿过战斗、事件和商店，前往星区首领。
+jelly_tip_exp_hearts	Jelly tutorial tip: hearts [MT] [ko glossary]	Overflowing costs a heart, not the run. Lose all three and the expedition ends.	넘쳐도 하트 하나만 잃어요. 하트를 다 잃으면 원정이 끝나요.	あふれてもハート1つで済むよ。全部なくすと遠征終了。	溢出只會失去一顆愛心。愛心全沒了，遠征就結束。	溢出只会失去一颗爱心。爱心全没了，远征就结束。
+jelly_tip_exp_shop	Jelly tutorial tip: the shop and Moonstones [MT] [ko glossary]	Moonstones buy things here. They only last for this expedition.	여기서 월장석을 써요. 월장석은 이번 원정에서만 쓸 수 있어요.	ここでムーンストーンを使おう。この遠征の間だけ使える。	在這裡使用月長石。月長石只在這次遠征有效。	在这里使用月长石。月长石只在这次远征有效。
+jelly_tip_exp_elite	Jelly tutorial tip: elites and their powers [MT] [ko glossary]	Elites have special powers. The icons under their health show how to win.	정예 적은 특성이 있어요. 체력 아래 아이콘에 공략법이 있어요.	エリートには特性がある。体力の下のアイコンが攻略のヒント。	精英擁有特性。體力下方的圖示就是攻略提示。	精英拥有特性。体力下方的图标就是攻略提示。
+jelly_tip_exp_sector	Jelly tutorial tip: the sector clear [MT] [ko glossary]	Sector clear! The jar empties and a new sector begins.	구역 클리어! 병이 비워지고 새 구역이 시작돼요.	セクタークリア！瓶が空になり、新しいセクターへ。	星區完成！瓶子清空，新的星區開始了。	星区完成！瓶子清空，新的星区开始了。
+jelly_results_part_expedition	Jelly results part: sectors cleared and the clear bonus [MT] [ko glossary]	Expedition	원정	遠征	遠征	远征
+jelly_results_part_rank_bonus	Jelly results part: Star Rank and first-clear bonus [MT] [ko glossary]	Star Rank	별 등급	スターランク	星級	星级
+jelly_results_part_moonstones	Jelly results part: leftover Moonstones turned into Stardust [MT] [ko glossary]	Moonstones	월장석	ムーンストーン	月長石	月长石
+jelly_results_exp_ribbon	Jelly results ribbon for an expedition ({0} = Star Rank) [MT] [ko glossary]	EXPEDITION · STAR RANK {0}	원정 · 별 등급 {0}	遠征・スターランク{0}	遠征 · 星級 {0}	远征 · 星级 {0}
+jelly_results_exp_reached	Jelly results: how far the expedition went ({0} = sector) [MT] [ko glossary]	Reached sector {0}	구역 {0} 도달	セクター{0}に到達	抵達星區 {0}	抵达星区 {0}
+jelly_trophy_family_expedition	Jelly trophy family header [MT] [ko glossary]	EXPEDITION	원정	遠征	遠征	远征
+jelly_trophy_name_trailblazer	Jelly trophy name (bronze) [MT] [ko glossary]	Trailblazer	개척자	開拓者	開拓者	开拓者
+jelly_trophy_cond_trailblazer	Jelly trophy goal [MT] [ko glossary]	Clear a sector in an expedition.	원정에서 구역 하나 클리어하기	遠征でセクターを1つクリアする。	在遠征中完成一個星區。	在远征中完成一个星区。
+jelly_trophy_name_across_the_stars	Jelly trophy name (silver) [MT] [ko glossary]	Across the Stars	별을 건너	星をこえて	穿越星海	穿越星海
+jelly_trophy_cond_across_the_stars	Jelly trophy goal [MT] [ko glossary]	Clear an expedition.	원정 클리어하기	遠征をクリアする。	完成一次遠征。	完成一次远征。
+jelly_trophy_name_elite_hunter	Jelly trophy name (silver) [MT] [ko glossary]	Elite Hunter	정예 사냥꾼	エリートハンター	精英獵人	精英猎人
+jelly_trophy_cond_elite_hunter	Jelly trophy goal ({0} = count) [MT] [ko glossary]	Defeat {0} elites.	정예 적을 {0}번 물리치기	エリートを{0}体倒す。	擊敗 {0} 個精英。	击败 {0} 个精英。
+jelly_trophy_name_star_sovereign	Jelly trophy name (gold) [MT] [ko glossary]	Star Sovereign	별의 군주	星の君主	星之君主	星之君主
+jelly_trophy_cond_star_sovereign	Jelly trophy goal ({0} = rank) [MT] [ko glossary]	Clear Star Rank {0}.	별 등급 {0} 클리어하기	スターランク{0}をクリアする。	通關星級 {0}。	通关星级 {0}。
+jelly_exp_rest_full	Jelly Expedition rest: Mend greyed at max hearts [MT] [ko glossary]	Hearts are full	하트가 가득해요	ハートは満タンです	愛心已滿	爱心已满
+jelly_exp_save_quit	Jelly Expedition pause: save and go to the hub [MT] [ko glossary]	SAVE & QUIT	저장 후 나가기	セーブして終了	儲存並離開	保存并离开
+jelly_exp_save_quit_hint	Jelly Expedition pause caption: Continue resumes at the sector start [MT] [ko glossary]	resume at the sector start	구역 시작부터 이어하기	エリアの最初から再開	從區域開頭繼續	从区域开头继续
+jelly_exp_abandon_yes	Jelly Expedition: the abandon confirm's button [MT] [ko glossary]	ABANDON	포기	あきらめる	放棄	放弃
+jelly_exp_intro_legend	Jelly Expedition elite intro: any key starts the fight [MT] [ko glossary]	Any key: fight!	아무 키: 전투 시작!	どのキーでも: 戦闘開始！	任意鍵：開始戰鬥！	任意键：开始战斗！
+jelly_exp_resume_title	Jelly Expedition hub: the saved-expedition chooser title [MT] [ko glossary]	SAVED EXPEDITION	저장된 원정	保存した遠征	已儲存的遠征	已保存的远征
+jelly_exp_resume_line	Jelly Expedition hub chooser: where the saved one stands ({0} sector, {1} Star Rank) [MT] [ko glossary]	Sector {0} · Star Rank {1}	구역 {0} · 별 등급 {1}	セクター{0}・スターランク {1}	星區 {0}・星級 {1}	星区 {0}・星级 {1}
+jelly_exp_resume_continue	Jelly Expedition hub chooser: resume the saved sector [MT] [ko glossary]	CONTINUE	이어하기	つづける	繼續	继续
+jelly_exp_resume_new	Jelly Expedition hub chooser: start a new expedition [MT] [ko glossary]	NEW EXPEDITION	새 원정	新しい遠征	新的遠征	新的远征
+jelly_exp_resume_confirm	Jelly Expedition hub chooser: the confirm before dropping the saved one [MT] [ko glossary]	Start a new expedition? The saved one will be lost.	새 원정을 시작할까요? 저장된 원정은 사라져요.	新しい遠征を始めますか？保存した遠征は消えます。	要開始新的遠征嗎？已儲存的遠征將會消失。	要开始新的远征吗？已保存的远征将会消失。
+jelly_exp_resume_confirm_hint	Jelly Expedition hub chooser: how to keep the saved one's Stardust [MT] [ko glossary]	To keep its Stardust, continue it and abandon it from the pause menu.	별가루를 받으려면 이어한 뒤 일시정지 메뉴에서 포기하세요.	スターダストを受け取るには、続けてからポーズメニューであきらめてください。	若要保留星塵，請繼續後在暫停選單中放棄。	若要保留星尘，请继续后在暂停菜单中放弃。
+jelly_exp_resume_yes	Jelly Expedition hub chooser: drop the saved one and start anew [MT] [ko glossary]	START NEW	새로 시작	新しく始める	重新開始	重新开始
+jelly_exp_resume_legend	Jelly Expedition hub chooser input legend [MT] [ko glossary]	Confirm: choose   Cancel: back	확인: 선택   취소: 뒤로	決定：選ぶ   キャンセル：戻る	確認：選擇   取消：返回	确认：选择   取消：返回
+jelly_exp_patience	Jelly Expedition HUD: the foe's patience under its attack clock (drops left before it enrages) [MT] [ko glossary]	PATIENCE {0}	인내심 {0}	がまん {0}	耐心 {0}	耐心 {0}
+jelly_exp_enraged	Jelly Expedition: the foe's patience ran out (the HUD's count and the banner) [MT] [ko glossary]	ENRAGED!	분노!	激怒！	暴怒！	暴怒！
+jelly_exp_patience_warn	Jelly Expedition banner: the foe's patience is nearly gone ({0} = drops left) [MT] [ko glossary]	{0} DROPS TO RAGE!	분노까지 {0}드롭!	激怒まであと{0}回！	再 {0} 次就暴怒！	再 {0} 次就暴怒！
+jelly_exp_rank_patience	Jelly Expedition Set Out panel: every Star Rank shortens the enemies' patience ({0} = percent, cumulative) [MT] [ko glossary]	Enemies' patience -{0}%.	적의 인내심이 {0}% 줄어요.	敵のがまん-{0}%。	敵人耐心 -{0}%。	敌人耐心 -{0}%。
+jelly_tip_exp_overtime	Jelly tutorial tip: Overtime, the patience ring and the rage [MT] [ko glossary]	When the ring by the enemy's clock runs out, it enrages: each attack that lands costs a heart.	적 시계 옆 고리가 비면 적이 분노해요. 그 뒤 공격마다 하트가 깎여요.	時計の輪が空になると敵が激怒！攻撃を受けるたびハートが減るよ。	時鐘旁的圈空了，敵人就會暴怒！之後每次被攻擊都會失去愛心。	时钟旁的圈空了，敌人就会暴怒！之后每次被攻击都会失去爱心。
+jelly_enemy_name_mochi	Jelly Collection: enemy name (enemies3, sector 1 native) [MT] [ko glossary]	MOCHI	모찌	さくらもち	櫻花麻糬	樱花麻糬
+jelly_enemy_name_breeze_koi	Jelly Collection: enemy name (enemies3, sector 1 native; a koinobori carp streamer) [MT] [ko glossary]	BREEZE KOI	바람 잉어	こいのぼり	鯉魚旗	鲤鱼旗
+jelly_enemy_name_bubble_clam	Jelly Collection: enemy name (enemies3, sector 2 native) [MT] [ko glossary]	BUBBLE CLAM	방울 조개	あわがい	泡泡蚌	泡泡蚌
+jelly_enemy_name_jug_otter	Jelly Collection: enemy name (enemies3, sector 2 native; the Aquarius water-bearer) [MT] [ko glossary]	JUG OTTER	물병 수달	みずがめカワウソ	水瓶水獺	水瓶水獭
+jelly_enemy_name_rift_goat	Jelly Collection: enemy name (enemies3, sector 3 native; a Capricorn sea-goat) [MT] [ko glossary]	RIFT GOAT	균열 염소	さけめヤギ	裂隙山羊	裂隙山羊
+jelly_enemy_name_mimic_crab	Jelly Collection: enemy name (enemies3, sector 3 native; a hermit crab with a fake planet shell) [MT] [ko glossary]	MIMIC CRAB	미믹 소라게	ミミックヤドカリ	擬態寄居蟹	拟态寄居蟹
+jelly_attack_name_glue	Jelly Collection: an enemy's attack name (the Mochi's sticky glob) [MT] [ko glossary]	STICKY GLOB	끈적 덩어리	ねばねばもち	黏黏團	黏黏团
+jelly_attack_name_gust	Jelly Collection: an enemy's attack name (the Breeze Koi's petal gust) [MT] [ko glossary]	PETAL GUST	꽃잎 돌풍	花びらの突風	花瓣陣風	花瓣阵风
+jelly_attack_name_bubble	Jelly Collection: an enemy's attack name (the Bubble Clam's bubble trap) [MT] [ko glossary]	BUBBLE TRAP	방울 함정	あわトラップ	泡泡陷阱	泡泡陷阱
+jelly_attack_name_soak	Jelly Collection: an enemy's attack name (the Jug Otter's soak) [MT] [ko glossary]	SOAK	물벼락	ずぶぬれ	淋濕	淋湿
+jelly_attack_name_rift	Jelly Collection: an enemy's attack name (the Rift Goat's gravity rift) [MT] [ko glossary]	GRAVITY RIFT	중력 균열	重力の裂け目	重力裂隙	重力裂隙
+jelly_attack_name_mimic	Jelly Collection: an enemy's attack name (the Mimic Crab's fake planet) [MT] [ko glossary]	MIMIC	미믹	ミミック	擬態	拟态
+jelly_tip_glue	Jelly tutorial, first sticky glob (shown with its art); the Collection reuses it [MT] [ko glossary]	Sticky glob! Planets that touch it get stuck. A merge next to it tears it off.	끈적 덩어리! 닿은 행성이 들러붙어요. 옆에서 합체하면 떨어져요.	ねばねばもち! ふれた惑星がくっつく。となりで合体するとはがれるよ。	黏黏團！碰到的行星會被黏住。在旁邊合成就能扯開。	黏黏团！碰到的行星会被粘住。在旁边合成就能扯开。
+jelly_tip_gust	Jelly tutorial, first petal gust (shown with the Breeze Koi); the Collection reuses it [MT] [ko glossary]	Petal gust! Your next 2 planets blow sideways. Follow the tilted guide line.	꽃잎 돌풍! 다음 행성 2개가 옆으로 날려요. 기울어진 안내선을 봐요.	花びらの突風! 次の2個は横に流される。かたむいたガイド線を見よう。	花瓣陣風！接下來兩顆行星會被吹偏。看傾斜的導引線。	花瓣阵风！接下来两颗行星会被吹偏。看倾斜的引导线。
+jelly_tip_bubble	Jelly tutorial, first bubble trap (shown with a planet in the bubble); the Collection reuses it [MT] [ko glossary]	Bubble trap! The planet inside floats up and can't merge. A merge beside it pops it.	방울 함정! 갇힌 행성은 떠올라 합체할 수 없어요. 옆에서 합체하면 터져요.	あわトラップ! 中の惑星はうき上がり合体できない。となりで合体すると割れる。	泡泡陷阱！裡面的行星會浮起且無法合成。在旁邊合成就能戳破。	泡泡陷阱！里面的行星会浮起且无法合成。在旁边合成就能戳破。
+jelly_tip_soak	Jelly tutorial, first soak (shown with its icon); the Collection reuses it [MT] [ko glossary]	Soaked! Wet planets swell up for 4 drops. Merge them, or dry them with fire.	물벼락! 젖은 행성이 4드롭 동안 부풀어요. 합체하거나 불로 말려요.	ずぶぬれ! ぬれた惑星は4回のあいだふくらむ。合体するか火でかわかそう。	淋濕了！濕掉的行星會膨脹四次投放。合成它，或用火烘乾。	淋湿了！湿掉的行星会膨胀四次投放。合成它，或用火烘干。
+jelly_tip_rift	Jelly tutorial, first gravity rift (shown with its icon); the Collection reuses it [MT] [ko glossary]	Gravity rift! Planets in the glowing strip float up and can't merge for 3 drops. Fire seals it.	중력 균열! 빛나는 띠의 행성은 3드롭 동안 합체 없이 떠올라요. 불로 닫아요.	重力の裂け目! 光る帯の惑星は3回のあいだうき上がり、合体できない。火でふさげる。	重力裂隙！發光帶裡的行星會浮起三次投放，無法合成。用火能封住。	重力裂隙！发光带里的行星会浮起三次投放，无法合成。用火能封住。
+jelly_tip_mimic	Jelly tutorial, first mimic, before any bite (shown with a planet wearing the fangs); the Collection reuses it [MT] [ko glossary]	A mimic! The planet with fangs eats a planet you merge into it. Burn it!	미믹이에요! 송곳니 행성에 합체하면 먹혀요. 불로 태워요!	ミミックだ! キバのある惑星に合体させると食べられる。燃やそう!	是擬態！有尖牙的行星會吃掉合過去的行星。燒掉它！	是拟态！有尖牙的行星会吃掉合过去的行星。烧掉它！
+jelly_collection_home	Jelly Collection, a sector native: its Expedition sector ({0} = the sector's name) [MT] [ko glossary]	Home: {0}	사는 곳: {0}	すみか：{0}	棲息地：{0}	栖息地：{0}
+jelly_collection_not_met_native	Jelly Collection: a sector native not met yet ({0} = its sector's name, {1} = its first Battle stage) [MT] [ko glossary]	Not met yet. It lives in {0} and comes to Battle from stage {1}.	아직 못 만났어요. {0}에 살고 배틀 스테이지 {1}부터 나타나요.	まだ出会っていない。{0}にすんでいて、バトルのステージ{1}から出てくるよ。	還沒遇到。牠住在{0}，戰鬥第 {1} 關起會出現。	还没遇到。它住在{0}，战斗第 {1} 关起会出现。
+jelly_collection_not_met_stage	Jelly Collection: a newcomer not met yet, for a build without the Expedition ({0} = its first Battle stage) [MT] [ko glossary]	Not met yet. It shows up in Battle from stage {0}.	아직 못 만났어요. 배틀 스테이지 {0}부터 나타나요.	まだ出会っていない。バトルのステージ{0}から出てくるよ。	還沒遇到。戰鬥第 {0} 關起會出現。	还没遇到。战斗第 {0} 关起会出现。
+jelly_mimic_chomp	Jelly popup: a mimic ate a planet merged into it [MT] [ko glossary]	CHOMP!	덥석!	ガブッ!	喀嚓！	咔嚓！
+jelly_mimic_boo	Jelly popup: a mimic nobody fell for gives itself away [MT] [ko glossary]	BOO!	까꿍!	ばあっ!	嚇！	吓！
+jelly_exp_sector_natives	Jelly Expedition map reveal, under the sector title: its two native enemies ({0}, {1} = enemy names) [MT] [ko glossary]	Locals: {0}, {1}	이 구역의 적: {0}, {1}	ここの敵：{0}、{1}	本區敵人：{0}、{1}	本区敌人：{0}、{1}
+jelly_upgrade_tab_upgrades	Jelly Upgrades panel tab: the upgrade tree page (content4) [MT] [ko glossary]	UPGRADES	업그레이드	アップグレード	升級	升级
+jelly_upgrade_tab_skills	Jelly Upgrades panel tab: the skill evolutions page (content4) [MT] [ko glossary]	SKILLS	스킬	スキル	技能	技能
+jelly_upgrade_legend_skills_kb	Jelly Upgrades panel legend with the page switch, keyboard and mouse (content4) [MT] [ko glossary]	Confirm: evolve   Shift: page   Cancel: back	확인: 진화   Shift: 페이지   취소: 뒤로	決定: 進化   Shift: ページ   キャンセル: 戻る	確認：進化   Shift：換頁   取消：返回	确认：进化   Shift：换页   取消：返回
+jelly_upgrade_legend_skills_pad	Jelly Upgrades panel legend with the page switch, gamepad (content4) [MT] [ko glossary]	Confirm: evolve   RB: page   Cancel: back	확인: 진화   RB: 페이지   취소: 뒤로	決定: 進化   RB: ページ   キャンセル: 戻る	確認：進化   RB：換頁   取消：返回	确认：进化   RB：换页   取消：返回
+jelly_evo_casts	Jelly skill evolution: casts bar on a Lv 3 node; {0} = casts so far, {1} = casts needed (content4) [MT] [ko glossary]	Casts {0}/{1}	사용 {0}/{1}	使用 {0}/{1}	施放 {0}/{1}	施放 {0}/{1}
+jelly_evo_needs_casts	Jelly skill evolution: detail refusal; {0} = casts of this skill still needed for Lv 3 (content4) [MT] [ko glossary]	Cast it {0} more times	{0}번 더 사용 필요	あと{0}回使うと解放	再施放 {0} 次	再施放 {0} 次
+jelly_evo_needs_skin	Jelly skill evolution: detail refusal; {0} = the skin's name (content4) [MT] [ko glossary]	Get {0} in the Wardrobe	옷장에서 {0} 구매 필요	着せ替えで{0}を入手	在衣櫥取得{0}	在衣橱获得{0}
+jelly_evo_needs_level	Jelly skill evolution: detail refusal; {0} = the Lv 2 name (content4) [MT] [ko glossary]	Needs {0} first	{0} 먼저 필요	先に{0}が必要	需要先擁有{0}	需要先拥有{0}
+jelly_evo_intro	Jelly skill evolution: description of the row-0 node (the skill itself) (content4) [MT] [ko glossary]	Evolve this skill with Stardust. Each level changes how it works.	별가루로 이 스킬을 진화시켜요. 레벨마다 스킬이 달라져요.	スターダストでこのスキルを進化させます。レベルごとに効果が変わります。	用星塵讓這個技能進化。每一級都會改變它的效果。	用星尘让这个技能进化。每一级都会改变它的效果。
+jelly_evo_evolved	Jelly skill evolution: popup on a bought level (content4) [MT] [ko glossary]	EVOLVED!	진화!	進化！	進化！	进化！
+jelly_skill_name_moon_vortex_2	Jelly cat skill name, Moon Vortex Lv 2 (content4) [MT] [ko glossary]	Full Moon Vortex	보름달 소용돌이	満月のうずまき	滿月漩渦	满月漩涡
+jelly_skill_name_moon_vortex_3	Jelly cat skill name, Moon Vortex Lv 3 (content4) [MT] [ko glossary]	Event Horizon	사건의 지평선	事象の地平線	事件視界	事件视界
+jelly_skill_name_tiger_claw_2	Jelly cat skill name, Tiger Claw Lv 2 (content4) [MT] [ko glossary]	Raging Claw	성난 발톱	怒りのクロー	狂怒爪擊	狂怒爪击
+jelly_skill_name_tiger_claw_3	Jelly cat skill name, Tiger Claw Lv 3 (content4) [MT] [ko glossary]	Golden Tiger	황금 호랑이	ゴールデンタイガー	黃金猛虎	黄金猛虎
+jelly_skill_name_soda_fizz_2	Jelly cat skill name, Soda Fizz Lv 2 (content4) [MT] [ko glossary]	Double Fizz	더블 톡톡	ダブルシュワシュワ	雙重氣泡	双重气泡
+jelly_skill_name_soda_fizz_3	Jelly cat skill name, Soda Fizz Lv 3 (content4) [MT] [ko glossary]	Crystal Soda	크리스털 소다	クリスタルソーダ	水晶汽水	水晶汽水
+jelly_skill_name_meteor_rain_2	Jelly cat skill name, Meteor Rain Lv 2 (content4) [MT] [ko glossary]	Meteor Storm	유성 폭풍	流星嵐	流星風暴	流星风暴
+jelly_skill_name_meteor_rain_3	Jelly cat skill name, Meteor Rain Lv 3 (content4) [MT] [ko glossary]	Comet King	혜성의 왕	彗星の王	彗星之王	彗星之王
+jelly_skill_name_aurora_veil_2	Jelly cat skill name, Aurora Veil Lv 2 (content4) [MT] [ko glossary]	Grand Aurora	드넓은 오로라	大オーロラ	壯闊極光	壮阔极光
+jelly_skill_name_aurora_veil_3	Jelly cat skill name, Aurora Veil Lv 3 (content4) [MT] [ko glossary]	Aurora Crown	오로라 왕관	オーロラの冠	極光王冠	极光王冠
+jelly_skill_hint_moon_vortex_2	Jelly cat skill Lv 2, one short line (tip {1}, detail NOW/NEXT) (content4) [MT] [ko glossary]	a bigger vortex follows the cat.	더 큰 소용돌이가 냥이를 따라가요.	大きなうずがねこについてきます。	更大的漩渦跟著貓咪移動。	更大的漩涡跟着猫咪移动。
+jelly_skill_hint_moon_vortex_3	Jelly cat skill Lv 3, one short line (tip {1}, detail NOW/NEXT) (content4) [MT] [ko glossary]	a black hole stays and eats small planets.	블랙홀이 남아 작은 행성을 삼켜요.	ブラックホールが残り、小さな惑星を食べます。	黑洞留下來吞噬小行星。	黑洞留下来吞噬小行星。
+jelly_skill_hint_tiger_claw_2	Jelly cat skill Lv 2, one short line (tip {1}, detail NOW/NEXT) (content4) [MT] [ko glossary]	four claws cut across the pile.	발톱 네 줄기가 더미를 갈라요.	4本のツメが山を切り裂きます。	四道爪擊劃過行星堆。	四道爪击划过行星堆。
+jelly_skill_hint_tiger_claw_3	Jelly cat skill Lv 3, one short line (tip {1}, detail NOW/NEXT) (content4) [MT] [ko glossary]	a golden claw sets planets burning.	황금 발톱이 행성에 불을 붙여요.	金のツメが惑星に火をつけます。	黃金爪點燃行星。	黄金爪点燃行星。
+jelly_skill_hint_soda_fizz_2	Jelly cat skill Lv 2, one short line (tip {1}, detail NOW/NEXT) (content4) [MT] [ko glossary]	longer fizz, 7 merges score double.	거품이 오래가고 합체 7번이 두 배예요.	泡が長持ちし、7回の合体が2倍。	氣泡更持久，7次合成分數加倍。	气泡更持久，7次合成分数加倍。
+jelly_skill_hint_soda_fizz_3	Jelly cat skill Lv 3, one short line (tip {1}, detail NOW/NEXT) (content4) [MT] [ko glossary]	crystal bubbles lift the whole pile.	크리스털 거품이 더미 전체를 띄워요.	クリスタルの泡が山ごと持ち上げます。	水晶氣泡托起整堆行星。	水晶气泡托起整堆行星。
+jelly_skill_hint_meteor_rain_2	Jelly cat skill Lv 2, one short line (tip {1}, detail NOW/NEXT) (content4) [MT] [ko glossary]	a fourth meteor hits the biggest planet.	네 번째 유성이 가장 큰 행성을 맞혀요.	4つ目の流星がいちばん大きな惑星に落ちます。	第四顆流星擊中最大的行星。	第四颗流星击中最大的行星。
+jelly_skill_hint_meteor_rain_3	Jelly cat skill Lv 3, one short line (tip {1}, detail NOW/NEXT) (content4) [MT] [ko glossary]	a giant comet smashes the top of the pile.	거대한 혜성이 더미 꼭대기를 내리쳐요.	巨大な彗星が山のてっぺんを打ちくだきます。	巨大彗星砸向行星堆頂端。	巨大彗星砸向行星堆顶端。
+jelly_skill_hint_aurora_veil_2	Jelly cat skill Lv 2, one short line (tip {1}, detail NOW/NEXT) (content4) [MT] [ko glossary]	the veil lasts 11 seconds and presses harder.	장막이 11초 동안 더 세게 눌러요.	ベールが11秒続き、さらに強く押さえます。	帷幕持續11秒，壓得更緊。	帷幕持续11秒，压得更紧。
+jelly_skill_hint_aurora_veil_3	Jelly cat skill Lv 3, one short line (tip {1}, detail NOW/NEXT) (content4) [MT] [ko glossary]	a crown saves you from one overflow.	왕관이 넘침을 한 번 막아 줘요.	冠があふれを1回防ぎます。	王冠擋下一次溢出。	王冠挡下一次溢出。
+jelly_skill_evo_moon_vortex_2	Jelly skill evolution description, Moon Vortex Lv 2: longer, wider, stronger, follows the dropper (content4) [MT] [ko glossary]	The vortex lasts longer, reaches wider and pulls harder, and it follows the cat as you move.	소용돌이가 더 오래, 더 넓게, 더 세게 끌어당기고 냥이를 따라 움직여요.	うずがより長く、より広く、より強く引き寄せ、ねこの動きについてきます。	漩渦持續更久、範圍更廣、吸力更強，並跟著貓咪移動。	漩涡持续更久、范围更广、吸力更强，并跟着猫咪移动。
+jelly_skill_evo_moon_vortex_3	Jelly skill evolution description, Moon Vortex Lv 3: a remnant black hole for 3 drops eats the smallest planet near it each drop, x2 points (content4) [MT] [ko glossary]	At the end the vortex collapses into a small black hole. For 3 drops it eats the smallest planet near it, for double points.	끝나면 소용돌이가 작은 블랙홀이 돼요. 3드롭 동안 근처의 가장 작은 행성을 삼키고 점수를 두 배로 줘요.	最後にうずが小さなブラックホールになります。3ドロップの間、近くのいちばん小さな惑星を食べ、得点は2倍。	結束時漩渦塌縮成小黑洞。3次投放內，它會吞噬附近最小的行星，分數加倍。	结束时漩涡塌缩成小黑洞。3次投放内，它会吞噬附近最小的行星，分数加倍。
+jelly_skill_evo_tiger_claw_2	Jelly skill evolution description, Tiger Claw Lv 2: a fourth slash (content4) [MT] [ko glossary]	A fourth slash joins the claws. In Battle, the enemy takes one more hit.	네 번째 발톱이 더해져요. 배틀에서는 적이 한 번 더 맞아요.	4本目のツメが加わります。バトルでは敵にもう1回ダメージ。	增加第四道爪擊。戰鬥中敵人多受一次攻擊。	增加第四道爪击。战斗中敌人多受一次攻击。
+jelly_skill_evo_tiger_claw_3	Jelly skill evolution description, Tiger Claw Lv 3: the last slash is golden, cuts bigger planets, lights the 3 biggest it hits, strikes x2 in Battle (content4) [MT] [ko glossary]	The last slash is golden: it cuts bigger planets, sets the biggest planet it hits burning and, in Battle, strikes twice as hard.	마지막 발톱은 황금빛이에요. 더 큰 행성도 부수고, 맞은 행성 중 가장 큰 행성에 불을 붙이며, 배틀에서는 두 배로 세게 때려요.	最後のツメは金色。大きな惑星も切り、当たったうち最も大きな惑星に火をつけ、バトルでは2倍の威力。	最後一道爪擊是金色的：能劈開更大的行星，點燃擊中的最大行星，戰鬥中威力加倍。	最后一道爪击是金色的：能劈开更大的行星，点燃击中的最大行星，战斗中威力加倍。
+jelly_skill_evo_soda_fizz_2	Jelly skill evolution description, Soda Fizz Lv 2: longer fizz, 7 bonus merges (content4) [MT] [ko glossary]	The fizz lasts longer and the next 7 merges score double.	거품이 더 오래가고 다음 합체 7번의 점수가 두 배예요.	泡が長持ちし、次の7回の合体はスコア2倍。	氣泡更持久，接下來7次合成分數加倍。	气泡更持久，接下来7次合成分数加倍。
+jelly_skill_evo_soda_fizz_3	Jelly skill evolution description, Soda Fizz Lv 3: the Grand Lift at the end, matching planets drift together (content4) [MT] [ko glossary]	As the fizz ends, crystal bubbles lift the whole pile, and matching planets drift together while it settles again.	거품이 끝날 때 크리스털 거품이 더미 전체를 띄워요. 다시 내려앉는 동안 같은 행성끼리 모여요.	泡が終わるとき、クリスタルの泡が山ごと持ち上げ、積み直す間に同じ惑星どうしが寄り合います。	氣泡結束時，水晶氣泡托起整堆行星，重新落定時相同的行星會聚在一起。	气泡结束时，水晶气泡托起整堆行星，重新落定时相同的行星会聚在一起。
+jelly_skill_evo_meteor_rain_2	Jelly skill evolution description, Meteor Rain Lv 2: a fourth meteor (content4) [MT] [ko glossary]	A fourth meteor falls on the biggest planet in the jar.	네 번째 유성이 병에서 가장 큰 행성에 떨어져요.	4つ目の流星が、びんでいちばん大きな惑星に落ちます。	第四顆流星落在瓶中最大的行星上。	第四颗流星落在瓶中最大的行星上。
+jelly_skill_evo_meteor_rain_3	Jelly skill evolution description, Meteor Rain Lv 3: the Comet King smashes the peak, breaks hazards and small planets, hits the enemy (content4) [MT] [ko glossary]	After the meteors, a giant Comet King smashes the top of the pile: it pushes it down, breaks hazards and small planets and, in Battle, hits the enemy.	유성 뒤에 거대한 혜성의 왕이 더미 꼭대기를 내리쳐요. 더미를 눌러 내리고 방해물과 작은 행성을 부수며, 배틀에서는 적에게도 피해를 줘요.	流星のあと、巨大な彗星の王が山のてっぺんを打ちくだきます。山を押し下げ、障害物と小さな惑星を壊し、バトルでは敵にもダメージ。	流星之後，巨大的彗星之王砸向行星堆頂端：把它壓下，擊碎障礙物和小行星，戰鬥中也會傷害敵人。	流星之后，巨大的彗星之王砸向行星堆顶端：把它压下，击碎障碍物和小行星，战斗中也会伤害敌人。
+jelly_skill_evo_aurora_veil_2	Jelly skill evolution description, Aurora Veil Lv 2: 11 seconds, a harder press (content4) [MT] [ko glossary]	The veil lasts 11 seconds and presses the top down harder.	장막이 11초 동안 이어지고 위쪽을 더 세게 눌러요.	ベールが11秒続き、上をさらに強く押し下げます。	帷幕持續11秒，把上方壓得更緊。	帷幕持续11秒，把上方压得更紧。
+jelly_skill_evo_aurora_veil_3	Jelly skill evolution description, Aurora Veil Lv 3: a crown that stays 8 drops after the veil saves one overflow per run, one heart in an Expedition (content4) [MT] [ko glossary]	The veil raises a crown that stays 8 drops after it. Once per run it saves you from an overflow; in an Expedition it saves a heart (an overflow or an enraged strike).	장막이 왕관을 띄워요. 왕관은 장막이 끝나고도 8드롭 동안 남아요. 한 판에 한 번 넘침을 막아 주고, 원정에서는 하트 하나를 지켜 줘요(넘침이나 분노한 적의 공격).	ベールが冠を呼びます。冠はベールのあと8ドロップ残ります。1回のプレイにつき1度あふれを防ぎ、遠征ではハートを1つ守ります（あふれか激怒した敵の攻撃）。	帷幕升起一頂王冠，在帷幕結束後再停留8次投放。每局可擋下一次溢出；遠征中則守住一顆愛心（溢出或暴怒的攻擊）。	帷幕升起一顶王冠，在帷幕结束后再停留8次投放。每局可挡下一次溢出；远征中则守住一颗爱心（溢出或暴怒的攻击）。
+jelly_skill_gulp	Jelly skill popup: the Event Horizon's black hole eats a planet (content4) [MT] [ko glossary]	GULP!	꿀꺽!	ゴクン！	咕嘟！	咕嘟！
+jelly_skill_crystal_lift	Jelly skill popup: Crystal Soda's Grand Lift starts (content4) [MT] [ko glossary]	CRYSTAL LIFT!	크리스털 부양!	クリスタルリフト！	水晶浮起！	水晶浮起！
+jelly_skill_comet_king	Jelly skill popup: the Comet King lands (content4) [MT] [ko glossary]	COMET KING!	혜성의 왕!	彗星の王！	彗星之王！	彗星之王！
+jelly_skill_crown_save	Jelly skill popup: the Aurora Crown catches an overflow or an enraged strike (content4) [MT] [ko glossary]	CROWN SAVE!	왕관 방어!	冠のまもり！	王冠守護！	王冠守护！
+jelly_skill_echo	Jelly skill popup: Echo Paw's echo casts (content4) [MT] [ko glossary]	ECHO!	메아리!	こだま！	迴響！	回响！
+jelly_exp_patience_gain	Jelly Expedition popup: Starry Yarn gave the foe patience; {0} = drops (content4) [MT] [ko glossary]	PATIENCE +{0}	인내심 +{0}	がまん +{0}	耐心 +{0}	耐心 +{0}
+jelly_tip_skill_evolved	Jelly tutorial, the first evolved skill ready; {0} = the level's skill name, {1} = its hint line (content4) [MT] [ko glossary]	Evolved skill! {0}: {1}	진화한 스킬! {0}: {1}	進化スキル！{0}：{1}	進化技能！{0}：{1}	进化技能！{0}：{1}
+jelly_item_name_ember_bell	Jelly mode item name (content4, id 20) [MT] [ko glossary]	Ember Bell	불씨 방울	ひのこの鈴	火花鈴鐺	火花铃铛
+jelly_item_desc_ember_bell	Jelly mode item description: per level, a burning merge and a detonation each charge the skill meter +2 more (content4) [MT] [ko glossary]	Burning merges and burnouts fill your skill meter faster.	불타는 합체와 폭발이 스킬 게이지를 더 빨리 채워요.	燃える合体と爆発で、スキルゲージが早くたまります。	燃燒的合成與爆炸讓技能量表充得更快。	燃烧的合成与爆炸让技能量表充得更快。
+jelly_item_name_echo_paw	Jelly mode item name (content4, id 21) [MT] [ko glossary]	Echo Paw	메아리 발바닥	こだまの肉球	迴響肉球	回响肉球
+jelly_item_desc_echo_paw	Jelly mode item description: 2 s after a skill ends it casts again by itself at half power (content4) [MT] [ko glossary]	2 seconds after your skill ends, it casts again by itself at half power.	스킬이 끝나고 2초 뒤, 절반 위력으로 한 번 더 저절로 써져요.	スキルが終わって2秒後、半分の力でもう一度ひとりでに発動します。	技能結束2秒後，會以一半威力自動再施放一次。	技能结束2秒后，会以一半威力自动再施放一次。
+jelly_item_name_starry_yarn	Jelly mode item name (content4, id 22) [MT] [ko glossary]	Starry Yarn	별빛 털실	星の毛糸	星光毛線	星光毛线
+jelly_item_desc_starry_yarn	Jelly mode item description: Expedition only; per level, each skill cast in a fight gives the foe +5 patience (content4) [MT] [ko glossary]	Expedition only. Each skill cast in a fight gives the enemy 5 more patience.	원정 전용. 싸움 중 스킬을 쓸 때마다 적의 인내심이 5 늘어요.	遠征専用。戦闘中にスキルを使うたび、敵のがまんが5増えます。	僅限遠征。戰鬥中每次施放技能，敵人的耐心增加5。	仅限远征。战斗中每次施放技能，敌人的耐心增加5。
+jelly_item_name_moon_lantern	Jelly mode item name (content4, id 23) [MT] [ko glossary]	Moon Lantern	달 등불	月のランタン	月光燈籠	月光灯笼
+jelly_item_desc_moon_lantern	Jelly mode item description: Expedition only; per level, a merge into one of the five biggest planets (tier 6+) finds 1 Moonstone (content4) [MT] [ko glossary]	Expedition only. A merge that makes one of the five biggest planets finds a Moonstone.	원정 전용. 가장 큰 행성 5종 중 하나를 만드는 합체가 월장석을 찾아내요.	遠征専用。大きな惑星5種のどれかができる合体で、ムーンストーンが見つかります。	僅限遠征。合成出最大的5種行星之一時，會找到月長石。	仅限远征。合成出最大的5种行星之一时，会找到月长石。
+jelly_item_name_heart_locket	Jelly mode item name (content4, id 24) [MT] [ko glossary]	Heart Locket	하트 목걸이	ハートのロケット	愛心墜鍊	爱心坠链
+jelly_item_desc_heart_locket	Jelly mode item description: Expedition only; +1 heart and +1 max heart now, each sector clear mends a heart (content4) [MT] [ko glossary]	Expedition only. +1 heart and +1 max heart now, and each sector clear mends a heart.	원정 전용. 지금 하트 +1, 최대 하트 +1이고, 구역을 클리어할 때마다 하트가 1 회복돼요.	遠征専用。今すぐハート+1、最大ハート+1。セクタークリアのたびにハートが1回復します。	僅限遠征。立即愛心+1、最大愛心+1，每完成一個星區恢復1顆愛心。	仅限远征。立即爱心+1、最大爱心+1，每完成一个星区恢复1颗爱心。
+jelly_item_name_sugar_scissors	Jelly mode item name (content4, id 25) [MT] [ko glossary]	Sugar Scissors	설탕 가위	シュガーばさみ	砂糖剪刀	砂糖剪刀
+jelly_item_desc_sugar_scissors	Jelly mode item description: Battle only; per level, a sticky glob holds 1 planet fewer and dries 2 drops sooner (content4) [MT] [ko glossary]	Battle only. Sticky globs hold one planet fewer and dry 2 drops sooner.	배틀 전용. 끈적 덩어리가 행성을 하나 덜 붙잡고 2드롭 일찍 말라요.	バトル専用。ねばねばもちがくっつける惑星が1つ減り、2ドロップ早くかわきます。	僅限戰鬥。黏黏團少黏住1顆行星，並提早2次投放乾掉。	仅限战斗。黏黏团少粘住1颗行星，并提早2次投放干掉。
+jelly_item_name_anchor_charm	Jelly mode item name (content4, id 26) [MT] [ko glossary]	Anchor Charm	닻 부적	いかりのお守り	船錨護符	船锚护符
+jelly_item_desc_anchor_charm	Jelly mode item description: Battle only; per level, petal gusts push 25% weaker, gravity rifts lift 25% weaker and close a drop sooner (content4) [MT] [ko glossary]	Battle only. Petal gusts push 25% weaker; gravity rifts lift 25% weaker and close a drop sooner.	배틀 전용. 꽃잎 돌풍이 25% 약해지고, 중력 균열은 25% 약하게 띄우며 1드롭 일찍 닫혀요.	バトル専用。花びらの突風が25%弱まり、重力の裂け目は持ち上げる力が25%弱まって1ドロップ早く閉じます。	僅限戰鬥。花瓣陣風減弱25%；重力裂隙的浮力減弱25%，並提早1次投放關閉。	仅限战斗。花瓣阵风减弱25%；重力裂隙的浮力减弱25%，并提早1次投放关闭。
+jelly_item_name_sun_towel	Jelly mode item name (content4, id 27) [MT] [ko glossary]	Sun Towel	햇살 수건	おひさまタオル	陽光毛巾	阳光毛巾
+jelly_item_desc_sun_towel	Jelly mode item description: Battle only; per level, bubble traps and soaks end a drop sooner, soaked planets swell 25% less (content4) [MT] [ko glossary]	Battle only. Bubble traps and soaks end a drop sooner, and soaked planets swell 25% less.	배틀 전용. 방울 함정과 물벼락이 1드롭 일찍 끝나고, 젖은 행성이 25% 덜 부풀어요.	バトル専用。あわトラップとずぶぬれが1ドロップ早く終わり、ぬれた惑星のふくらみが25%減ります。	僅限戰鬥。泡泡陷阱與淋濕提早1次投放結束，淋濕的行星少膨脹25%。	仅限战斗。泡泡陷阱与淋湿提早1次投放结束，淋湿的行星少膨胀25%。
+jelly_item_name_truth_lens	Jelly mode item name (content4, id 28) [MT] [ko glossary]	Truth Lens	진실의 돋보기	真実のルーペ	真實放大鏡	真实放大镜
+jelly_item_desc_truth_lens	Jelly mode item description: Battle only; mimics land revealed, never bite, crumble after 3 drops (content4) [MT] [ko glossary]	Battle only. Mimics land unmasked, so they never bite, and crumble after 3 drops.	배틀 전용. 미믹이 정체를 드러낸 채 떨어져 물지 못하고, 3드롭 뒤 부서져요.	バトル専用。ミミックは正体を見せたまま落ちてきてかみつけず、3ドロップ後にくずれます。	僅限戰鬥。擬態一落下就現出原形，無法咬人，3次投放後碎裂。	仅限战斗。拟态一落下就现出原形，无法咬人，3次投放后碎裂。
+jelly_item_name_solar_whisker	Jelly mode item name (content4, id 29) [MT] [ko glossary]	Solar Whisker	태양 수염	おひさまのヒゲ	太陽鬍鬚	太阳胡须
+jelly_item_desc_solar_whisker	Jelly mode item description: per level, each skill cast gives the sun 3 charge (content4) [MT] [ko glossary]	Each skill cast gives the sun 3 charge.	스킬을 쓸 때마다 태양 에너지가 3 차요.	スキルを使うたび、太陽に3チャージ。	每次施放技能，太陽充能3格。	每次施放技能，太阳充能3格。
+jelly_collection_expedition_only	Jelly collection: tag on an Expedition-only item (content4) [MT] [ko glossary]	EXPEDITION ONLY	원정 전용	遠征専用	遠征限定	远征限定
+jelly_trophy_family_mastery	Jelly trophy family name (the Mastery column: skill evolutions) (content4) [MT] [ko glossary]	MASTERY	숙련	マスタリー	精通	精通
+jelly_trophy_name_awakening	Jelly trophy name (content4) [MT] [ko glossary]	Awakening	각성	覚醒	覺醒	觉醒
+jelly_trophy_cond_awakening	Jelly trophy condition: a skill at Lv 2 (content4) [MT] [ko glossary]	Evolve a skill to Lv 2.	스킬 하나를 Lv 2로 진화시키기	スキルを1つLv 2に進化させる。	將一個技能進化到 Lv 2。	将一个技能进化到 Lv 2。
+jelly_trophy_name_true_form	Jelly trophy name (content4) [MT] [ko glossary]	True Form	진정한 힘	真の姿	真正的力量	真正的力量
+jelly_trophy_cond_true_form	Jelly trophy condition: a skill at Lv 3 (content4) [MT] [ko glossary]	Evolve a skill to Lv 3.	스킬 하나를 Lv 3로 진화시키기	スキルを1つLv 3に進化させる。	將一個技能進化到 Lv 3。	将一个技能进化到 Lv 3。
+jelly_trophy_name_encore	Jelly trophy name (content4) [MT] [ko glossary]	Encore	앙코르	アンコール	安可	安可
+jelly_trophy_cond_encore	Jelly trophy condition: {0} casts of Lv 3 skills in total (content4) [MT] [ko glossary]	Cast Lv 3 skills {0} times in total.	Lv 3 스킬 총 {0}번 쓰기	Lv 3のスキルを合計{0}回使う。	累計施放 Lv 3 技能 {0} 次。	累计施放 Lv 3 技能 {0} 次。
+jelly_trophy_name_five_legends	Jelly trophy name (content4) [MT] [ko glossary]	Five Legends	다섯 전설	五つの伝説	五大傳說	五大传说
+jelly_trophy_cond_five_legends	Jelly trophy condition: all {0} skills at Lv 3 (content4) [MT] [ko glossary]	Evolve all {0} skills to Lv 3.	스킬 {0}개를 모두 Lv 3로 진화시키기	{0}つのスキルをすべてLv 3に進化させる。	將全部 {0} 個技能進化到 Lv 3。	将全部 {0} 个技能进化到 Lv 3。
+jelly_hub_duo	Jelly hub card: play with a friend on one screen (jelly-duo) [MT] [ko reviewed]	DUO	듀오	デュオ	雙人	双人
+jelly_duo_title	Jelly Duo join screen title (jelly-duo) [MT] [ko reviewed]	DUO	듀오	デュオ	雙人遊戲	双人游戏
+jelly_duo_subtitle	Jelly Duo join screen subtitle (jelly-duo) [MT] [ko reviewed]	Play with a friend on one screen	친구와 한 화면에서 함께 해요.	友だちとひとつの画面でいっしょに遊ぼう	和朋友在同一個畫面一起玩	和朋友在同一个画面一起玩
+jelly_duo_p1	Jelly Duo: player 1 tag (jelly-duo) [MT] [ko reviewed]	P1	P1	P1	P1	P1
+jelly_duo_p2	Jelly Duo: player 2 tag (jelly-duo) [MT] [ko reviewed]	P2	P2	P2	P2	P2
+jelly_duo_press_to_join	Jelly Duo: an open side asks for a press (jelly-duo) [MT] [ko reviewed]	PRESS TO JOIN	눌러서 참가	ボタンで参加	按下即可加入	按下即可加入
+jelly_duo_join_keys	Jelly Duo: the buttons that join (jelly-duo) [MT] [ko reviewed]	Space, Enter, a pad's A or a click	스페이스, 엔터, 패드 A 또는 클릭	スペース、エンター、パッドのA、またはクリック	空白鍵、Enter、手把 A 或點擊	空格键、Enter、手柄 A 或点击
+jelly_duo_device_keyboard	Jelly Duo: device of a side alone on the keyboard (jelly-duo) [MT] [ko reviewed]	Keyboard and mouse	키보드와 마우스	キーボードとマウス	鍵盤與滑鼠	键盘与鼠标
+jelly_duo_device_keys_left	Jelly Duo: device, the keyboard's left half (jelly-duo) [MT] [ko reviewed]	Keyboard, left (A / D)	키보드 왼쪽 (A / D)	キーボード左側 (A / D)	鍵盤左側 (A / D)	键盘左侧 (A / D)
+jelly_duo_device_keys_right	Jelly Duo: device, the keyboard's right half (jelly-duo) [MT] [ko reviewed]	Keyboard, right (arrows)	키보드 오른쪽 (방향키)	キーボード右側 (矢印キー)	鍵盤右側 (方向鍵)	键盘右侧 (方向键)
+jelly_duo_device_pad	Jelly Duo: device, a pad: {0} = its number (jelly-duo) [MT] [ko reviewed]	Pad {0}	패드 {0}	パッド {0}	手把 {0}	手柄 {0}
+jelly_duo_hint_keys_left	Jelly Duo: keys of the left half (input legend) (jelly-duo) [MT] [ko reviewed]	A / D: cat   Space: ready   Esc: leave	A / D: 고양이   스페이스: 준비   Esc: 나가기	A / D: ネコ   スペース: 準備OK   Esc: 抜ける	A / D: 貓咪   空白鍵: 準備   Esc: 離開	A / D: 猫咪   空格键: 准备   Esc: 离开
+jelly_duo_hint_keys_right	Jelly Duo: keys of the right half (input legend) (jelly-duo) [MT] [ko reviewed]	Arrows: cat   Enter: ready   Backspace: leave	방향키: 고양이   엔터: 준비   백스페이스: 나가기	矢印: ネコ   エンター: 準備OK   Backspace: 抜ける	方向鍵: 貓咪   Enter: 準備   Backspace: 離開	方向键: 猫咪   Enter: 准备   Backspace: 离开
+jelly_duo_hint_pad	Jelly Duo: a pad's buttons (input legend) (jelly-duo) [MT] [ko reviewed]	Stick: cat   A: ready   B: leave	스틱: 고양이   A: 준비   B: 나가기	スティック: ネコ   A: 準備OK   B: 抜ける	搖桿: 貓咪   A: 準備   B: 離開	摇杆: 猫咪   A: 准备   B: 离开
+jelly_duo_hint_ready_keys_left	Jelly Duo: a ready left-half player can step back (jelly-duo) [MT] [ko reviewed]	Esc: not ready	Esc: 준비 취소	Esc: 準備をやめる	Esc: 取消準備	Esc: 取消准备
+jelly_duo_hint_ready_keys_right	Jelly Duo: a ready right-half player can step back (jelly-duo) [MT] [ko reviewed]	Backspace: not ready	백스페이스: 준비 취소	Backspace: 準備をやめる	Backspace: 取消準備	Backspace: 取消准备
+jelly_duo_hint_ready_pad	Jelly Duo: a ready pad player can step back (jelly-duo) [MT] [ko reviewed]	B: not ready	B: 준비 취소	B: 準備をやめる	B: 取消準備	B: 取消准备
+jelly_duo_ready	Jelly Duo: a side is ready (badge) (jelly-duo) [MT] [ko reviewed]	READY!	준비 완료!	準備OK!	準備好了!	准备好了!
+jelly_duo_mode_coop	Jelly Duo mode name: two jars against one enemy (jelly-duo) [MT] [ko reviewed]	CO-OP	협동	協力	合作	合作
+jelly_duo_mode_versus	Jelly Duo mode name: jar against jar (jelly-duo) [MT] [ko reviewed]	VERSUS	대결	対戦	對戰	对战
+jelly_duo_mode_coop_desc	Jelly Duo: Co-op in one line (jelly-duo) [MT] [ko reviewed]	One enemy, two jars	적 하나, 병 두 개	敵ひとり、ビンふたつ	一個敵人,兩個瓶子	一个敌人,两个瓶子
+jelly_duo_mode_versus_desc	Jelly Duo: Versus in one line (jelly-duo) [MT] [ko reviewed]	Send garbage, best of 3	방해물 보내기, 3판 2선승	おじゃまを送る、3本勝負	傳送干擾物,三戰兩勝	传送干扰物,三局两胜
+jelly_duo_mode_hint	Jelly Duo: the mode pick (input legend) (jelly-duo) [MT] [ko reviewed]	Left / Right: mode   Confirm: start   Cancel: back	좌 / 우: 모드   확인: 시작   취소: 뒤로	左 / 右: モード   決定: スタート   キャンセル: 戻る	左 / 右: 模式   確認: 開始   取消: 返回	左 / 右: 模式   确认: 开始   取消: 返回
+jelly_duo_over	Jelly Duo Co-op: this jar overflowed (the team plays on) (jelly-duo) [MT] [ko reviewed]	OVERFLOW!	병이 넘쳤어요!	あふれた!	滿出來了!	满出来了!
+jelly_duo_cheer_hint	Jelly Duo Co-op: the overflowed player can cheer (jelly-duo) [MT] [ko reviewed]	Press a button to cheer!	버튼을 눌러 응원해요!	ボタンで応援しよう!	按下按鈕來加油!	按下按钮来加油!
+jelly_duo_cheer_pop	Jelly Duo: a cheer pops over the cat (jelly-duo) [MT] [ko reviewed]	GO!	힘내!	がんばれ!	加油!	加油!
+jelly_duo_incoming	Jelly Duo Versus: garbage on its way (over the jar) (jelly-duo) [MT] [ko reviewed]	INCOMING!	방해물 접근!	おじゃま接近!	干擾物來襲!	干扰物来袭!
+jelly_duo_block	Jelly Duo Versus: own sends cancelled incoming garbage (jelly-duo) [MT] [ko reviewed]	BLOCK!	방어!	ブロック!	擋下!	挡下!
+jelly_duo_round	Jelly Duo Versus: {0} = round number (jelly-duo) [MT] [ko reviewed]	ROUND {0}	라운드 {0}	ラウンド {0}	第 {0} 回合	第 {0} 回合
+jelly_duo_banner_round	Jelly Duo Versus banner: {0} = P1 / P2, {1} = round (jelly-duo) [MT] [ko reviewed]	{0} TAKES ROUND {1}!	{0}, 라운드 {1} 승리!	{0} がラウンド {1} を取った!	{0} 拿下第 {1} 回合!	{0} 拿下第 {1} 回合!
+jelly_duo_banner_draw	Jelly Duo Versus banner: both jars overflowed at once (jelly-duo) [MT] [ko reviewed]	DRAW! AGAIN!	무승부! 다시 한 판	引き分け! もう一回	平手!再來一次	平局!再来一次
+jelly_duo_wins	Jelly Duo Versus: {0} = P1 / P2 won the match (jelly-duo) [MT] [ko reviewed]	{0} WINS!	{0} 승리!	{0} の勝ち!	{0} 獲勝!	{0} 获胜!
+jelly_duo_stamp_win	Jelly Duo Versus: round stamp over the winner's jar (jelly-duo) [MT] [ko reviewed]	WIN!	승리!	勝ち!	勝利!	胜利!
+jelly_duo_stamp_lose	Jelly Duo Versus: round stamp over the loser's jar (jelly-duo) [MT] [ko reviewed]	LOSE	패배	負け	落敗	落败
+jelly_duo_stamp_draw	Jelly Duo Versus: round stamp on a draw (jelly-duo) [MT] [ko reviewed]	DRAW	무승부	引き分け	平手	平局
+jelly_duo_results_coop	Jelly Duo Co-op results title (jelly-duo) [MT] [ko reviewed]	TEAM RESULTS	팀 결과	チームの結果	團隊結果	团队结果
+jelly_duo_results_reached	Jelly Duo Co-op results: {0} = stage reached (jelly-duo) [MT] [ko reviewed]	Reached stage {0} together	함께 스테이지 {0}까지 갔어요.	いっしょにステージ {0} まで来た	一起到達了第 {0} 關	一起到达了第 {0} 关
+jelly_duo_results_rounds	Jelly Duo Versus results: {0} - {1} = rounds won (jelly-duo) [MT] [ko reviewed]	Rounds {0} - {1}	라운드 {0} - {1}	ラウンド {0} - {1}	回合 {0} - {1}	回合 {0} - {1}
+jelly_duo_row_score_p1	Jelly Duo results row (jelly-duo) [MT] [ko reviewed]	P1 SCORE	P1 점수	P1 スコア	P1 分數	P1 分数
+jelly_duo_row_score_p2	Jelly Duo results row (jelly-duo) [MT] [ko reviewed]	P2 SCORE	P2 점수	P2 スコア	P2 分數	P2 分数
+jelly_duo_row_rounds	Jelly Duo results row: rounds won (jelly-duo) [MT] [ko reviewed]	ROUNDS	라운드	ラウンド	回合	回合
+jelly_duo_row_sent_p1	Jelly Duo results row: garbage P1 sent (jelly-duo) [MT] [ko reviewed]	P1 GARBAGE SENT	P1 보낸 방해물	P1 送ったおじゃま	P1 傳送的干擾物	P1 传送的干扰物
+jelly_duo_row_sent_p2	Jelly Duo results row: garbage P2 sent (jelly-duo) [MT] [ko reviewed]	P2 GARBAGE SENT	P2 보낸 방해물	P2 送ったおじゃま	P2 傳送的干擾物	P2 传送的干扰物
+jelly_duo_rematch	Jelly Duo Versus results button (jelly-duo) [MT] [ko reviewed]	REMATCH	재대결	再戦	再戰	再战
+jelly_pause_title	Jelly pause menu title on its ribbon (jelly-ui-quality) [MT] [ko reviewed]	PAUSED	일시 정지	一時停止	暫停	暂停
+jelly_duo_online_local	Jelly Duo first screen: same-screen button (jelly-duo-online) [MT] [ko reviewed]	SAME SCREEN	한 화면에서	同じ画面で	同一畫面	同一画面
+jelly_duo_online_local_hint	Jelly Duo first screen: same-screen caption (jelly-duo-online) [MT] [ko reviewed]	Two players on this PC	이 PC에서 두 명이 함께해요.	このPCで2人で遊ぶ	兩人在這台電腦上遊玩	两人在这台电脑上游玩
+jelly_duo_online_online	Jelly Duo first screen: online button (jelly-duo-online) [MT] [ko reviewed]	ONLINE	온라인	オンライン	線上	在线
+jelly_duo_online_online_hint	Jelly Duo first screen: online caption (jelly-duo-online) [MT] [ko reviewed]	A friend on another PC, over Steam	다른 PC의 친구와 Steam으로 해요.	別のPCの友だちとSteamで遊ぶ	透過 Steam 和另一台電腦的朋友玩	通过 Steam 和另一台电脑的朋友玩
+jelly_duo_online_title_online	Jelly Online Duo: the Host / Join screen title (jelly-duo-online) [MT] [ko reviewed]	PLAY ONLINE	온라인 플레이	オンラインで遊ぶ	線上遊玩	在线游玩
+jelly_duo_online_title_host	Jelly Online Duo: the host's screen title (jelly-duo-online) [MT] [ko reviewed]	HOST A ROOM	방 만들기	ルームを作る	建立房間	创建房间
+jelly_duo_online_title_join	Jelly Online Duo: the join screen title (jelly-duo-online) [MT] [ko reviewed]	JOIN A ROOM	방 참가	ルームに参加	加入房間	加入房间
+jelly_duo_online_host	Jelly Online Duo: host button (jelly-duo-online) [MT] [ko reviewed]	HOST	방 만들기	ホスト	建立房間	创建房间
+jelly_duo_online_host_hint	Jelly Online Duo: host caption (jelly-duo-online) [MT] [ko reviewed]	Make a room and share its code	방을 만들고 코드를 알려 줘요.	ルームを作ってコードを伝えよう	建立房間並分享代碼	创建房间并分享代码
+jelly_duo_online_join	Jelly Online Duo: join buttons (jelly-duo-online) [MT] [ko reviewed]	JOIN	참가하기	参加	加入	加入
+jelly_duo_online_join_hint	Jelly Online Duo: join caption (jelly-duo-online) [MT] [ko reviewed]	Type in your friend's code	친구의 코드를 입력해요.	友だちのコードを入力しよう	輸入朋友的代碼	输入朋友的代码
+jelly_duo_online_code_caption	Jelly Online Duo: the host's code caption (jelly-duo-online) [MT] [ko reviewed]	YOUR ROOM CODE	방 코드	ルームコード	房間代碼	房间代码
+jelly_duo_online_invite	Jelly Online Duo: Steam overlay invite button (jelly-duo-online) [MT] [ko reviewed]	INVITE A FRIEND	친구 초대	フレンドを招待	邀請朋友	邀请朋友
+jelly_duo_online_invite_hint	Jelly Online Duo: invite caption (jelly-duo-online) [MT] [ko reviewed]	Share the code, or invite through the Steam overlay	코드를 알려 주거나 Steam 오버레이로 초대해요.	コードを伝えるか、Steamオーバーレイで招待しよう	分享代碼，或透過 Steam 介面邀請	分享代码，或通过 Steam 界面邀请
+jelly_duo_online_code_enter	Jelly Online Duo: the join code caption (jelly-duo-online) [MT] [ko reviewed]	ENTER THE CODE	코드 입력	コードを入力	輸入代碼	输入代码
+jelly_duo_online_code_keys	Jelly Online Duo: how to enter the code (keyboard or pad) (jelly-duo-online) [MT] [ko reviewed]	Type it, or Up / Down to pick a letter	입력하거나 위아래로 글자를 골라요.	入力するか、上下で文字を選ぼう	直接輸入，或用上下選擇字元	直接输入，或用上下选择字符
+jelly_duo_online_code_hint	Jelly Online Duo: join status line (jelly-duo-online) [MT] [ko reviewed]	Enter your friend's room code	친구의 방 코드를 입력해요.	友だちのルームコードを入力しよう	輸入朋友的房間代碼	输入朋友的房间代码
+jelly_duo_online_no_steam	Jelly Online Duo: status when Steam is off (jelly-duo-online) [MT] [ko reviewed]	Online play needs Steam running	온라인 플레이는 Steam이 켜져 있어야 해요.	オンラインで遊ぶにはSteamの起動が必要です	線上遊玩需要先啟動 Steam	在线游玩需要先启动 Steam
+jelly_duo_online_making	Jelly Online Duo: status while the lobby is made (jelly-duo-online) [MT] [ko reviewed]	Making a room...	방을 만드는 중...	ルームを作成中...	正在建立房間...	正在创建房间...
+jelly_duo_online_waiting	Jelly Online Duo: waiting for the second player (jelly-duo-online) [MT] [ko reviewed]	Waiting for P2...	P2를 기다리는 중...	P2を待っています...	等待 P2 加入...	等待 P2 加入...
+jelly_duo_online_connecting	Jelly Online Duo: status while Mirror connects (jelly-duo-online) [MT] [ko reviewed]	Connecting...	연결하는 중...	接続中...	連線中...	连接中...
+jelly_duo_online_joining	Jelly Online Duo: status while joining (jelly-duo-online) [MT] [ko reviewed]	Joining the room...	방에 들어가는 중...	ルームに参加中...	正在加入房間...	正在加入房间...
+jelly_duo_online_no_room	Jelly Online Duo: join failed (jelly-duo-online) [MT] [ko reviewed]	No room with that code	그 코드의 방이 없어요.	そのコードのルームはありません	沒有這個代碼的房間	没有这个代码的房间
+jelly_duo_online_full	Jelly Online Duo: join failed, full (jelly-duo-online) [MT] [ko reviewed]	That room is full	그 방은 이미 꽉 찼어요.	そのルームは満員です	這個房間已經滿了	这个房间已经满了
+jelly_duo_online_lost	Jelly Online Duo: the connection dropped (banner) (jelly-duo-online) [MT] [ko reviewed]	The connection to your friend was lost	친구와의 연결이 끊겼어요.	友だちとの接続が切れました	與朋友的連線中斷了	与朋友的连接中断了
+jelly_duo_online_left	Jelly Online Duo: the friend left (banner) (jelly-duo-online) [MT] [ko reviewed]	Your friend left	친구가 나갔어요.	友だちが抜けました	朋友離開了	朋友离开了
+jelly_duo_online_version	Jelly Online Duo: version mismatch (jelly-duo-online) [MT] [ko reviewed]	Your friend's game is another version	친구의 게임 버전이 달라요.	友だちのゲームのバージョンが違います	朋友的遊戲版本不同	朋友的游戏版本不同
+jelly_duo_online_rematch_asked	Jelly Online Duo: the friend asked for a rematch (jelly-duo-online) [MT] [ko reviewed]	Your friend wants a rematch!	친구가 재대결을 원해요!	友だちが再戦したがっています!	朋友想再玩一場!	朋友想再玩一场!
+jelly_duo_online_waiting_rematch	Jelly Online Duo: rematch asked, waiting (jelly-duo-online) [MT] [ko reviewed]	Waiting for your friend...	친구를 기다리는 중...	友だちを待っています...	等待朋友...	等待朋友...
+jelly_duo_online_starting	Jelly Online Duo: both asked, starting (jelly-duo-online) [MT] [ko reviewed]	Starting!	시작해요!	スタート!	開始!	开始!
+jelly_duo_online_you	Jelly Online Duo: this machine's player tag (jelly-duo-online) [MT] [ko reviewed]	YOU	나	あなた	你	你
+jelly_duo_online_friend	Jelly Online Duo: the other player's tag (jelly-duo-online) [MT] [ko reviewed]	FRIEND	친구	フレンド	朋友	朋友
+jelly_duo_online_hint	Jelly Online Duo join screen: this player's keys (jelly-duo-online) [MT] [ko reviewed]	Left / Right: cat   Confirm: ready	좌우: 고양이   확인: 준비	左右: ネコ   決定: 準備OK	左右: 貓咪   確認: 準備	左右: 猫咪   确认: 准备
+jelly_duo_online_hint_ready	Jelly Online Duo join screen: this player is ready (jelly-duo-online) [MT] [ko reviewed]	Ready!   Back: change	준비 완료!   취소: 바꾸기	準備OK!   戻る: 変更	準備好了!   返回: 更換	准备好了!   返回: 更换
+jelly_duo_online_friend_ready	Jelly Online Duo join screen: the friend is ready (jelly-duo-online) [MT] [ko reviewed]	Ready!	준비 완료!	準備OK!	準備好了!	准备好了!
+jelly_duo_online_friend_picking	Jelly Online Duo join screen: the friend picks (jelly-duo-online) [MT] [ko reviewed]	Picking a cat...	고양이를 고르는 중...	ネコを選んでいます...	正在挑選貓咪...	正在挑选猫咪...
+jelly_duo_online_host_mode	Jelly Online Duo: the host's mode keys (jelly-duo-online) [MT] [ko reviewed]	Left / Right: mode   Confirm: start	좌우: 모드   확인: 시작	左右: モード   決定: スタート	左右: 模式   確認: 開始	左右: 模式   确认: 开始
+jelly_duo_online_guest_mode	Jelly Online Duo: the guest waits for the host's mode (jelly-duo-online) [MT] [ko reviewed]	The host picks Co-op or Versus	방장이 협동이나 대결을 골라요.	ホストが協力か対戦を選びます	由房主選擇合作或對戰	由房主选择合作或对战
+jelly_duo_online_ping	Jelly Online Duo: round trip in the status pill (jelly-duo-online) [MT] [ko reviewed]	{0} ms	{0} ms	{0} ms	{0} ms	{0} ms
+jelly_duo_online_subtitle	Jelly Online Duo join screen subtitle (jelly-duo-online) [MT] [ko reviewed]	Play with a friend online	친구와 온라인으로 함께해요.	友だちとオンラインでいっしょに遊ぼう	和朋友一起線上遊玩	和朋友一起在线游玩
+jelly_duo_online_role_host	Jelly Online Duo join card: the host's role (jelly-duo-online) [MT] [ko reviewed]	Host	방장	ホスト	房主	房主
+jelly_duo_online_role_guest	Jelly Online Duo join card: the guest's role (jelly-duo-online) [MT] [ko reviewed]	Guest	참가자	ゲスト	訪客	访客
+jelly_duo_online_row_score_you	Jelly Online Duo results row: this player's score (jelly-duo-online) [MT] [ko reviewed]	YOUR SCORE	내 점수	自分のスコア	我的分數	我的分数
+jelly_duo_online_row_score_friend	Jelly Online Duo results row: the friend's score (jelly-duo-online) [MT] [ko reviewed]	FRIEND'S SCORE	친구 점수	フレンドのスコア	朋友的分數	朋友的分数
+jelly_duo_online_row_sent_you	Jelly Online Duo results row: garbage this player sent (jelly-duo-online) [MT] [ko reviewed]	YOU SENT	내가 보낸 방해물	自分が送ったおじゃま	我傳送的干擾物	我传送的干扰物
+jelly_duo_online_row_sent_friend	Jelly Online Duo results row: garbage the friend sent (jelly-duo-online) [MT] [ko reviewed]	FRIEND SENT	친구가 보낸 방해물	フレンドが送ったおじゃま	朋友傳送的干擾物	朋友传送的干扰物
+jelly_duo_online_you_win	Jelly Online Duo Versus: this player won the match (jelly-duo-online) [MT] [ko reviewed]	YOU WIN!	내가 이겼어요!	あなたの勝ち!	你贏了!	你赢了!
+jelly_duo_online_friend_wins	Jelly Online Duo Versus: the friend won the match (jelly-duo-online) [MT] [ko reviewed]	FRIEND WINS!	친구가 이겼어요!	フレンドの勝ち!	朋友贏了!	朋友赢了!
+jelly_duo_online_round_you	Jelly Online Duo Versus: this player took the round (jelly-duo-online) [MT] [ko reviewed]	YOU TAKE ROUND {0}!	라운드 {0} 승리!	ラウンド {0} はあなたの勝ち!	你拿下第 {0} 回合!	你拿下第 {0} 回合!
+jelly_duo_online_round_friend	Jelly Online Duo Versus: the friend took the round (jelly-duo-online) [MT] [ko reviewed]	FRIEND TAKES ROUND {0}!	친구가 라운드 {0} 승리!	ラウンド {0} はフレンドの勝ち!	朋友拿下第 {0} 回合!	朋友拿下第 {0} 回合!

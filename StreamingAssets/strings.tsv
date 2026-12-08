@@ -1129,3 +1129,4 @@ jelly_duo_online_you_win	Jelly Online Duo Versus: this player won the match (jel
 jelly_duo_online_friend_wins	Jelly Online Duo Versus: the friend won the match (jelly-duo-online) [MT] [ko reviewed]	FRIEND WINS!	친구가 이겼어요!	フレンドの勝ち!	朋友贏了!	朋友赢了!
 jelly_duo_online_round_you	Jelly Online Duo Versus: this player took the round (jelly-duo-online) [MT] [ko reviewed]	YOU TAKE ROUND {0}!	라운드 {0} 승리!	ラウンド {0} はあなたの勝ち!	你拿下第 {0} 回合!	你拿下第 {0} 回合!
 jelly_duo_online_round_friend	Jelly Online Duo Versus: the friend took the round (jelly-duo-online) [MT] [ko reviewed]	FRIEND TAKES ROUND {0}!	친구가 라운드 {0} 승리!	ラウンド {0} はフレンドの勝ち!	朋友拿下第 {0} 回合!	朋友拿下第 {0} 回合!
+jelly_options_version	Jelly hub options: the game's version, a small line at the foot of the panel; {0} is the version number (jelly-hub-tidy) [MT] [ko reviewed]	Version {0}	버전 {0}	バージョン {0}	版本 {0}	版本 {0}

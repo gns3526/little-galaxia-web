@@ -1,0 +1,3804 @@
+<!DOCTYPE html>
+<!-- Little Galaxia in the browser. Made by tools/web/make_pages.py from tools/web/page/: change it there, not here.
+     One file on purpose: it must be on the screen before anything else has arrived. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Little Galaxia</title>
+<meta name="description" content="Drop jelly planets, merge them, fight with them. A little puzzle battle in a night sky.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#120a2a">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="google" content="notranslate">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Little Galaxia">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='12' fill='%23120a2a'/%3E%3Cpath d='M0-9.4 1.7-1.7 9.4 0 1.7 1.7 0 9.4-1.7 1.7-9.4 0-1.7-1.7z' fill='%23f3c76b'/%3E%3C/svg%3E">
+<style>
+/* Minimal Night (design section 31): a deep violet sky, cream words with room around them, thin gold lines with a small diamond, no
+   boxes. Sizes follow the stage (#stage is laid out by stage.js, in the part of the window that can really be seen). */
+:root {
+  --cream: #f5f1ff; --quiet: #b9b0d8; --gold: #f3c76b; --coral: #ff7a7a; --dark: #120a2a;
+  --round: "Fredoka", ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Nunito", "Segoe UI Variable Display", "Segoe UI", system-ui,
+    -apple-system, "Noto Sans", sans-serif;
+}
+:root:lang(ko) { word-break: keep-all; overflow-wrap: break-word; --round: ui-rounded, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; }
+:root:lang(ja) { --round: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; }
+:root:lang(zh-Hant) { --round: "PingFang TC", "Microsoft JhengHei UI", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; }
+:root:lang(zh-Hans) { --round: "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif; }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  position: fixed; left: 0; top: 0; width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; touch-action: none;
+  background: var(--dark); color: var(--cream); font: 400 16px/1.45 var(--round);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+[hidden] { display: none !important; }
+button {
+  margin: 0; padding: 12px 18px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation;
+  -webkit-appearance: none; appearance: none;
+}
+button:focus { outline: none; }
+button:focus-visible { outline: 1.5px solid var(--gold); outline-offset: 2px; border-radius: 10px; }
+
+#stage { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; background: var(--dark); }
+#unity-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; background: var(--dark); outline: none; touch-action: none; }
+
+/* The night over the game while it loads. "shut": all is dark, the game wakes up behind it, and our blue turns into the black that the
+   game opens its screens out of (moved by the browser's own thread, the game keeps the other one busy). "gone": the game has that black
+   now and its star is about to pop, so the page leaves at once; a fade would swallow the pop. "open": only our own star, opening, is left. */
+#night { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 1; background: linear-gradient(#120a2a, #180d38 45%, #2a1758); }
+#night.shut { background: var(--dark); }
+#night.shut::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #000; animation: appear .3s ease-out; }
+#night.open { background: none; pointer-events: none; }
+#night.gone, #night.shut #sky, #night.shut .words, #night.shut #wide, #night.open #sky, #night.open .words, #night.open #wide { display: none; }
+#sky, #toy { position: absolute; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; }
+
+.words { position: absolute; left: 0; right: 0; padding: 0 20px; padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right)); text-align: center; pointer-events: none; }
+.words button { pointer-events: auto; }
+#name { top: calc(9% + env(safe-area-inset-top) * .5); }
+#title { display: block; width: 78%; max-width: 520px; height: auto; margin: 0 auto; fill: var(--cream); filter: drop-shadow(0 2px 6px rgba(8, 3, 26, .55)); }
+.rule { position: relative; height: 1.5px; width: 46%; max-width: 260px; margin: clamp(10px, 2.2vmin, 20px) auto 0; background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent); opacity: .75; }
+.rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; background: var(--gold); transform: rotate(45deg); }
+
+#news { top: 66%; }
+/* What is going on, and then what to press: both have the same place, so the line under them never moves. */
+#now { display: grid; }
+#now > * { grid-area: 1 / 1; min-width: 0; }
+#say[hidden] { display: block !important; visibility: hidden; }
+#say { min-height: 1.5em; font-size: clamp(16px, 1.2vmin + 11px, 25px); letter-spacing: .02em; text-shadow: 0 1px 5px rgba(8, 3, 26, .7); }
+/* The progress is one of the game's gold lines, its diamond walks along. */
+#bar { position: relative; width: 62%; max-width: 420px; height: 2px; margin: clamp(12px, 2.4vmin, 24px) auto; background: rgba(243, 199, 107, .2); border-radius: 1px; transition: opacity .4s; }
+#line { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: var(--gold); border-radius: 1px; transform: scaleX(0); transform-origin: 0 50%; transition: transform .25s linear; }
+#gem { position: absolute; left: 0; top: 50%; width: 100%; height: 0; transition: transform .25s linear; }
+#gem::after { content: ""; position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px; background: #ffe3a6; transform: rotate(45deg); box-shadow: 0 0 10px rgba(243, 199, 107, .9); }
+#amount { min-height: 1.5em; color: var(--quiet); font-size: clamp(13px, .7vmin + 10px, 18px); font-variant-numeric: tabular-nums; }
+#note { min-height: 1.5em; max-width: 46em; margin: 4px auto 0; color: var(--quiet); font-size: clamp(12px, .6vmin + 9px, 16px); white-space: pre-line; text-wrap: balance; transition: opacity .5s; }
+
+/* The one thing to press. Gold, with the game's star before it. */
+#go { position: relative; align-self: start; margin: -8px auto 0; padding: 14px 34px; color: var(--gold); font-size: clamp(20px, 1.6vmin + 14px, 34px); letter-spacing: .05em; text-shadow: 0 1px 6px rgba(8, 3, 26, .7); animation: call 2.2s ease-in-out infinite; }
+#go::before { content: ""; display: inline-block; width: .56em; height: .56em; margin-right: .5em; vertical-align: .04em; background: currentColor; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+@keyframes call { 50% { transform: scale(1.045); opacity: .82; } }
+#night.ready #bar, #night.ready #amount { opacity: 0; }
+
+#wide { position: absolute; right: calc(14px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); color: var(--quiet); font-size: 14px; letter-spacing: .04em; }
+#wide:hover { color: var(--gold); }
+
+/* A light that breathes in the dark while the game draws its first pictures. Moved by the browser's own thread, so it lives on while
+   the game is busy. */
+#spark, #wait { position: absolute; z-index: 1; left: 50%; top: 43%; width: 26px; height: 26px; margin: -13px; background: var(--gold); opacity: 0; clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%); }
+#night.shut #spark { animation: breathe 1.6s ease-in-out .5s infinite; }
+/* The same light later on, when the game goes from one screen to the next: it stands still until that one is loaded. A short dark never
+   gets to see it. */
+#wait { top: 50%; pointer-events: none; animation: breathe 1.6s ease-in-out .35s infinite; }
+#night.open #spark { display: none; }
+@keyframes breathe { 0%, 100% { opacity: 0; transform: scale(.6) rotate(0); } 50% { opacity: .9; transform: scale(1.1) rotate(45deg); } }
+
+/* A small line over the running game's head: turn the phone, go back once more. Whoever presses it presses the game under it. */
+#hint { position: absolute; z-index: 2; left: 0; right: 0; top: calc(10px + env(safe-area-inset-top)); display: flex; align-items: center; width: -moz-fit-content; width: fit-content; max-width: calc(100% - 24px); margin: 0 auto; padding: 2px 2px 2px 18px; border-radius: 24px; background: rgba(18, 10, 42, .82); color: var(--cream); font-size: 14px; pointer-events: none; animation: sink .35s ease-out; }
+#hint button { pointer-events: auto; position: relative; flex: none; width: 44px; height: 44px; padding: 0; color: var(--quiet); font-size: 0; }
+#hint button::before, #hint button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -1px 0 0 -7px; background: currentColor; transform: rotate(45deg); }
+#hint button::after { transform: rotate(-45deg); }
+@keyframes sink { from { opacity: 0; transform: translateY(-14px); } }
+/* The battle's pause button stands in the right corner of the picture (16 to 9, in the middle of the window): the line ends before it. */
+@media (orientation: landscape) {
+  #hint { max-width: 85vw; max-width: min(85vw, 151vh); }
+}
+
+/* Something went wrong: said calmly, in the player's language, with a way on. */
+#card { position: absolute; z-index: 3; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(11, 6, 28, .66); }
+#card > div { width: 100%; max-width: 460px; max-height: 100%; overflow: auto; padding: 26px 26px 18px; background: rgba(18, 10, 42, .94); border-top: 1.5px solid rgba(243, 199, 107, .8); text-align: center; animation: appear .25s ease-out; }
+#card h2 { margin: 0 0 10px; font-size: 21px; font-weight: 500; color: var(--cream); }
+#card p { margin: 0 0 14px; color: var(--quiet); font-size: 15px; }
+#card button { color: var(--gold); font-size: 19px; letter-spacing: .05em; }
+#card .text { margin: 12px 0 0; color: rgba(185, 176, 216, .6); font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; touch-action: auto; }
+@keyframes appear { from { opacity: 0; } }
+
+#debug { position: absolute; z-index: 4; left: 0; top: 0; margin: 0; padding: 6px 8px; max-width: 100%; color: #d8ffd8; background: rgba(0, 0, 0, .55); font: 11px/1.35 ui-monospace, Consolas, monospace; white-space: pre-wrap; pointer-events: none; }
+
+/* Not much height: the corner at the bottom is needed for the small line. */
+@media (max-height: 620px) {
+  #wide { top: calc(4px + env(safe-area-inset-top)); bottom: auto; }
+}
+/* Low windows, a phone lying on its side: everything a little closer. */
+@media (max-height: 460px) and (orientation: landscape) {
+  #name { top: calc(5% + env(safe-area-inset-top) * .5); }
+  #title { width: 52%; max-width: 360px; }
+  .rule { margin-top: 8px; }
+  #news { top: 64%; }
+  #bar { margin: 8px auto; }
+}
+@media (max-height: 290px) {
+  #bar { margin: 4px auto; }
+  #note { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #go, #night.shut::after { animation: none; }
+  #hint, #card > div { animation: none; }
+  #night.shut #spark, #wait { animation: glow 2s ease-in-out .5s infinite; }
+  @keyframes glow { 50% { opacity: .8; } }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="unity-canvas" width="960" height="540" tabindex="-1"></canvas>
+  <div id="night">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="toy" aria-hidden="true"></canvas>
+    <div id="name" class="words">
+      <svg id="title" viewBox="65 -696 9356 717" role="img" aria-label="Little Galaxia"><path d="M112 10Q92 10 82 4Q72 -1 68 -11Q65 -21 65 -35V-642Q65 -657 68 -667Q71 -677 80 -682Q90 -688 110 -688Q130 -688 140 -682Q149 -677 152 -667Q155 -657 155 -643V-74H490Q503 -74 512 -71Q521 -68 526 -59Q532 -50 532 -32Q532 -15 527 -6Q522 4 513 7Q504 10 491 10ZM786 10Q766 10 756 4Q747 -1 744 -12Q741 -22 741 -36V-643Q741 -657 744 -667Q748 -677 758 -682Q767 -688 787 -688Q807 -688 816 -682Q826 -677 828 -667Q831 -657 831 -642V-35Q831 -21 828 -11Q825 -1 816 4Q806 10 786 10ZM1602 -688Q1615 -688 1624 -685Q1632 -682 1637 -674Q1642 -665 1642 -646Q1642 -628 1636 -619Q1631 -610 1622 -608Q1613 -605 1600 -605H1393V-34Q1393 -21 1390 -11Q1386 -1 1376 4Q1367 10 1348 10Q1328 10 1318 4Q1309 -1 1306 -12Q1304 -22 1304 -35V-605H1094Q1081 -605 1072 -608Q1063 -610 1058 -619Q1053 -628 1053 -646Q1053 -665 1058 -674Q1062 -682 1072 -685Q1081 -688 1093 -688ZM2386 -688Q2399 -688 2408 -685Q2416 -682 2421 -674Q2426 -665 2426 -646Q2426 -628 2420 -619Q2415 -610 2406 -608Q2397 -605 2384 -605H2177V-34Q2177 -21 2174 -11Q2170 -1 2160 4Q2151 10 2132 10Q2112 10 2102 4Q2093 -1 2090 -12Q2088 -22 2088 -35V-605H1878Q1865 -605 1856 -608Q1847 -610 1842 -619Q1837 -628 1837 -646Q1837 -665 1842 -674Q1846 -682 1856 -685Q1865 -688 1877 -688ZM2695 10Q2675 10 2665 4Q2655 -1 2652 -11Q2648 -21 2648 -35V-642Q2648 -657 2651 -667Q2654 -677 2664 -682Q2673 -688 2693 -688Q2713 -688 2722 -682Q2732 -677 2735 -667Q2738 -657 2738 -643V-74H3073Q3086 -74 3095 -71Q3104 -68 3110 -59Q3115 -50 3115 -32Q3115 -15 3110 -6Q3105 4 3096 7Q3087 10 3074 10ZM3382 10Q3362 10 3352 4Q3343 -1 3340 -12Q3337 -22 3337 -36V-643Q3337 -669 3348 -678Q3358 -688 3385 -688H3787Q3801 -688 3811 -685Q3821 -682 3826 -672Q3831 -662 3831 -642Q3831 -622 3826 -612Q3820 -603 3810 -600Q3800 -597 3786 -597H3427V-390H3677Q3691 -390 3700 -387Q3710 -384 3715 -375Q3720 -366 3720 -347Q3720 -329 3715 -320Q3710 -311 3700 -308Q3690 -306 3675 -306H3427V-80H3787Q3801 -80 3811 -77Q3821 -74 3826 -64Q3831 -55 3831 -35Q3831 -15 3826 -6Q3820 4 3810 7Q3800 10 3786 10ZM4819 12Q4741 12 4679 -14Q4617 -39 4572 -86Q4528 -134 4504 -201Q4480 -268 4480 -350Q4480 -428 4504 -491Q4529 -554 4575 -599Q4621 -644 4685 -670Q4749 -695 4829 -696Q4860 -696 4892 -690Q4925 -684 4955 -673Q4985 -662 5009 -647Q5026 -636 5038 -624Q5050 -613 5051 -601Q5052 -595 5049 -586Q5046 -577 5041 -569Q5033 -557 5024 -552Q5014 -546 5005 -546Q5001 -546 4991 -551Q4981 -556 4966 -566Q4949 -576 4926 -585Q4904 -594 4878 -599Q4852 -604 4824 -604Q4747 -604 4690 -573Q4633 -542 4602 -484Q4572 -426 4571 -347Q4572 -265 4603 -205Q4634 -145 4690 -112Q4747 -79 4823 -79Q4848 -79 4874 -83Q4900 -87 4926 -94Q4951 -102 4973 -113V-306H4798Q4785 -306 4776 -309Q4766 -312 4762 -321Q4757 -330 4757 -348Q4757 -366 4762 -375Q4767 -384 4776 -387Q4785 -390 4798 -390H5015Q5035 -390 5045 -383Q5055 -376 5060 -366Q5064 -355 5064 -340V-94Q5064 -78 5046 -60Q5029 -43 4997 -28Q4974 -16 4946 -7Q4917 2 4885 7Q4853 12 4819 12ZM5935 -54Q5943 -39 5944 -28Q5944 -18 5937 -10Q5930 -1 5915 6Q5891 17 5878 11Q5864 5 5853 -18L5603 -550L5355 -19Q5344 4 5330 10Q5317 16 5292 5Q5277 -1 5270 -10Q5264 -19 5266 -32Q5267 -45 5275 -62L5562 -661Q5568 -673 5580 -680Q5591 -688 5604 -688Q5613 -688 5621 -685Q5629 -682 5635 -676Q5641 -670 5645 -660ZM5415 -189 5449 -266H5759L5792 -189ZM6188 10Q6168 10 6158 4Q6148 -1 6144 -11Q6141 -21 6141 -35V-642Q6141 -657 6144 -667Q6147 -677 6156 -682Q6166 -688 6186 -688Q6206 -688 6216 -682Q6225 -677 6228 -667Q6231 -657 6231 -643V-74H6566Q6579 -74 6588 -71Q6597 -68 6602 -59Q6608 -50 6608 -32Q6608 -15 6603 -6Q6598 4 6589 7Q6580 10 6567 10ZM7437 -54Q7445 -39 7446 -28Q7446 -18 7439 -10Q7432 -1 7417 6Q7393 17 7380 11Q7366 5 7355 -18L7105 -550L6857 -19Q6846 4 6832 10Q6819 16 6794 5Q6779 -1 6772 -10Q6766 -19 6768 -32Q6769 -45 6777 -62L7064 -661Q7070 -673 7082 -680Q7093 -688 7106 -688Q7115 -688 7123 -685Q7131 -682 7137 -676Q7143 -670 7147 -660ZM6917 -189 6951 -266H7261L7294 -189ZM8191 6Q8177 16 8167 20Q8157 23 8148 18Q8139 12 8128 -1L7655 -615Q7639 -635 7640 -649Q7640 -663 7660 -679Q7673 -691 7683 -694Q7693 -697 7702 -692Q7712 -687 7723 -673L8196 -57Q8212 -38 8212 -24Q8211 -10 8191 6ZM7660 6Q7640 -10 7640 -24Q7639 -38 7655 -57L8128 -673Q8139 -687 8148 -692Q8157 -697 8168 -694Q8178 -691 8191 -679Q8211 -663 8212 -649Q8212 -635 8196 -615L7723 -1Q7712 12 7702 18Q7693 23 7683 20Q7673 16 7660 6ZM8500 10Q8480 10 8470 4Q8461 -1 8458 -12Q8455 -22 8455 -36V-643Q8455 -657 8458 -667Q8462 -677 8472 -682Q8481 -688 8501 -688Q8521 -688 8530 -682Q8540 -677 8542 -667Q8545 -657 8545 -642V-35Q8545 -21 8542 -11Q8539 -1 8530 4Q8520 10 8500 10ZM9412 -54Q9420 -39 9420 -28Q9421 -18 9414 -10Q9407 -1 9392 6Q9368 17 9354 11Q9341 5 9330 -18L9080 -550L8832 -19Q8821 4 8808 10Q8794 16 8769 5Q8754 -1 8748 -10Q8741 -19 8742 -32Q8744 -45 8752 -62L9039 -661Q9045 -673 9056 -680Q9068 -688 9081 -688Q9090 -688 9098 -685Q9106 -682 9112 -676Q9118 -670 9122 -660ZM8892 -189 8926 -266H9236L9269 -189Z"/></svg>
+      <div class="rule"></div>
+    </div>
+    <div id="news" class="words">
+      <div id="now">
+        <button id="go" type="button" hidden></button>
+        <div>
+          <div id="say" role="status"></div>
+          <div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="line"></div><div id="gem"></div></div>
+          <div id="amount"></div>
+        </div>
+      </div>
+      <div id="note" role="status"></div>
+    </div>
+    <button id="wide" type="button" hidden></button>
+    <div id="spark" aria-hidden="true"></div>
+  </div>
+  <div id="wait" aria-hidden="true" hidden></div>
+  <div id="hint" role="status" hidden><span></span><button type="button"></button></div>
+  <div id="card" role="alertdialog" aria-labelledby="card-title" hidden>
+    <div><h2 id="card-title"></h2><p></p><button type="button"></button><div class="text"></div></div>
+  </div>
+</div>
+<noscript><p style="position:absolute;top:40%;width:100%;text-align:center">Little Galaxia needs JavaScript.</p></noscript>
+<script>/* A browser from before 2017 cannot even read the script below, and would show a night that never ends. This one it can read. */
+setTimeout(function look() {
+  var spoken = String(navigator.language || "").toLowerCase(), words = "This browser is too old for Little Galaxia. Please open it in a current one.";
+  if (window.littleGalaxiaPage) return;
+  if (document.readyState === "loading") return setTimeout(look, 1000); /* that script is still on its way */
+  if (/^ko/.test(spoken)) words = "브라우저가 오래되어 Little Galaxia를 열 수 없어요. 최신 브라우저에서 열어 주세요.";
+  if (/^ja/.test(spoken)) words = "このブラウザは古いため、Little Galaxiaをひらけません。新しいブラウザでひらいてください。";
+  if (/^zh/.test(spoken)) words = "浏览器版本太旧，无法打开 Little Galaxia。请使用新版浏览器打开。";
+  if (/^zh-(tw|hk|mo|hant)/.test(spoken)) words = "瀏覽器版本太舊，無法開啟 Little Galaxia。請使用新版瀏覽器開啟。";
+  document.getElementById("say").innerHTML = words;
+}, 4000);
+</script>
+<script>
+(function () {
+"use strict";
+
+var GAME = {
+  "version": "bfc04ba8fc",
+  "folder": "build-bfc04ba8fc/",
+  "company": "JellySnow Studio",
+  "product": "Little Galaxia",
+  "productVersion": "0.7",
+  "waitsForPage": true,
+  "files": [
+    {"id": "loader", "size": 13114, "parts": [["loader-00-9132e39c69f1.bin", 5166, "9132e39c69f10581942ec8d91af55a6c7746ac8529953a2205004baf40e76e38", 13114]]},
+    {"id": "framework", "size": 476120, "parts": [["framework-00-2b3a87410fd2.bin", 96507, "2b3a87410fd2a5772117229ba68b6cab6c5d87e4ae69322a10a1eee39ed56f0e", 476120]]},
+    {"id": "strings", "size": 293028, "parts": [["strings-00-2d1e1eb5cc45.bin", 98113, "2d1e1eb5cc4548fb03271a0824f8f74a40284e8e44d3feae2fb6618023ff20b6", 293028]], "path": "StreamingAssets/strings.tsv"},
+    {"id": "wasm", "size": 60454967, "parts": [["wasm-00-15e29acce4a4.bin", 2891944, "15e29acce4a4e3a6ae67d3b50694416ba8d3274cc355412f16cf22c60ff46ce5", 8388608],
+      ["wasm-01-471766c82765.bin", 2317307, "471766c8276510b947993da4a2d50ff06f59de5780efcfb4e8c2698283d229aa", 8388608],
+      ["wasm-02-68a09778e1f2.bin", 1814061, "68a09778e1f28f3bbd109817ca8c14e0b10fb2f8aa599bc123a89b2268ff2a30", 8388608],
+      ["wasm-03-a05b7e99edc7.bin", 2381826, "a05b7e99edc72a8a9f89c7cbaf1019625c78539f73f31fcbd4b58d3511a79a8f", 8388608],
+      ["wasm-04-e77201b7cb50.bin", 1736950, "e77201b7cb5028ee4c68aab84767e832d94a8dfbe703f81a8f37bf74e6b12be6", 8388608],
+      ["wasm-05-6e55d8a8d216.bin", 2325151, "6e55d8a8d216eee50650de523f70ac7d70c2fb5c0f81a9d64ced4b13b7dfd966", 8388608],
+      ["wasm-06-c3ac42b0875a.bin", 2318363, "c3ac42b0875ada8132daa16288252e228c8b6924844e2f38286981c6ae69d53d", 8388608],
+      ["wasm-07-25d5aab38db0.bin", 629653, "25d5aab38db069a97bdd09813df06222efca4514485bc9d56d8f27162a7d1443", 1734711]]},
+    {"id": "data", "size": 86167625, "parts": [["data-00-ed7c864d9ad5.bin", 7507492, "ed7c864d9ad5838a6b7206d4af11f7923d0886c818e38580eddd6a184cf1c174", 8388608],
+      ["data-01-2a6c3746a087.bin", 7528127, "2a6c3746a08745b7b18b095de8a4f73ede5823d88463089dc16798e1329284ea", 8388608],
+      ["data-02-ef39b2d08dee.bin", 7381300, "ef39b2d08deebb5cb4fa1fd8d8ca2277c8a207aeeee0b50229751ad576c79e86", 8388608],
+      ["data-03-aa5c6956872a.bin", 7133700, "aa5c6956872ad838fda7d3e516fd544a95c81bed4b48528ff6ec18629699d2cc", 8388608],
+      ["data-04-42c40984ff3d.bin", 7365060, "42c40984ff3da7b63ec00e98098255458371f7c89b1167f5dc9a4feedabf30e7", 8388608],
+      ["data-05-010af744e370.bin", 1029464, "010af744e37054f51ec7c315a8e8d80b92ce1a8a89230baf834c359cacd6aac3", 1183247],
+      ["rest-00-f1e091d8b7f9.bin", 10606, "f1e091d8b7f977c123e131f501cb425e90b0d2e7061534164c5f9eafac233f68", 8388608],
+      ["rest-01-6ce57636b571.bin", 8477, "6ce57636b5711636b071d938c731b16ed61b62149c4f16c53be57d5e383bc94b", 8388608],
+      ["rest-02-9480b371bb12.bin", 564824, "9480b371bb12a579ef0d229bcc5634c1b5453bc8801694aa71ca88230199ce45", 8388608],
+      ["rest-03-1df6cc7f3336.bin", 2308826, "1df6cc7f3336b205a8bdec282ed58acca2d5e2aae79c9c8bcab46bdc9747f277", 8388608],
+      ["rest-04-fc466ea0e4b2.bin", 2382311, "fc466ea0e4b29a852439e0110862976035d5f0d5ef9cc7fac009232e2c72250f", 8388608],
+      ["rest-05-74e27c307f71.bin", 324232, "74e27c307f717d895095f4c4c01978dd255bbf125171bcb8e65b4e717f5154a3", 1098298]]},
+    {"id": "data-astc", "size": 86374774, "parts": [["data-astc-00-78dcfa1a1683.bin", 7509130, "78dcfa1a168342eec22802e19109e13365157c64fb0aa22c49a64c77e243cbdc", 8388608],
+      ["data-astc-01-888fa4c52196.bin", 7612846, "888fa4c521969f0537845c15d302653804793e234100585b6ee35504ab00dc22", 8388608],
+      ["data-astc-02-443db4526a31.bin", 7981314, "443db4526a31676c108559498745428181f4979d1eebf937f7befdaccea2f6ab", 8388608],
+      ["data-astc-03-35a7185ed97b.bin", 7455881, "35a7185ed97bf26eec3319a70883e70156f360092c132fa7fada0bdfcf246056", 8388608],
+      ["data-astc-04-07ba7aaa9358.bin", 8030368, "07ba7aaa9358ec746c26bea2421ee35246486d89f276023ff4cc672addd3e8d3", 8388608],
+      ["data-astc-05-f6e2cf16c66c.bin", 1300361, "f6e2cf16c66c720293fdd1ce1d2cadb7b62eb68f2f0fdf2defed943b3496bb23", 1390396],
+      ["rest-00-f1e091d8b7f9.bin", 10606, "f1e091d8b7f977c123e131f501cb425e90b0d2e7061534164c5f9eafac233f68", 8388608],
+      ["rest-01-6ce57636b571.bin", 8477, "6ce57636b5711636b071d938c731b16ed61b62149c4f16c53be57d5e383bc94b", 8388608],
+      ["rest-02-9480b371bb12.bin", 564824, "9480b371bb12a579ef0d229bcc5634c1b5453bc8801694aa71ca88230199ce45", 8388608],
+      ["rest-03-1df6cc7f3336.bin", 2308826, "1df6cc7f3336b205a8bdec282ed58acca2d5e2aae79c9c8bcab46bdc9747f277", 8388608],
+      ["rest-04-fc466ea0e4b2.bin", 2382311, "fc466ea0e4b29a852439e0110862976035d5f0d5ef9cc7fac009232e2c72250f", 8388608],
+      ["rest-05-74e27c307f71.bin", 324232, "74e27c307f717d895095f4c4c01978dd255bbf125171bcb8e65b4e717f5154a3", 1098298]]},
+    {"id": "songs", "size": 27351561, "late": true, "parts": [["song-62a7fb104233.bin", 690080, "62a7fb104233deb2e8d94b2fadfdf2974651397765b88bd0f05bd42f725160e6", 690080],
+      ["song-8460edfda1b7.bin", 953007, "8460edfda1b7ddca86c9e548e2c332edef5b8b4552c01146f74fb158a85a4edb", 953007],
+      ["song-ae0d2dabd895.bin", 968497, "ae0d2dabd895ef511d3c0ce878357b9b0dc9047f3b4099b15bd40d239e519c65", 968497],
+      ["song-9d140ae6d71a.bin", 981113, "9d140ae6d71a1467b20109b391603c7ab7278610e7d46dcbbeb86743695ded11", 981113],
+      ["song-a1c6f5932e0c.bin", 1054681, "a1c6f5932e0c5d98dc4300a480d766e4f0a228cb21e8ad2a0e0d0bc38346c4ea", 1054681],
+      ["song-d9ddd1fade9d.bin", 1058206, "d9ddd1fade9dc16893bba9643ea1e336810edafaa0f9e1ca1513e7940c9b64e4", 1058206],
+      ["song-12268ec2d8a7.bin", 1061184, "12268ec2d8a7d82cdf4482a43397642938652150f7f06254d0125881ae9af871", 1061184],
+      ["song-aa3856a6d9e1.bin", 1105070, "aa3856a6d9e18b68dd693e11b223f2b83bf1e484cb0e75a543ad24385203c755", 1105070],
+      ["song-0f95f93775cc.bin", 1108941, "0f95f93775cce41f60a913da5d0bc94aebe4f040737010ff46614c7be47b7659", 1108941],
+      ["song-5db69d62690c.bin", 1114395, "5db69d62690c35e37de8209b6c24a62030a43531ee5f7e447e07f22caf6e93cb", 1114395],
+      ["song-efe6e95d369a.bin", 1139852, "efe6e95d369afb30d2a41de648c197239ce83e0d6ab3f614f5992684965c010b", 1139852],
+      ["song-eceaec77a64f.bin", 1145299, "eceaec77a64f4037e107c1ac3df55bc6c1037b9596467078775751018a094404", 1145299],
+      ["song-5f6950441a4b.bin", 1148146, "5f6950441a4bb5d20b8cfa44d319d9691e667207617dd365ee63789b9d1139ce", 1148146],
+      ["song-a3b445d0cb29.bin", 1175930, "a3b445d0cb29c1598271b00996c3096ea127eba609d42a92f4a6a248c3b365a2", 1175930],
+      ["song-2e55858ef1e6.bin", 1181898, "2e55858ef1e6f255cb886e912b6a7863abb5134a51929e4deb46a5d798c99e8a", 1181898],
+      ["song-6e54702191e4.bin", 1189397, "6e54702191e4792f5028d8d6d691f27e8a394d60c8408a389ff40751af4e7ae0", 1189397],
+      ["song-6a1e85ebbd5a.bin", 1177727, "6a1e85ebbd5a298144229f2b4bfb3b638f8c667873b0c4e6775dc54a24f9819d", 1177727],
+      ["song-1e5b219ebc36.bin", 1199751, "1e5b219ebc36c848e3c20a648332b6258edeb498cd2019e5307c05276c2a5fef", 1199751],
+      ["song-dff2463b9842.bin", 1201328, "dff2463b98423c1fea59fbb04ae42fb7c674a215ce52bead1a3e4387d5a54f59", 1201328],
+      ["song-3c7c757f74e4.bin", 1287421, "3c7c757f74e48ebdb76ca6426fc845de72051b603381ade2a434d67f6eda0a49", 1287421],
+      ["song-0f120a8bf02d.bin", 1292896, "0f120a8bf02d39b3e600073d21da7aca209d34ca3b5e18b31678ac8f56be284b", 1292896],
+      ["song-d7ca4f63c981.bin", 1293073, "d7ca4f63c98103b9e0d18aeee2097db9cf2672c7ab1433cc41bd95db0f620ed9", 1293073],
+      ["song-3bdc80ae754d.bin", 1372093, "3bdc80ae754d955df22a0fe5340acf2b98d3e0dd1d614ac93844ee4019b7d12f", 1372093],
+      ["song-241c62051fb0.bin", 1451576, "241c62051fb003d49f01d8206dbda74f6176a7b03d2094a8978cbfaae202768c", 1451576]]}
+  ]
+};
+
+// What the page says, in the game's five languages (the keys are the game's own names for them, LocaleRegistry). Short and in the
+// game's tone. {0} and {1} are the megabytes; in "paid" {0} is Stardust. "inside" to "home": see home.js. A card has a title, a text and, if "try again" is not what it does, a word for its button.
+
+var TEXTS = {
+  english: {
+    lang: "en",
+    load: "Gathering starlight",
+    mb: "{0} / {1} MB",
+    back: "Welcome back",
+    unpack: "Unwrapping the planets",
+    wake: "Waking the cat",
+    soon: "Almost there",
+    tap: "Tap to start",
+    click: "Click to start",
+    slow: "The connection is slow. What has arrived is kept.",
+    offline: "No connection. It goes on by itself when you are back online.",
+    long: "The first start takes a little longer.",
+    crawl: "This browser draws without the graphics card, so the game will be very slow. Switch on hardware acceleration in its settings, then open this page again.",
+    turn: "Turn your phone sideways",
+    leave: "Go back once more to leave",
+    inside: "This window belongs to another app. What you earn here does not carry over to your browser.",
+    menu: "Look for \"Open in browser\" in the menu.",
+    outside: "Open in browser",
+    home: "Your browser may forget a game that rests for a week.\nShare, then \"Add to Home Screen\": opened there, it is kept.",
+    sound: "Click once or press a key to turn the sound on.",
+    paid: "Your last run was cut off. The Stardust it had earned is yours all the same (+{0}).",
+    unread: "Your saved game could not be opened. What you do now is not kept. Load the page again to retry.",
+    unsaved: "Nothing can be saved right now. The browser may have no room left, or may not be allowed to store anything.",
+    wide: "Full screen",
+    close: "Close",
+    again: "Try again",
+    webgl: ["This browser cannot draw the game", "It needs WebGL 2. A current Chrome, Edge, Firefox or Safari has it. On an older computer, hardware acceleration may be switched off in the browser's settings."],
+    memory: ["Not enough memory", "Close other tabs or apps, then try again. Nothing has to be downloaded twice."],
+    network: ["The download stopped", "Check your connection. It goes on where it stopped."],
+    release: ["A new version is on its way", "The files are just being exchanged. Please try again in a minute or two."],
+    crash: ["The game stopped", "Something went wrong. What was saved is still there."],
+    picture: ["The picture got lost", "The browser needed the graphics memory while you were away. What was saved is still there."],
+    older: ["You went on in another tab", "The newer save from there is safe. Load it to go on here.", "Load it"]
+  },
+  korean: {
+    lang: "ko",
+    load: "별빛을 모으고 있어요",
+    mb: "{0} / {1} MB",
+    back: "다시 와 줘서 반가워요",
+    unpack: "행성을 하나씩 꺼내고 있어요",
+    wake: "고양이를 깨우고 있어요",
+    soon: "거의 다 됐어요",
+    tap: "눌러서 시작해요",
+    click: "클릭해서 시작해요",
+    slow: "연결이 느려요. 지금까지 받은 건 잘 보관하고 있어요.",
+    offline: "인터넷이 끊겼어요. 다시 연결되면 저절로 이어져요.",
+    long: "처음 시작할 때는 조금 더 걸려요.",
+    crawl: "이 브라우저가 그래픽 카드를 쓰지 않고 있어서 게임이 아주 느려요. 브라우저 설정에서 하드웨어 가속을 켠 다음 이 페이지를 다시 열어 주세요.",
+    turn: "휴대폰을 옆으로 돌려 주세요",
+    leave: "한 번 더 뒤로 가면 나가요",
+    inside: "다른 앱 안에 열린 창이에요. 여기서 쌓은 기록은 브라우저로 이어지지 않아요.",
+    menu: "메뉴에서 '다른 브라우저로 열기'를 눌러 주세요.",
+    outside: "브라우저로 열기",
+    home: "일주일 넘게 쉬면 브라우저가 기록을 지울 수 있어요.\n공유 버튼의 '홈 화면에 추가'로 열면 오래 남아요.",
+    sound: "화면을 한 번 클릭하거나 아무 키나 누르면 소리가 켜져요.",
+    paid: "지난 판이 중간에 끊겼어요. 그때까지 모은 별가루는 그대로 받았어요 (+{0}).",
+    unread: "저장된 기록을 열지 못해서 지금 하는 건 남지 않아요. 페이지를 새로 고치면 다시 열어 볼게요.",
+    unsaved: "지금은 기록을 저장할 수 없어요. 브라우저의 저장 공간이 가득 찼거나 막혀 있을 수 있어요.",
+    wide: "전체 화면",
+    close: "닫기",
+    again: "다시 시도",
+    webgl: ["이 브라우저에서는 게임을 그릴 수 없어요", "WebGL 2가 필요해요. 최신 Chrome, Edge, Firefox, Safari에서 열어 주세요. 브라우저 설정에서 하드웨어 가속이 꺼져 있을 수도 있어요."],
+    memory: ["메모리가 부족해요", "다른 탭이나 앱을 닫고 다시 시도해 주세요. 받은 파일은 그대로 있어서 다시 받지 않아요."],
+    network: ["다운로드가 멈췄어요", "인터넷 연결을 확인해 주세요. 멈춘 곳부터 이어서 받아요."],
+    release: ["새 버전으로 바뀌는 중이에요", "파일을 교체하고 있어요. 1~2분 뒤에 다시 시도해 주세요."],
+    crash: ["게임이 멈췄어요", "문제가 생겼어요. 저장된 기록은 그대로 있어요."],
+    picture: ["화면을 잃어버렸어요", "자리를 비운 사이 브라우저가 그래픽 메모리를 가져갔어요. 저장된 기록은 그대로 있어요."],
+    older: ["다른 탭에서 더 진행했어요", "그쪽의 최신 기록은 잘 저장되어 있어요. 불러오면 여기서 이어서 할 수 있어요.", "불러오기"]
+  },
+  japanese: {
+    lang: "ja",
+    load: "星の光をあつめています",
+    mb: "{0} / {1} MB",
+    back: "おかえりなさい",
+    unpack: "惑星をとりだしています",
+    wake: "猫を起こしています",
+    soon: "もうすぐです",
+    tap: "タップしてスタート",
+    click: "クリックしてスタート",
+    slow: "通信がゆっくりです。とどいた分は保存しています。",
+    offline: "オフラインです。つながると自動で続きます。",
+    long: "最初の起動は少し時間がかかります。",
+    crawl: "このブラウザはグラフィックボードを使っていないので、ゲームがとても遅くなります。設定でハードウェアアクセラレーションをオンにして、もう一度ひらいてください。",
+    turn: "スマホを横にしてください",
+    leave: "もう一度もどると終了します",
+    inside: "ほかのアプリの中の画面です。ここでの記録は、ブラウザには引きつがれません。",
+    menu: "メニューから「ブラウザで開く」をえらんでください。",
+    outside: "ブラウザでひらく",
+    home: "1週間ひらかないと、ブラウザが記録を消すことがあります。\n共有ボタンの「ホーム画面に追加」からひらくと、長く残ります。",
+    sound: "画面を一度クリックするか、キーを押すと、音が出ます。",
+    paid: "前回のプレイは途中で切れました。それまでのスターダストは受け取り済みです（+{0}）。",
+    unread: "セーブデータをひらけなかったので、いまの内容は残りません。ページを読みこみ直すと、もう一度ためします。",
+    unsaved: "いまはセーブできません。ブラウザの保存領域がいっぱいか、保存が許可されていないようです。",
+    wide: "全画面",
+    close: "閉じる",
+    again: "もう一度",
+    webgl: ["このブラウザではゲームを表示できません", "WebGL 2が必要です。最新のChrome、Edge、Firefox、Safariで開いてください。ブラウザの設定でハードウェアアクセラレーションがオフになっていることもあります。"],
+    memory: ["メモリが足りません", "ほかのタブやアプリを閉じて、もう一度ためしてください。ダウンロードし直す必要はありません。"],
+    network: ["ダウンロードが止まりました", "通信を確認してください。止まったところから続きます。"],
+    release: ["新しいバージョンに切りかえています", "ファイルを入れかえています。1～2分後にもう一度ためしてください。"],
+    crash: ["ゲームが止まりました", "問題が起きました。セーブされた記録は残っています。"],
+    picture: ["画面が消えてしまいました", "離れているあいだに、ブラウザがグラフィックメモリを使いました。セーブされた記録は残っています。"],
+    older: ["ほかのタブで先に進んでいます", "新しいほうの記録は保存されています。読みこむと、ここから続けられます。", "読みこむ"]
+  },
+  tchinese: {
+    lang: "zh-Hant",
+    load: "正在收集星光",
+    mb: "{0} / {1} MB",
+    back: "歡迎回來",
+    unpack: "正在把行星拿出來",
+    wake: "正在叫醒貓咪",
+    soon: "快好了",
+    tap: "輕觸開始",
+    click: "點擊開始",
+    slow: "連線很慢，已下載的部分都有保留。",
+    offline: "目前離線。恢復連線後會自動繼續。",
+    long: "第一次啟動會久一點。",
+    crawl: "這個瀏覽器沒有使用顯示卡，遊戲會非常慢。請在瀏覽器設定中開啟硬體加速，再重新開啟這個頁面。",
+    turn: "請把手機轉橫",
+    leave: "再返回一次就會離開",
+    inside: "這是其他應用程式裡的視窗，在這裡的進度不會帶到瀏覽器。",
+    menu: "請在選單中選擇「用瀏覽器開啟」。",
+    outside: "用瀏覽器開啟",
+    home: "超過一週沒有開啟，瀏覽器可能會清除進度。\n按分享按鈕「加入主畫面」，再從那裡開啟，就會長久保留。",
+    sound: "點一下畫面或按任意鍵，就會開啟聲音。",
+    paid: "上一局中途斷了。在那之前收集的星塵已經拿到了（+{0}）。",
+    unread: "無法開啟存檔，現在的進度不會保留。重新載入頁面會再試一次。",
+    unsaved: "目前無法儲存。瀏覽器的儲存空間可能已滿，或不允許儲存。",
+    wide: "全螢幕",
+    close: "關閉",
+    again: "再試一次",
+    webgl: ["這個瀏覽器無法顯示遊戲", "遊戲需要 WebGL 2。請用最新版的 Chrome、Edge、Firefox 或 Safari 開啟，也可能是瀏覽器設定關閉了硬體加速。"],
+    memory: ["記憶體不足", "請關閉其他分頁或應用程式後再試一次，不需要重新下載。"],
+    network: ["下載中斷了", "請檢查網路連線，會從中斷的地方繼續。"],
+    release: ["正在更換新版本", "檔案正在更新，請過一兩分鐘再試一次。"],
+    crash: ["遊戲停止了", "發生了問題，已儲存的進度都還在。"],
+    picture: ["畫面不見了", "離開的時候，瀏覽器收回了圖形記憶體。已儲存的進度都還在。"],
+    older: ["你在另一個分頁玩得更前面", "那邊的最新進度已經存好，載入後就能在這裡繼續。", "載入"]
+  },
+  schinese: {
+    lang: "zh-Hans",
+    load: "正在收集星光",
+    mb: "{0} / {1} MB",
+    back: "欢迎回来",
+    unpack: "正在把行星拿出来",
+    wake: "正在叫醒猫咪",
+    soon: "快好了",
+    tap: "轻触开始",
+    click: "点击开始",
+    slow: "连接很慢，已下载的部分都有保留。",
+    offline: "当前离线。恢复连接后会自动继续。",
+    long: "第一次启动会久一点。",
+    crawl: "这个浏览器没有使用显卡，游戏会非常慢。请在浏览器设置中打开硬件加速，再重新打开这个页面。",
+    turn: "请把手机横过来",
+    leave: "再返回一次就会离开",
+    inside: "这是其他应用里的窗口，在这里的进度不会带到浏览器。",
+    menu: "请在菜单中选择“用浏览器打开”。",
+    outside: "用浏览器打开",
+    home: "超过一周没有打开，浏览器可能会清除进度。\n点分享按钮“添加到主屏幕”，再从那里打开，就会长久保留。",
+    sound: "点一下画面或按任意键，就会打开声音。",
+    paid: "上一局中途断了。在那之前收集的星尘已经拿到了（+{0}）。",
+    unread: "无法打开存档，现在的进度不会保留。重新加载页面会再试一次。",
+    unsaved: "目前无法保存。浏览器的存储空间可能已满，或不允许保存。",
+    wide: "全屏",
+    close: "关闭",
+    again: "再试一次",
+    webgl: ["这个浏览器无法显示游戏", "游戏需要 WebGL 2。请用最新版的 Chrome、Edge、Firefox 或 Safari 打开，也可能是浏览器设置里关闭了硬件加速。"],
+    memory: ["内存不足", "请关闭其他标签页或应用后再试一次，不需要重新下载。"],
+    network: ["下载中断了", "请检查网络连接，会从中断的地方继续。"],
+    release: ["正在更换新版本", "文件正在更新，请过一两分钟再试一次。"],
+    crash: ["游戏停止了", "出了点问题，已保存的进度都还在。"],
+    picture: ["画面不见了", "离开的时候，浏览器收回了图形内存。已保存的进度都还在。"],
+    older: ["你在另一个标签页玩得更靠前", "那边的最新进度已经存好，加载后就能在这里继续。", "加载"]
+  }
+};
+
+/** The player's language: what the game was last set to, else the first of the browser's that we speak, else English. */
+function pickLanguage(remembered, spoken) {
+  if (Object.prototype.hasOwnProperty.call(TEXTS, remembered)) return remembered;
+  for (var i = 0; i < spoken.length; i++) {
+    var tag = String(spoken[i]).toLowerCase();
+    if (/^en\b/.test(tag)) return "english";
+    if (/^ko\b/.test(tag)) return "korean";
+    if (/^ja\b/.test(tag)) return "japanese";
+    if (/^zh\b/.test(tag)) return /hant|-(tw|hk|mo)\b/.test(tag) ? "tchinese" : "schinese";
+  }
+  return "english";
+}
+
+// The graphics card: whether there is one that can draw the game, who it is, and which pictures it can read.
+//
+// Pictures lie packed in the graphics memory, and a card reads only the kinds it knows: a PC knows S3TC, nearly every phone knows ASTC
+// instead. Unity helps itself when it meets the wrong kind, it unpacks every picture as it loads it. But then a picture takes four times
+// the room or more, and room is what a phone has least of. So the data is there twice, once for each kind, and only one of them is fetched.
+
+/** {canDraw, painter, byHand, reads}: `byHand` when no graphics card is there and the processor paints every dot. */
+function lookAtCard(env) {
+  var kinds = { s3tc: false, astc: false }, seen = { canDraw: false, painter: "", byHand: false, reads: kinds };
+  try {
+    var gl = env.document.createElement("canvas").getContext("webgl2");
+    if (!gl) return seen;
+    var names = gl.getExtension("WEBGL_debug_renderer_info");
+    seen.painter = String(gl.getParameter(names ? names.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    seen.byHand = /swiftshader|llvmpipe|softpipe|basic render|software/i.test(seen.painter);
+    Object.keys(kinds).forEach(function (kind) { kinds[kind] = !!gl.getExtension("WEBGL_compressed_texture_" + kind); });
+    seen.canDraw = true;
+    var lose = gl.getExtension("WEBGL_lose_context");
+    if (lose) lose.loseContext();
+  } catch (e) {
+    // a browser that cannot even be asked cannot draw
+  }
+  return seen;
+}
+
+/** The manifest as this card needs it, with one "data" file. A card that knows neither kind gets the PC's: Unity unpacks that as well. */
+function forCard(game, reads) {
+  var PHONES = "data-astc", phone = reads.astc && !reads.s3tc && game.files.some(function (file) { return file.id === PHONES; }), out = {};
+  Object.keys(game).forEach(function (key) { out[key] = game[key]; });
+  out.files = game.files.filter(function (file) { return file.id !== (phone ? "data" : PHONES); }).map(function (file) {
+    if (file.id !== PHONES) return file;
+    var same = {};
+    Object.keys(file).forEach(function (key) { same[key] = file[key]; });
+    same.id = "data";
+    return same;
+  });
+  return out;
+}
+
+// Where the player's progress gets lost although nothing goes wrong. It can only be said before there is any, so the start says it.
+//
+// An app that opens the address in a window of its own (a chat, mostly) keeps the save in there: whoever opens the game in the browser later begins
+// anew. Some of these apps know an address that hands the page over to the browser; in the others the player has to look into the menu. And
+// Safari may throw away what a page has stored once nobody has opened it for a week (as every browser of an iPhone, they are all built on
+// it), but not if it was put on the Home Screen. A page that is opened from there has a storage of its own, so that advice is only good for
+// somebody who has not begun yet.
+
+/** An iPhone or iPad (which calls itself a Mac; a Mac has no touch points). */
+function isApple(env) {
+  var who = env.navigator;
+  return /iPhone|iPad|iPod/i.test(who.userAgent) || /Mac/.test(who.platform || "") && who.maxTouchPoints > 1;
+}
+
+/** @return {advice: a key of TEXTS or "" ("home" only if nobody `hasPlayed`), ways: the addresses that hand this page over to the browser, the best one first} */
+function lookAtHome(env) {
+  var agent = env.navigator.userAgent, here = env.location.href.split("#")[0], ways = [];
+  if (/KAKAOTALK/i.test(agent)) {
+    ways.push("kakaotalk://web/openExternal?url=" + encodeURIComponent(here));
+    // On Android the first one is said to do nothing now and then.
+    if (/Android/i.test(agent)) ways.push("intent://" + here.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end");
+    return { advice: "inside", ways: ways };
+  }
+  if (/\bLine\/\d/.test(agent)) {
+    if (!/openExternalBrowser=1/.test(here)) ways.push(here + (here.indexOf("?") < 0 ? "?" : "&") + "openExternalBrowser=1");
+    return { advice: "inside", ways: ways };
+  }
+  if (/NAVER\(inapp|Instagram|Barcelona|FBA[NV]\/|DaumApps|BAND\/|everytimeApp|TikTok|musical_ly|Twitter|Snapchat|MicroMessenger/.test(agent)) return { advice: "inside", ways: ways };
+  return { advice: isApple(env) && !env.navigator.standalone ? "home" : "", ways: ways };
+}
+
+/**
+ * Is there a save in this browser? (One from before the page noted anything, too. All of Unity's games at one address keep theirs in this
+ * one database.) Asked before the game has made it for this visit; a browser that does not say counts as one with a save.
+ */
+function hasPlayed(env) {
+  try {
+    return env.indexedDB.databases().then(function (all) {
+      return all.some(function (one) { return one.name === "/idbfs"; });
+    }, function () { return true; });
+  } catch (e) {
+    return Promise.resolve(true);
+  }
+}
+
+// Unpacks gzip where the browser cannot (no DecompressionStream: Chrome before 80, Firefox before 113, Safari before 16.4).
+//
+// It stands alone on purpose: the page turns this one function into the text of a worker, so nothing outside it may be used.
+// The packed parts are checked by their hash before they come here; the size at the end is checked again, the CRC is not.
+
+/**
+ * @param {Uint8Array} packed one gzip member
+ * @param {number} size how many bytes it holds unpacked
+ * @returns {Uint8Array}
+ */
+function inflateGzip(packed, size) {
+  var LENGTH_BASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+  var LENGTH_MORE = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  var FAR_BASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193,
+    12289, 16385, 24577];
+  var FAR_MORE = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+  var ORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+
+  function broken(why) {
+    throw new Error("unpacking failed: " + why);
+  }
+
+  // A code book as one flat table: the next bits of the stream are the index, an entry is symbol * 16 + how many bits it took.
+  function book(lengths) {
+    var count = new Uint16Array(16), next = new Uint16Array(16), longest = 0, i, code = 0;
+    for (i = 0; i < lengths.length; i++) {
+      count[lengths[i]]++;
+      if (lengths[i] > longest) longest = lengths[i];
+    }
+    if (!longest) return { bits: 1, map: new Uint16Array(2) };
+    count[0] = 0;
+    for (i = 1; i <= 15; i++) {
+      code = (code + count[i - 1]) << 1;
+      next[i] = code;
+    }
+    var map = new Uint16Array(1 << longest);
+    for (i = 0; i < lengths.length; i++) {
+      var length = lengths[i];
+      if (!length) continue;
+      var forward = next[length]++, turned = 0;
+      for (var b = 0; b < length; b++) turned |= ((forward >> b) & 1) << (length - 1 - b);
+      for (var at = turned; at < map.length; at += 1 << length) map[at] = (i << 4) | length;
+    }
+    return { bits: longest, map: map };
+  }
+
+  // The header of the member: ten bytes, then what its flags announce.
+  if (packed[0] !== 31 || packed[1] !== 139 || packed[2] !== 8) broken("not gzip");
+  var flags = packed[3], pos = 10;
+  if (flags & 4) pos += 2 + (packed[pos] | (packed[pos + 1] << 8));
+  if (flags & 8) while (packed[pos++]);
+  if (flags & 16) while (packed[pos++]);
+  if (flags & 2) pos += 2;
+
+  var out = new Uint8Array(size), at = 0, hold = 0, bits = 0, last = false, fixed = null;
+
+  // At least 24 bits are ready after this. (Behind the end of the data they are zeros; the checks below notice.)
+  function fill() {
+    while (bits < 24) {
+      hold |= packed[pos++] << bits;
+      bits += 8;
+    }
+  }
+
+  function take(n) {
+    var value = hold & ((1 << n) - 1);
+    hold >>>= n;
+    bits -= n;
+    return value;
+  }
+
+  function stored() {
+    // Back to a byte's border: whole bytes that were read ahead go back.
+    take(bits & 7);
+    pos -= bits >> 3;
+    hold = bits = 0;
+    var length = packed[pos] | (packed[pos + 1] << 8), check = packed[pos + 2] | (packed[pos + 3] << 8);
+    pos += 4;
+    if ((length ^ check) !== 0xffff || pos + length > packed.length || at + length > size) broken("a stored block does not fit");
+    out.set(packed.subarray(pos, pos + length), at);
+    pos += length;
+    at += length;
+  }
+
+  function books() {
+    fill();
+    var words = take(5) + 257, fars = take(5) + 1, given = take(4) + 4, i;
+    var small = new Uint8Array(19);
+    for (i = 0; i < given; i++) {
+      fill();
+      small[ORDER[i]] = take(3);
+    }
+    var first = book(small), lengths = new Uint8Array(words + fars);
+    for (i = 0; i < lengths.length;) {
+      fill();
+      var entry = first.map[hold & ((1 << first.bits) - 1)];
+      if (!entry) broken("a code that is not in the book");
+      take(entry & 15);
+      var symbol = entry >> 4, again = 0, value = 0;
+      if (symbol < 16) {
+        lengths[i++] = symbol;
+        continue;
+      }
+      if (symbol === 16) {
+        if (!i) broken("nothing to repeat");
+        value = lengths[i - 1];
+        again = 3 + take(2);
+      } else {
+        again = symbol === 17 ? 3 + take(3) : 11 + take(7);
+      }
+      if (i + again > lengths.length) broken("too many code lengths");
+      while (again--) lengths[i++] = value;
+    }
+    return { word: book(lengths.subarray(0, words)), far: book(lengths.subarray(words)) };
+  }
+
+  function fixedBooks() {
+    var word = new Uint8Array(288), far = new Uint8Array(30), i;
+    for (i = 0; i < 288; i++) word[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
+    far.fill(5);
+    return { word: book(word), far: book(far) };
+  }
+
+  function coded(both) {
+    var words = both.word.map, wordMask = (1 << both.word.bits) - 1, fars = both.far.map, farMask = (1 << both.far.bits) - 1;
+    for (;;) {
+      while (bits < 24) {
+        hold |= packed[pos++] << bits;
+        bits += 8;
+      }
+      var entry = words[hold & wordMask], used = entry & 15, symbol = entry >> 4;
+      if (!used) broken("a code that is not in the book");
+      hold >>>= used;
+      bits -= used;
+      if (symbol < 256) {
+        if (at >= size) broken("more data than announced");
+        out[at++] = symbol;
+        continue;
+      }
+      if (symbol === 256) return;
+      symbol -= 257;
+      if (symbol > 28) broken("an unknown length");
+      var length = LENGTH_BASE[symbol] + take(LENGTH_MORE[symbol]);
+      fill();
+      entry = fars[hold & farMask];
+      used = entry & 15;
+      symbol = entry >> 4;
+      if (!used || symbol > 29) broken("an unknown distance");
+      hold >>>= used;
+      bits -= used;
+      fill();
+      var far = FAR_BASE[symbol] + take(FAR_MORE[symbol]);
+      if (far > at || at + length > size) broken("a copy from outside");
+      for (var end = at + length; at < end; at++) out[at] = out[at - far];
+    }
+  }
+
+  while (!last) {
+    if (pos > packed.length + 4) broken("the data ends too early");
+    fill();
+    last = take(1) === 1;
+    var kind = take(2);
+    if (kind === 0) stored();
+    else if (kind === 1) coded(fixed || (fixed = fixedBooks()));
+    else if (kind === 2) coded(books());
+    else broken("an unknown block");
+  }
+  if (at !== size) broken(at + " of " + size + " bytes");
+  return out;
+}
+
+// Turns the packed bytes of a part into its real ones, off the main thread's back: with the browser's own gzip reader where there
+// is one, else with inflateGzip in a worker, else (no worker allowed) with inflateGzip right here, one part at a time.
+
+function makeUnpacker(env) {
+  var way = typeof env.DecompressionStream === "function" && typeof env.Response === "function" ? "browser" : "worker";
+  var worker = null, asked = {}, nextAsk = 1;
+
+  async function withBrowser(packed) {
+    var stream = new env.Response(packed).body.pipeThrough(new env.DecompressionStream("gzip"));
+    return new Uint8Array(await new env.Response(stream).arrayBuffer());
+  }
+
+  function hire() {
+    var text = "var inflateGzip = " + inflateGzip.toString() + ";\n" +
+      "onmessage = function (e) {\n" +
+      "  try { var out = inflateGzip(new Uint8Array(e.data.packed), e.data.size); postMessage({ id: e.data.id, out: out.buffer }, [out.buffer]); }\n" +
+      "  catch (error) { postMessage({ id: e.data.id, error: String(error) }); }\n" +
+      "};";
+    var url = env.URL.createObjectURL(new env.Blob([text], { type: "text/javascript" }));
+    worker = new env.Worker(url);
+    worker.onmessage = function (e) {
+      var ask = asked[e.data.id];
+      delete asked[e.data.id];
+      env.URL.revokeObjectURL(url);
+      if (!ask) return;
+      if (e.data.error) ask.no(new Error(e.data.error));
+      else ask.yes(new Uint8Array(e.data.out));
+    };
+    // The worker could not be loaded at all: whoever waits is told and unpacks here instead.
+    worker.onerror = function () {
+      var all = asked;
+      asked = {};
+      worker = null;
+      way = "here";
+      Object.keys(all).forEach(function (id) { all[id].no(new Error("no worker")); });
+    };
+  }
+
+  function withWorker(packed, size) {
+    return new Promise(function (yes, no) {
+      if (!worker) hire();
+      var id = nextAsk++;
+      asked[id] = { yes: yes, no: no };
+      // A copy goes over: the packed bytes may be asked for again.
+      var copy = packed.slice().buffer;
+      worker.postMessage({ id: id, packed: copy, size: size }, [copy]);
+    });
+  }
+
+  return {
+    /** @returns {Promise<Uint8Array>} exactly `size` bytes */
+    open: async function (packed, size) {
+      if (way === "browser") {
+        try {
+          var out = await withBrowser(packed);
+          if (out.length === size) return out;
+        } catch (e) {
+          // falls through: our own reader says what is wrong, if anything is
+        }
+        way = "worker";
+      }
+      if (way === "worker") {
+        try {
+          return await withWorker(packed, size);
+        } catch (e) {
+          if (way === "worker" && /unpacking failed/.test(e.message)) throw e;
+          way = "here";
+        }
+      }
+      return inflateGzip(packed, size);
+    },
+
+    /** The worker goes; a later part would hire a new one. */
+    done: function () {
+      if (worker) worker.terminate();
+      worker = null;
+    },
+
+    /** Which way it goes (debug read-out). */
+    way: function () { return way; }
+  };
+}
+
+// The game's files, in parts: fetched a few at a time, checked, and kept by the browser (Cache API), so a download that was cut off
+// goes on where it stopped and the next visit needs no download at all.
+//
+// Every part is named after its content, so a name never means two things: what is kept under it is right for ever, in this version of
+// the game and in the next one that still has it. Nothing here needs the browser's shelf: in a private window, or when the disk is
+// full, the parts simply stay in memory for this visit.
+//
+// "Late" parts (the songs) are not counted and not fetched with the rest: songs.js brings them one by one while the player plays.
+
+/** An error that knows what to tell the player: `kind` is a key of the error cards in texts.js. */
+function trouble(kind, message) {
+  var error = new Error(message);
+  error.kind = kind;
+  return error;
+}
+
+/**
+ * @param env  the window (tests hand in their own)
+ * @param game the manifest that make_pages.py writes into the page
+ * @param hear {changed(), offline(bool)}: called when bytes arrive, and when the line is gone or back
+ */
+function makeParts(env, game, hear) {
+  var LANES = 4, RETRIES = 3, SILENCE = 30000;
+  var here = env.location.href.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
+  var shelfName = "little-galaxia " + here;
+  var shelf = null, shelfFull = false, checks = 0, tried = 0;
+  var parts = [], byFile = {};
+
+  game.files.forEach(function (file) {
+    byFile[file.id] = file.parts.map(function (row) {
+      var part = {
+        name: row[0], size: row[1], sha: row[2], raw: row[3], url: here + game.folder + row[0], key: here + "kept/" + row[0],
+        late: !!file.late, got: 0, kept: false, bytes: null, ready: null, tell: null
+      };
+      part.ready = new Promise(function (yes) { part.tell = yes; });
+      parts.push(part);
+      return part;
+    });
+  });
+
+  function wait(ms) {
+    return new Promise(function (yes) { env.setTimeout(yes, ms); });
+  }
+
+  /** A promise that gives up: some browsers never answer when their storage is locked, or while their disk hangs. */
+  function within(ms, promise) {
+    return Promise.race([promise, wait(ms).then(function () { throw new Error("no answer"); })]);
+  }
+
+  function count(part, got) {
+    part.got = got;
+    hear.changed();
+  }
+
+  /** Looks what is on the shelf already. Never fails. */
+  async function open() {
+    try {
+      shelf = await within(5000, env.caches.open(shelfName));
+      var keys = await within(5000, shelf.keys()), names = {};
+      keys.forEach(function (request) { names[request.url] = true; });
+      parts.forEach(function (part) {
+        if (!names[part.key]) return;
+        part.kept = true;
+        part.got = part.size;
+        part.tell();
+      });
+    } catch (e) {
+      shelf = null;
+    }
+    hear.changed();
+  }
+
+  async function isRight(part, bytes) {
+    if (bytes.length !== part.size) return false;
+    if (!env.crypto || !env.crypto.subtle) return true; // a page without https has no hashing: the length has to do
+    checks++;
+    var sum = new Uint8Array(await env.crypto.subtle.digest("SHA-256", bytes)), hex = "";
+    for (var i = 0; i < sum.length; i++) hex += (sum[i] < 16 ? "0" : "") + sum[i].toString(16);
+    return hex === part.sha;
+  }
+
+  /** Waits before another try: longer each time, and as long as it takes while the device says it has no connection. */
+  async function rest(tries) {
+    await wait([1000, 3000, 9000][Math.min(tries, 3) - 1] + Math.random() * 400);
+    var said = false;
+    while (env.navigator.onLine === false) {
+      if (!said) hear.offline(said = true);
+      await Promise.race([wait(5000), new Promise(function (yes) { env.addEventListener("online", yes, { once: true }); })]);
+    }
+    if (said) hear.offline(false);
+  }
+
+  /**
+   * Fetches one part. A try goes on behind the bytes that the one before it got; after three more tries in a row that brought nothing new
+   * it gives up. (A bad line that brings a little each time gets there in the end.)
+   */
+  async function download(part) {
+    var chunks = [], got = 0, best = 0, fresh = false;
+    for (var tries = 0; ; tries++) {
+      if (tries > 0) await rest(tries);
+      tried++;
+      var control = typeof env.AbortController === "function" ? new env.AbortController() : null, timer = 0;
+      // Every wait for the line ends after half a minute of silence.
+      var listen = function (promise) {
+        return new Promise(function (yes, no) {
+          env.clearTimeout(timer);
+          timer = env.setTimeout(function () { no(new Error("silence")); }, SILENCE);
+          promise.then(yes, no);
+        });
+      };
+      try {
+        var ask = { cache: fresh ? "reload" : shelf && !shelfFull ? "no-store" : "default", priority: part.late ? "low" : "auto" };
+        if (control) ask.signal = control.signal;
+        if (got > 0) ask.headers = { Range: "bytes=" + got + "-" };
+        var answer = await listen(env.fetch(part.url, ask));
+        if (answer.status === 404 || answer.status === 410) throw trouble("release", part.name + ": HTTP " + answer.status);
+        if (!answer.ok) throw new Error("HTTP " + answer.status);
+        if (got > 0 && answer.status !== 206) {
+          chunks = [];
+          count(part, got = 0);
+        }
+        if (answer.body && answer.body.getReader) {
+          for (var reader = answer.body.getReader(); ;) {
+            var step = await listen(reader.read());
+            if (step.done) break;
+            chunks.push(step.value);
+            count(part, got += step.value.length);
+          }
+        } else {
+          var all = new Uint8Array(await listen(answer.arrayBuffer()));
+          chunks.push(all);
+          count(part, got += all.length);
+        }
+        if (got < part.size) throw new Error("the line broke at " + got + " of " + part.size);
+        var bytes = new Uint8Array(got), at = 0;
+        for (var i = 0; i < chunks.length; i++) {
+          bytes.set(chunks[i], at);
+          at += chunks[i].length;
+        }
+        if (await isRight(part, bytes)) return bytes;
+        // Whole, but not what it should be (something on the way kept an old copy): all of it again, past every cache.
+        chunks = [];
+        count(part, got = 0);
+        fresh = true;
+        throw new Error("not the right bytes");
+      } catch (e) {
+        if (control) control.abort();
+        if (e.kind) throw e;
+        if (got > best) {
+          best = got;
+          tries = 0;
+        }
+        if (tries >= RETRIES) throw trouble("network", part.name + ": " + (e && e.message || e));
+      } finally {
+        env.clearTimeout(timer);
+      }
+    }
+  }
+
+  /** Puts a part that has just arrived on the shelf; it stays in memory only where there is no shelf. */
+  async function keep(part, bytes) {
+    part.bytes = bytes;
+    if (shelf && !shelfFull) {
+      try {
+        await within(20000, shelf.put(part.key, new env.Response(bytes, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(part.size) } })));
+        part.kept = true;
+        part.bytes = null;
+      } catch (e) {
+        shelfFull = true;
+      }
+    }
+    part.tell();
+  }
+
+  return {
+    open: open,
+
+    /** Fetches whatever is missing. After a failure it can be called again: it goes on with the rest. */
+    fetchAll: async function () {
+      var open = parts.filter(function (part) { return !part.late && !part.kept && !part.bytes; }), failed = null;
+      async function lane() {
+        while (open.length && !failed) {
+          var part = open.shift();
+          try {
+            await keep(part, await download(part));
+          } catch (e) {
+            count(part, 0);
+            failed = failed || e;
+          }
+        }
+      }
+      var lanes = [];
+      for (var i = 0; i < LANES; i++) lanes.push(lane());
+      await Promise.all(lanes);
+      if (failed) throw failed;
+    },
+
+    /** The parts of a file, in order. */
+    of: function (id) { return byFile[id]; },
+
+    /**
+     * The packed bytes of a part, as soon as it is here. What was kept is checked again (a disk can fail); a bad one is fetched anew.
+     * @returns {Promise<Uint8Array>}
+     */
+    take: async function (part) {
+      await part.ready;
+      if (part.bytes) return part.bytes;
+      try {
+        var bytes = new Uint8Array(await within(15000, shelf.match(part.key).then(function (answer) { return answer.arrayBuffer(); })));
+        if (await isRight(part, bytes)) return bytes;
+        await within(5000, shelf.delete(part.key));
+      } catch (e) {
+        // gone from the shelf in the meantime
+      }
+      part.kept = false;
+      return part.bytes = await download(part);
+    },
+
+    /**
+     * A late part as a Blob: from the shelf (there it stays on the disk until somebody reads it), or fetched now and kept.
+     * @returns {Promise<Blob>}
+     */
+    bring: async function (part) {
+      for (var fetched = null; ;) {
+        try {
+          var kept = part.kept && await within(15000, shelf.match(part.key).then(function (answer) { return answer.blob(); }));
+          if (kept && kept.size === part.size) return kept;
+        } catch (e) {
+          // gone from the shelf in the meantime
+        }
+        part.kept = false;
+        if (fetched) return new env.Blob([fetched]);
+        fetched = await download(part);
+        await keep(part, fetched);
+        part.bytes = null;
+      }
+    },
+
+    /** A part that is not needed any more leaves the memory. */
+    drop: function (part) { part.bytes = null; },
+
+    /** After a good start: what older versions left on the shelf goes. */
+    tidy: async function () {
+      if (!shelf) return 0;
+      var names = {}, gone = 0;
+      parts.forEach(function (part) { names[part.key] = true; });
+      try {
+        var keys = await shelf.keys();
+        for (var i = 0; i < keys.length; i++) {
+          if (!names[keys[i].url] && await shelf.delete(keys[i])) gone++;
+        }
+      } catch (e) {
+        // the next start tries again
+      }
+      return gone;
+    },
+
+    /** Bytes that the start needs: how many are here, how many there are. */
+    amount: function () {
+      var got = 0, all = 0;
+      parts.forEach(function (part) {
+        if (part.late) return;
+        got += Math.min(part.got, part.size);
+        all += part.size;
+      });
+      return { got: got, all: all };
+    },
+
+    /** For ?debug. */
+    read: function () {
+      var first = parts.filter(function (p) { return !p.late; });
+      return {
+        shelf: shelf ? shelfFull ? "full" : "yes" : "no", kept: first.filter(function (p) { return p.kept; }).length, parts: first.length,
+        inMemory: parts.filter(function (p) { return p.bytes; }).length, checks: checks, requests: tried
+      };
+    }
+  };
+}
+
+// Starts Unity with files that were never real files: its loader asks for the data, the code and the string table by address, and the
+// page answers from the kept parts, unpacking them while Unity reads. Nothing lies in memory twice, and after the start nothing of
+// it is left.
+//
+// Works with both of Unity 2022.3's loaders: the plain one (compression Disabled) and the one with the decompression fallback
+// (.unityweb files), because it only ever sees bytes that are unpacked already.
+
+/**
+ * @param env    the window
+ * @param game   the manifest
+ * @param parts  makeParts
+ * @param unpack makeUnpacker
+ * @param hear   {unpacked(share), compiled(), engine(share), fail(error)}
+ */
+function makeEngine(env, game, parts, unpack, hear) {
+  var SLICE = 1 << 20;
+  var files = {}, answers = {}, links = [], realFetch = null, compiled = null, folder = new env.URL(game.folder, env.location.href).href;
+  game.files.forEach(function (file) { files[file.id] = file; });
+
+  // An address nobody serves: only the answers below know it. The code is not asked for by address at all (instantiateWasm), but the
+  // loader with the fallback fetches it nevertheless, so it gets the smallest thing that is code.
+  var dataUrl = folder + "game.data", codeUrl = folder + "game.wasm", NO_CODE = [0, 97, 115, 109, 1, 0, 0, 0];
+
+  function canStream() {
+    try {
+      return typeof env.ReadableStream === "function" && !!new env.Response(new env.ReadableStream()).body;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /** Runs through a file's parts in order: `each` gets every unpacked part. */
+  async function through(id, keepParts, each) {
+    var list = parts.of(id);
+    for (var i = 0; i < list.length; i++) {
+      var raw = await unpack.open(await parts.take(list[i]), list[i].raw);
+      if (!keepParts) parts.drop(list[i]);
+      if (await each(raw) === false) return;
+    }
+  }
+
+  /** A whole small file. */
+  async function whole(id) {
+    var out = new Uint8Array(files[id].size), at = 0;
+    await through(id, false, function (raw) {
+      out.set(raw, at);
+      at += raw.length;
+    });
+    return out;
+  }
+
+  /** A file as an answer that is unpacked while it is read. */
+  function answer(id, type, keepParts, onBytes) {
+    var headers = { "Content-Type": type, "Content-Length": String(files[id].size) };
+    var list = parts.of(id), next = 0, raw = null, at = 0, given = 0;
+    async function more() {
+      if (raw && at < raw.length) return true;
+      if (next >= list.length) return false;
+      raw = await unpack.open(await parts.take(list[next]), list[next].raw);
+      if (!keepParts) parts.drop(list[next]);
+      at = 0;
+      next++;
+      return true;
+    }
+    return new env.Response(new env.ReadableStream({
+      // One slice at a time, so the page keeps drawing in between.
+      pull: async function (out) {
+        try {
+          if (!await more()) return out.close();
+          var slice = raw.subarray(at, at + SLICE);
+          at += slice.length;
+          given += slice.length;
+          out.enqueue(slice);
+          if (onBytes) onBytes(given / files[id].size);
+        } catch (e) {
+          hear.fail(e);
+          out.error(e);
+        }
+      }
+    }, { highWaterMark: 0 }), { headers: headers });
+  }
+
+  /** The same for a browser that cannot answer with a stream: everything first, then the answer. */
+  async function answerAtOnce(id, type) {
+    try {
+      var bytes = await whole(id);
+      return new env.Response(bytes, { headers: { "Content-Type": type, "Content-Length": String(bytes.length) } });
+    } catch (e) {
+      hear.fail(e);
+      throw e;
+    }
+  }
+
+  function listenForUnity() {
+    var streams = canStream();
+    answers[dataUrl] = function () {
+      var type = "application/octet-stream";
+      return streams ? answer("data", type, false, hear.unpacked) : answerAtOnce("data", type).then(function (all) {
+        hear.unpacked(1);
+        return all;
+      });
+    };
+    answers[codeUrl] = function () { return new env.Response(new Uint8Array(NO_CODE), { headers: { "Content-Type": "application/wasm" } }); };
+    // The texts of the game: Unity asks for StreamingAssets/strings.tsv with a web request of its own.
+    if (files.strings) {
+      answers[folder + files.strings.path] = function () { return answerAtOnce("strings", "text/tab-separated-values; charset=utf-8"); };
+    }
+    realFetch = env.fetch;
+    env.fetch = function (what, how) {
+      var url = typeof what === "string" ? what : what && what.url || String(what);
+      try {
+        url = new env.URL(url, env.location.href).href;
+      } catch (e) {
+        // not an address: the browser may say so itself
+      }
+      return answers[url] ? Promise.resolve(answers[url]()) : realFetch.call(env, what, how);
+    };
+  }
+
+  /** Runs a script from the kept parts. */
+  async function run(id) {
+    var url = env.URL.createObjectURL(new env.Blob([await whole(id)], { type: "text/javascript" }));
+    try {
+      await new Promise(function (yes, no) {
+        var script = env.document.createElement("script");
+        script.onload = yes;
+        script.onerror = function () { no(new Error("the " + id + " does not run")); };
+        script.src = url;
+        env.document.body.appendChild(script);
+      });
+    } finally {
+      env.URL.revokeObjectURL(url);
+    }
+  }
+
+  /**
+   * Compiles the code. Called while the rest still downloads: the browser compiles along as the parts of the code come in, which is
+   * the longest of all waits on a phone.
+   */
+  function compile() {
+    if (compiled) return compiled;
+    var code = env.WebAssembly;
+    compiled = (async function () {
+      var module = null;
+      if (code.compileStreaming && canStream()) {
+        var read = 0;
+        // A browser may take our answer and never read from it: four seconds after the first part is here, that is certain.
+        var ignored = parts.of("wasm")[0].ready.then(function () {
+          return new Promise(function (yes, no) {
+            env.setTimeout(function () { if (!read) no(new Error("nobody reads the stream")); }, 4000);
+          });
+        });
+        try {
+          module = await Promise.race([code.compileStreaming(answer("wasm", "application/wasm", true, function (share) { read = share; })), ignored]);
+        } catch (e) {
+          if (e.kind || /memory/i.test(String(e))) throw e;
+          env.console.warn("Little Galaxia: compiling along did not work (" + e + "), compiling at once instead.");
+        }
+      }
+      if (!module) module = await code.compile(await whole("wasm"));
+      parts.of("wasm").forEach(parts.drop);
+      hear.compiled();
+      return module;
+    })();
+    compiled.catch(hear.fail);
+    return compiled;
+  }
+
+  return {
+    compile: compile,
+
+    /**
+     * Loads and starts the engine on the canvas.
+     * @param extra more of Unity's options (devicePixelRatio, errorHandler, showBanner)
+     * @returns {Promise} Unity's instance, once its first scene can run
+     */
+    start: async function (canvas, extra) {
+      listenForUnity();
+      await run("loader");
+      var framework = env.URL.createObjectURL(new env.Blob([await whole("framework")], { type: "text/javascript" }));
+      links.push(framework);
+      var config = {
+        dataUrl: dataUrl,
+        frameworkUrl: framework,
+        codeUrl: codeUrl,
+        streamingAssetsUrl: folder + "StreamingAssets",
+        companyName: game.company,
+        productName: game.product,
+        productVersion: game.productVersion,
+        // Unity must not keep a second copy of the data: the parts are kept already.
+        cacheControl: function () { return "no-store"; },
+        instantiateWasm: function (imports, done) {
+          compile().then(function (module) {
+            return env.WebAssembly.instantiate(module, imports).then(function (instance) { done(instance, module); });
+          }).catch(hear.fail);
+          return {};
+        }
+      };
+      Object.keys(extra).forEach(function (key) { config[key] = extra[key]; });
+      return env.createUnityInstance(canvas, config, hear.engine);
+    },
+
+    /** The game runs: what only the start needed goes. */
+    tidy: function () {
+      links.forEach(function (link) { env.URL.revokeObjectURL(link); });
+      links = [];
+      compiled = null;
+      unpack.done();
+      parts.of("data").forEach(parts.drop);
+      delete answers[dataUrl];
+      delete answers[codeUrl];
+    }
+  };
+}
+
+// The music comes last. The songs are half as large as everything the start needs, and the player hears one at a time, so make_pages.py
+// takes them out of the game's data and lays them beside it, one file each. The page fetches them once the start has all it needs: one after
+// the other, the short ones first (the first screen's song is the shortest), and at once the one that the game asks for.
+//
+// Where a song lay in the data there is a mark now, "LITTLE GALAXIA SONG <file> <seconds>", and nothing behind it. When the game loads a clip,
+// Unity hands its bytes to the browser's side (_JS_Sound_Load in the framework), and there make_pages.py put a question to this page: "is
+// that one of yours?" For a mark the page answers with the song. If the song is not here yet, Unity gets a clip of silence that is exactly
+// as long: whatever the game does with it (start at a moment, stop, loop, pause, fade) happens to the silence, and when the song
+// arrives it goes on in the same audio element at the same second, and fades in. The game never waits and never knows.
+
+/**
+ * @param env   the window
+ * @param parts makeParts; the songs are its file "songs"
+ */
+function makeSongs(env, parts) {
+  var MARK = "LITTLE GALAXIA SONG ", WAV = 20, RATE = 8000, AGAIN = 15000, FADE = 0.8;
+  var songs = {}, order = [], silences = 0;
+  (parts.of("songs") || []).forEach(function (part) {
+    order.push(songs[part.name] = { part: part, blob: null, coming: null });
+  });
+
+  /** The song as a Blob. A failed try is forgotten, so the next one who needs it starts another. */
+  function need(song) {
+    if (!song.coming) {
+      song.coming = parts.bring(song.part).then(function (blob) { return song.blob = blob; });
+      song.coming.catch(function () { song.coming = null; });
+    }
+    return song.coming;
+  }
+
+  function wait(ms) {
+    return new Promise(function (yes) { env.setTimeout(yes, ms); });
+  }
+
+  /** The bytes of a clip: a mark says which song, and how long it is. */
+  function read(data) {
+    var text = String.fromCharCode.apply(null, new Uint8Array(data, 0, Math.min(100, data.byteLength)));
+    if (text.slice(0, MARK.length) !== MARK) return null;
+    var words = text.slice(MARK.length).split("\0")[0].split(" ");
+    return { song: songs[words[0]], seconds: Number(words[1]) };
+  }
+
+  /** A sound file of nothing: 8 bits, one voice. */
+  function silence(seconds) {
+    var length = Math.round(seconds * RATE), file = new Uint8Array(44 + length).fill(128), view = new DataView(file.buffer);
+    function text(at, letters) {
+      for (var i = 0; i < letters.length; i++) file[at + i] = letters.charCodeAt(i);
+    }
+    text(0, "RIFF");
+    view.setUint32(4, 36 + length, true);
+    text(8, "WAVEfmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, RATE, true);
+    view.setUint32(28, RATE, true);
+    view.setUint16(32, 1, true);
+    view.setUint16(34, 8, true);
+    text(36, "data");
+    view.setUint32(40, length, true);
+    return file;
+  }
+
+  /** The song takes the silence's place in a sound that Unity has made: same element, same second, same speed. */
+  function takeOver(source, url, seconds) {
+    if (source.playPromise) {
+      // It is starting in this very moment, and a new address would break that off with an error: after it.
+      var after = function () { env.setTimeout(function () { takeOver(source, url, seconds); }, 0); };
+      source.playPromise.then(after, after);
+      return;
+    }
+    if (source.isStopped) return;
+    var element = source.mediaElement, at = element.currentTime, speed = element.playbackRate, from = env.performance.now(), sounds = !element.paused;
+    if (sounds) element.volume = 0; // (an iPhone does not let a page do that: there the song comes in at once)
+    element.src = url;
+    element.playbackRate = speed;
+    if (at > 0) element.currentTime = at;
+    if (!sounds) return; // it waits for its moment, or it is paused
+    element.addEventListener("playing", function () {
+      // Loading took a moment: catch up with the silence, so that a song's three versions stay together. Then fade in.
+      var now = at + (env.performance.now() - from) / 1000 * speed;
+      if (element.loop) now %= seconds;
+      if (now < seconds && Math.abs(now - element.currentTime) > 0.04) element.currentTime = now;
+      var steps = 0, clock = env.setInterval(function () {
+        element.volume = Math.min(1, ++steps / 20);
+        if (steps >= 20) env.clearInterval(clock);
+      }, FADE * 50);
+    }, { once: true });
+    var began = element.play();
+    if (began) began.catch(function () { }); // not allowed yet: Unity tries again when the sound wakes up
+  }
+
+  /** A clip of silence that turns into the song as soon as that is here. */
+  function standIn(asked, type, make) {
+    var clip = make(silence(asked.seconds), WAV), makeSource = clip.createSourceNode, letGo = clip.release, waiting = [], released = false;
+    silences++;
+    clip.createSourceNode = function () {
+      var source = makeSource.apply(clip, arguments);
+      if (waiting) waiting.push(source);
+      return source;
+    };
+    clip.release = function () {
+      released = true;
+      waiting = [];
+      return letGo.apply(clip, arguments);
+    };
+    (function hope() {
+      need(asked.song).then(function (blob) {
+        if (released) return;
+        var real = make(blob, type), nothing = { url: clip.url, mediaElement: clip.mediaElement };
+        clip.url = real.url;
+        clip.mediaElement = real.mediaElement;
+        waiting.forEach(function (source) { takeOver(source, clip.url, asked.seconds); });
+        waiting = null;
+        env.setTimeout(function () { letGo.call(nothing); }, AGAIN); // not at once: somebody may just be starting it
+      }).catch(function (e) {
+        // Gone for good when a new version was put online meanwhile (its page has the new songs). A broken line may come back.
+        if (!released && e.kind !== "release") env.setTimeout(hope, AGAIN);
+      });
+    })();
+    return clip;
+  }
+
+  return {
+    /**
+     * Everything the start needs is here. Now the songs: those on the shelf are at hand at once, the others are fetched one at a time.
+     * @param thrifty only what the game asks for, when it does (a small device, or a player who counts megabytes)
+     */
+    begin: async function (thrifty) {
+      for (var i = 0; i < order.length && !thrifty; i++) {
+        try {
+          await need(order[i]);
+        } catch (e) {
+          if (e.kind === "release") return;
+          await wait(AGAIN);
+          i--;
+        }
+      }
+    },
+
+    /**
+     * Unity loads a clip that it wants to play from the browser's own player.
+     * @param data the clip's bytes (an ArrayBuffer)
+     * @param type Unity's number for the kind of sound file
+     * @param make Unity's function that makes a clip: make(bytes, type)
+     * @returns {object} the clip, or null for a sound that is not a song of ours
+     */
+    clip: function (data, type, make) {
+      try {
+        var asked = read(data);
+        if (!asked || !asked.song) return null;
+        return asked.song.blob ? make(asked.song.blob, type) : standIn(asked, type, make);
+      } catch (e) {
+        env.console.warn("Little Galaxia: a song stays silent (" + e + ")");
+        return null;
+      }
+    },
+
+    /** For ?debug. */
+    read: function () {
+      return { here: order.filter(function (song) { return song.blob; }).length, all: order.length, silences: silences };
+    }
+  };
+}
+
+// The stage: Unity's canvas always fills what can be seen of the window. On a phone that is held upright the canvas lies on its side,
+// so the game is as large as the screen allows, and every finger is told to Unity where it is on the turned picture. Browser habits
+// that would break a game (scrolling, pinching, the long-press menu, pull to refresh) are off.
+
+/**
+ * @param env    the window
+ * @param stage  the element that holds everything
+ * @param canvas Unity's canvas
+ * @param light  true on a device with little memory: one screen pixel is one game pixel
+ * @param moved  called after the layout changed
+ */
+function makeStage(env, stage, canvas, light, moved) {
+  var document = env.document, touch = isTouchDevice(env), turned = false, begun = false, width = 0, height = 0, seenWidth = 0, seenHeight = 0;
+  var realRect = canvas.getBoundingClientRect.bind(canvas), held = [], unity = null, soon = 0, share = 1, rest = null;
+  var wanted = false, lost = null, fills = touch && !isApple(env); // (an iPhone gives no page the whole screen, an iPad does when asked)
+
+  /** The part of the window that can be seen (without a phone browser's bars). */
+  function seen() {
+    var view = env.visualViewport;
+    // A view that is zoomed in says nothing about the window's size.
+    if (view && Math.abs(view.scale - 1) < 0.01) {
+      return { left: view.offsetLeft, top: view.offsetTop, width: view.width, height: view.height };
+    }
+    return { left: 0, top: 0, width: env.innerWidth, height: env.innerHeight };
+  }
+
+  /** Something on the page is being typed into: the keyboard covers half the window, the picture stays as it is behind it. */
+  function typing() {
+    var active = document.activeElement;
+    return !!active && /^(INPUT|TEXTAREA)$/.test(active.tagName);
+  }
+
+  /** Dots of the picture for one dot of the page. A phone's screen is small and fine: two of its three are enough, in a cheap one less. */
+  function pixelRatio() {
+    var most = light ? 1 : touch && env.navigator.deviceMemory <= 4 ? 1.5 : 2, whole = Math.max(0.5, Math.min(env.devicePixelRatio || 1, most));
+    return Math.max(Math.min(whole, 0.75), whole * share);
+  }
+
+  function layout() {
+    if (typing()) return;
+    var view = seen();
+    seenWidth = view.width;
+    seenHeight = view.height;
+    stage.style.left = view.left + "px";
+    stage.style.top = view.top + "px";
+    stage.style.width = view.width + "px";
+    stage.style.height = view.height + "px";
+    turned = touch && view.height > view.width;
+    width = Math.round(turned ? view.height : view.width);
+    height = Math.round(turned ? view.width : view.height);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    canvas.style.transformOrigin = "0 0";
+    canvas.style.transform = turned ? "translateX(" + view.width + "px) rotate(90deg)" : "none";
+    if (unity) unity.Module.devicePixelRatio = pixelRatio();
+    moved(view.width, view.height, turned);
+  }
+
+  // A browser tells about a turn in several steps and gives the final size late: one layout now, one when it has settled.
+  function changed() {
+    layout();
+    env.clearTimeout(soon);
+    soon = env.setTimeout(layout, 350);
+  }
+
+  // Unity asks the canvas where it is, every frame and for every press. Turned, it gets the picture as if it lay straight in the corner.
+  canvas.getBoundingClientRect = function () {
+    return turned ? new env.DOMRect(0, 0, width, height) : realRect();
+  };
+
+  // Full screen is for the whole page, so that a hint, an error card or the phone's text field stay in the picture.
+  canvas.requestFullscreen = canvas.webkitRequestFullscreen = function () { return fullScreen(true); };
+
+  /** Moves one pointer or finger from the screen onto the turned picture. */
+  function turn(point) {
+    if (point.littleGalaxiaTurned) return;
+    var real = realRect(), x = point.clientY - real.top, y = real.right - point.clientX;
+    Object.defineProperties(point, { clientX: { value: x }, clientY: { value: y }, littleGalaxiaTurned: { value: true } });
+    if ("movementX" in point) {
+      var across = point.movementX;
+      Object.defineProperties(point, { movementX: { value: point.movementY }, movementY: { value: -across } });
+    }
+    held.push(point);
+  }
+
+  // Real ones only: the game's own press helper (LittleGalaxiaWebPointer.jslib) sends events that are turned already. A press that
+  // began on the picture may end beside it, so every "up" counts.
+  function turnPointer(event) {
+    if (!turned || !begun || !event.isTrusted || event.target !== canvas && !/up$/.test(event.type)) return;
+    held.length = 0;
+    turn(event);
+  }
+
+  function turnTouches(event) {
+    if (!turned || !begun || !event.isTrusted || event.target !== canvas) return;
+    held.length = 0;
+    [event.touches, event.changedTouches, event.targetTouches].forEach(function (list) {
+      for (var i = 0; i < list.length; i++) turn(list[i]);
+    });
+  }
+
+  function onControl(target) {
+    return !!(target && target.closest && target.closest("button, a, input, textarea, select, .text"));
+  }
+
+  function guard() {
+    // First of all listeners on the window, so Unity and the game's helper see turned places only.
+    ["pointerdown", "pointermove", "pointerup", "pointercancel", "mousedown", "mousemove", "mouseup", "mouseenter", "mouseleave", "mouseover",
+      "mouseout", "click", "dblclick", "wheel", "contextmenu"].forEach(function (name) {
+      env.addEventListener(name, turnPointer, true);
+    });
+    ["touchstart", "touchmove", "touchend", "touchcancel"].forEach(function (name) {
+      env.addEventListener(name, turnTouches, { capture: true, passive: true });
+    });
+    // Where the mouse rests, while it is the mouse that plays.
+    env.addEventListener("mousemove", function (event) {
+      if (event.isTrusted) rest = event.target === canvas ? { x: event.clientX, y: event.clientY } : null;
+    }, true);
+    ["keydown", "touchstart"].forEach(function (name) { env.addEventListener(name, function () { rest = null; }, true); });
+    // Unity takes every keypress for itself, and Enter presses a button of the page with one.
+    env.addEventListener("keypress", function (event) {
+      if (onControl(event.target)) event.stopImmediatePropagation();
+    }, true);
+
+    var no = function (event) {
+      if (!onControl(event.target) && event.cancelable !== false) event.preventDefault();
+    };
+    ["touchstart", "touchmove", "touchend"].forEach(function (name) { document.addEventListener(name, no, { passive: false }); });
+    ["gesturestart", "gesturechange", "gestureend", "contextmenu", "dblclick", "selectstart", "dragstart"].forEach(function (name) {
+      document.addEventListener(name, no);
+    });
+    // Two fingers on a trackpad would zoom the page (the browser sends them as a wheel with Ctrl).
+    document.addEventListener("wheel", function (event) {
+      if (event.ctrlKey) event.preventDefault();
+    }, { passive: false });
+    // Keys that scroll a page. Unity gets them all the same.
+    env.addEventListener("keydown", function (event) {
+      if (onControl(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
+      if ([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "PageUp", "PageDown", "Home", "End", "Backspace", "/", "'"].indexOf(event.key) >= 0) {
+        event.preventDefault();
+      }
+    });
+
+    ["resize", "orientationchange", "pageshow"].forEach(function (name) { env.addEventListener(name, changed); });
+    ["fullscreenchange", "webkitfullscreenchange"].forEach(function (name) {
+      document.addEventListener(name, function () {
+        changed();
+        if (!wanted || isFull()) return;
+        wanted = false;
+        if (lost) lost();
+      });
+    });
+    if (env.visualViewport) {
+      env.visualViewport.addEventListener("resize", changed);
+      env.visualViewport.addEventListener("scroll", changed);
+    }
+    // The phone's keyboard went away: back to the full window, and to its top (the browser scrolls to a field that is typed into).
+    document.addEventListener("focusout", function () {
+      env.setTimeout(function () {
+        env.scrollTo(0, 0);
+        changed();
+      }, 50);
+    });
+  }
+
+  /**
+   * Unity keeps the mouse in dots of the picture, and the picture has other dots now: until the mouse moves, its rocket and its click
+   * would be somewhere else. So it is told once more where the mouse rests. (Not a player with a pad: that would take it for a mouse.)
+   */
+  function sayAgain() {
+    var pads = env.navigator.getGamepads ? env.navigator.getGamepads() : [];
+    if (!rest || Array.prototype.some.call(pads, Boolean)) return;
+    canvas.dispatchEvent(new env.MouseEvent("mousemove", { bubbles: true, cancelable: true, clientX: rest.x, clientY: rest.y }));
+  }
+
+  function isFull() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+
+  /** Asks for the whole screen, on a phone or tablet lying down, or gives it back. Only a press may ask. */
+  function fullScreen(on) {
+    wanted = on;
+    var page = document.documentElement, ask = null;
+    try {
+      if (on && !isFull()) {
+        ask = page.requestFullscreen ? page.requestFullscreen({ navigationUI: "hide" }) : page.webkitRequestFullscreen && page.webkitRequestFullscreen();
+      } else if (!on && isFull()) {
+        ask = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      }
+    } catch (e) {
+      // not allowed here
+    }
+    return Promise.resolve(ask).then(function () {
+      var way = env.screen && env.screen.orientation;
+      if (on && touch && isFull() && way && way.lock) return way.lock("landscape");
+    }).catch(function () { });
+  }
+
+  return {
+    guard: guard,
+    layout: layout,
+    fullScreen: fullScreen,
+    isFull: isFull,
+    isWanted: function () { return wanted; },
+
+    /** `what` is called when the browser has ended the full screen by itself: with a phone's back key, with Esc, for a look at another app. */
+    whenLost: function (what) { lost = what; },
+    canFill: function () { return !!(document.fullscreenEnabled || document.webkitFullscreenEnabled); },
+    isTouch: touch,
+
+    /** The start's own press takes this device to full screen: nobody needs a button for it. */
+    fills: fills,
+    isTurned: function () { return turned; },
+    pixelRatio: pixelRatio,
+
+    /**
+     * An Android phone plays in full screen and lying down, asked from a press. An iPhone lets no page do either; there the turned
+     * canvas does its best.
+     */
+    settleDown: function () { return fills ? fullScreen(true) : Promise.resolve(); },
+
+    /** Draws with this share of the dots along each side (pace.js). False when nothing changed: a picture must not get coarser than that. */
+    coarsen: function (to) {
+      var old = pixelRatio();
+      share = to;
+      if (pixelRatio() === old) return false;
+      if (unity) unity.Module.devicePixelRatio = pixelRatio();
+      env.setTimeout(sayAgain, 200);
+      return true;
+    },
+
+    /** The game has the stage: from now on presses on a turned canvas are turned as well. (The page before it always stands upright.) */
+    begin: function () { begun = true; },
+
+    /** Unity runs: from now on it hears about a changed pixel ratio (a window that moves to another monitor). */
+    follow: function (instance) {
+      unity = instance;
+      layout();
+    },
+
+    read: function () {
+      return {
+        touch: touch, turned: turned, window: Math.round(seenWidth) + "x" + Math.round(seenHeight), canvas: width + "x" + height,
+        drawn: canvas.width + "x" + canvas.height, ratio: pixelRatio(), light: light, full: isFull()
+      };
+    }
+  };
+}
+
+/** Fingers are the main way to point here. An iPad calls itself a Mac; a Mac has no touch points. */
+function isTouchDevice(env) {
+  var who = env.navigator;
+  return /Android|iPhone|iPad|iPod/i.test(who.userAgent) || (/Mac/.test(who.platform || "") && who.maxTouchPoints > 1) ||
+    !!(env.matchMedia && env.matchMedia("(pointer: coarse)").matches);
+}
+
+// Keeps the game smooth on a device that is too slow for all the dots of its screen: the picture gets coarser, a step at a time, until the
+// frames come in time again. When it turns out that the dots were not the reason (a busy computer, a phone that saves its battery and
+// draws only every other frame), they come back, and the next try waits.
+
+/**
+ * @param env   the window
+ * @param share share(s) draws with this share (0..1) of the dots along each side; false when that would change nothing any more
+ */
+function makePace(env, share) {
+  // One look is LOOK frames. A frame longer than PAUSE ms is none (another tab, a level that loads), and the first frames after a
+  // change do not count. A usual frame above SLOW ms (below 48 a second) is too long, LOOKS times in a row; and a step has to win a
+  // tenth to stay.
+  var LOOK = 60, LOOKS = 3, PAUSE = 250, SETTLE = 30, SLOW = 21, TICK = 1000 / 60, WIN = 0.9, TRIES = 3, LATER = 60000;
+  var rows = [], last = -1, skip = SETTLE, now = 1, slowLooks = 0, trying = null, failed = 0, notUntil = 0, usual = 0;
+
+  /** The mean of a look without its longest tenth: one stutter says nothing about the dots. */
+  function mean() {
+    var kept = rows.sort(function (a, b) { return a - b; }).slice(0, Math.floor(LOOK * 0.9));
+    return kept.reduce(function (sum, ms) { return sum + ms; }, 0) / kept.length;
+  }
+
+  function change(to) {
+    if (!share(to)) return false;
+    now = to;
+    skip = SETTLE;
+    return true;
+  }
+
+  function judge(time) {
+    if (trying) {
+      if (usual > trying.usual * WIN) {
+        // Not enough to catch the tick before, perhaps: once more. Then it was not the dots.
+        if (!trying.twice && change(now * 0.8)) return void (trying.twice = true);
+        change(trying.share);
+        failed++;
+        notUntil = time + LATER;
+      }
+      trying = null;
+      slowLooks = 0;
+      return;
+    }
+    slowLooks = usual > SLOW ? slowLooks + 1 : 0;
+    if (slowLooks < LOOKS || failed >= TRIES || time < notUntil) return;
+    // The time goes with the dots, that is with the square of the share. A frame that misses a tick of the screen waits for the next one:
+    // on average half a tick of the usual time is waiting.
+    var before = now;
+    if (change(now * Math.max(0.6, Math.min(0.85, Math.sqrt(TICK / (usual - TICK / 2)))))) trying = { usual: usual, share: before, twice: false };
+    else failed = TRIES;
+  }
+
+  return {
+    /** After every frame of the game. */
+    frame: function () {
+      var time = env.performance.now(), took = time - last, first = last < 0;
+      last = time;
+      if (first || took > PAUSE || skip > 0 && skip--) return;
+      rows.push(took);
+      if (rows.length < LOOK) return;
+      usual = mean();
+      rows = [];
+      judge(time);
+    },
+
+    /** For ?debug. */
+    read: function () { return { frame: Math.round(usual * 10) / 10, share: Math.round(now * 100) / 100, failed: failed }; }
+  };
+}
+
+// The page's little voice: a few soft notes made on the spot (no sound file), quiet, and always out of one scale of five notes that
+// sound right in any order: C D E G A, the game's own home key. Silent until the first press, as browsers demand.
+
+function makeSynth(env) {
+  var STEPS = [0, 2, 4, 7, 9], MIDDLE_C = 261.63, LOUD = 0.16, MOST = 9;
+  var context = null, out = null, sounding = 0, lastAt = {}, ended = false, missed = null;
+
+  /** The frequency of a degree: 0 is C, 5 the C above it, -1 the A below. */
+  function pitch(degree) {
+    var octave = Math.floor(degree / 5);
+    return MIDDLE_C * Math.pow(2, octave + STEPS[degree - octave * 5] / 12);
+  }
+
+  function wave(type, frequency, at, seconds, gain, bendFrom) {
+    var tone = context.createOscillator(), level = context.createGain();
+    tone.type = type;
+    tone.frequency.setValueAtTime(frequency * (bendFrom || 1), at);
+    if (bendFrom) tone.frequency.exponentialRampToValueAtTime(frequency, at + Math.min(0.12, seconds * 0.5));
+    level.gain.setValueAtTime(0.0001, at);
+    level.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), at + 0.008);
+    level.gain.exponentialRampToValueAtTime(0.0001, at + seconds);
+    tone.connect(level);
+    level.connect(out);
+    tone.start(at);
+    tone.stop(at + seconds + 0.02);
+    return tone;
+  }
+
+  function note(kind, degree, gain, delay) {
+    if (!context || ended || sounding >= MOST) return;
+    if (context.state !== "running") {
+      // A finger's first press may not sound before it is lifted: the last note asked for comes then.
+      missed = { kind: kind, degree: degree, gain: gain, at: env.performance.now() };
+      return;
+    }
+    var at = context.currentTime + (delay || 0), frequency = pitch(degree), loud = Math.max(0, Math.min(1, gain));
+    // The same voice needs a moment between two notes: a jelly that rattles in a corner is no machine gun.
+    if (at - (lastAt[kind] || -1) < 0.045) return;
+    lastAt[kind] = at;
+    var last;
+    if (kind === "boing") {
+      // Something soft is pressed: from below up to its note.
+      last = wave("sine", frequency, at, 0.32, loud, 0.62);
+      wave("triangle", frequency * 2, at, 0.12, loud * 0.16, 0.7);
+    } else if (kind === "star") {
+      // A small light: high, clear, gone at once.
+      last = wave("sine", frequency * 2, at, 0.42, loud * 0.5);
+      wave("sine", frequency * 6, at, 0.1, loud * 0.1);
+    } else {
+      last = wave("sine", frequency, at, 0.26, loud);
+      wave("triangle", frequency * 3, at, 0.06, loud * 0.12);
+    }
+    sounding++;
+    last.onended = function () { sounding--; };
+  }
+
+  return {
+    /** From a press: makes the sound possible. Safe to call on every press. */
+    wake: function () {
+      if (ended) return;
+      try {
+        if (!context) {
+          var Context = env.AudioContext || env.webkitAudioContext;
+          context = new Context();
+          out = context.createGain();
+          out.gain.value = LOUD;
+          out.connect(context.destination);
+        }
+        if (context.state !== "running") {
+          context.resume().then(function () {
+            var late = missed;
+            missed = null;
+            if (late && env.performance.now() - late.at < 600) note(late.kind, late.degree, late.gain, 0);
+          }).catch(function () { });
+        }
+      } catch (e) {
+        ended = true; // no sound here; the star is fun without
+      }
+    },
+
+    note: note,
+
+    /** A run of notes, `apart` seconds from one to the next. */
+    run: function (kind, degrees, gain, apart, delay) {
+      for (var i = 0; i < degrees.length; i++) note(kind, degrees[i], gain, (delay || 0) + i * apart);
+    },
+
+    /** Fades out and gives the sound back to the browser: the game has its own. */
+    end: function () {
+      if (ended) return;
+      ended = true;
+      if (!context) return;
+      var gone = context;
+      try {
+        out.gain.setTargetAtTime(0, gone.currentTime, 0.12);
+      } catch (e) {
+        // it was never awake
+      }
+      env.setTimeout(function () { if (gone.state !== "closed") gone.close().catch(function () { }); }, 700);
+    },
+
+    read: function () { return context ? context.state : "none"; }
+  };
+}
+
+/**
+ * Knows every AudioContext that is made on the page (the game's, which lives inside Unity, and the synth's), so a press can wake them
+ * and a hidden tab can silence them. Must run before Unity's loader.
+ */
+function makeEars(env) {
+  var all = [], hushed = false;
+
+  ["AudioContext", "webkitAudioContext"].forEach(function (name) {
+    var Real = env[name];
+    if (typeof Real !== "function") return;
+    var Known = function (options) {
+      var context = options === undefined ? new Real() : new Real(options);
+      all.push(context);
+      // One that was just waking up when everybody had to be silent.
+      if (context.addEventListener) context.addEventListener("statechange", function () {
+        if (hushed && context.state === "running") context.suspend().catch(function () { });
+      });
+      return context;
+    };
+    Known.prototype = Real.prototype;
+    env[name] = Known;
+  });
+
+  function each(what) {
+    all = all.filter(function (context) { return context.state !== "closed"; });
+    all.forEach(function (context) {
+      try {
+        var done = what(context);
+        if (done && done.catch) done.catch(function () { });
+      } catch (e) {
+        // this one cannot
+      }
+    });
+  }
+
+  return {
+    /** Wakes whatever sleeps. Does something only inside a press, or when the browser trusts the page already. */
+    wake: function () {
+      if (hushed) return;
+      each(function (context) { return context.state !== "running" ? context.resume() : null; });
+    },
+
+    /** The tab is hidden: silence at once. Unity notes where its sounds were and goes on from there. */
+    hush: function () {
+      hushed = true;
+      each(function (context) { return context.state === "running" ? context.suspend() : null; });
+    },
+
+    unhush: function () {
+      hushed = false;
+      this.wake();
+    },
+
+    read: function () { return all.map(function (context) { return context.state; }); }
+  };
+}
+
+// The star's body: a ring of points that holds its shape like jelly. Every point is pulled to where it belongs on the star (as the
+// star lies and turns right now), a dent spreads to its neighbours so the skin stays smooth, and what is inside pushes back when it
+// is squeezed. Only numbers: toy.js draws it and says where the finger is.
+
+/**
+ * @param {number} count points around the edge
+ * @param {function(number): number} outline distance from the middle at an angle (0 = up), 1 at the farthest
+ */
+function makeJelly(count, outline) {
+  var STEP = 1 / 120, MOST_STEPS = 6;
+  var HOLD = 900, HOLD_DAMP = 7, SKIN = 4200, SKIN_DAMP = 13, LINE = 1500, LINE_DAMP = 6, AIR = 700, GRIP = 1500, GRIP_DAMP = 30;
+  var restX = new Float64Array(count), restY = new Float64Array(count), side = new Float64Array(count), restArea = 0;
+  var x = new Float64Array(count), y = new Float64Array(count), u = new Float64Array(count), v = new Float64Array(count);
+  var ax = new Float64Array(count), ay = new Float64Array(count), grip = new Float64Array(count);
+  var offX = new Float64Array(count), offY = new Float64Array(count);
+  var left = 0, i, j;
+
+  for (i = 0; i < count; i++) {
+    var angle = i / count * Math.PI * 2, r = outline(angle);
+    restX[i] = Math.sin(angle) * r;
+    restY[i] = -Math.cos(angle) * r;
+  }
+  for (i = 0; i < count; i++) {
+    j = (i + 1) % count;
+    side[i] = Math.hypot(restX[j] - restX[i], restY[j] - restY[i]);
+    restArea += (restX[i] * restY[j] - restX[j] * restY[i]) / 2;
+  }
+
+  var body = {
+    count: count, x: x, y: y,
+    /** Radius of the tips, in pixels. */
+    size: 80,
+    /** Where the middle is, how fast it goes, how it lies (radians). */
+    midX: 0, midY: 0, goX: 0, goY: 0, angle: 0, spin: 0,
+    /** How the whole body is stretched right now along its own axes (1 = not at all): the face follows it. */
+    wide: 1, tall: 1,
+    /** What it wants to be: flatter while it is pressed. Written by the toy. */
+    wantWide: 1, wantTall: 1,
+    /** Where it wants to float, and how much (0: it drifts freely; 1: it swims back; 6: it sticks there and stretches when pulled). */
+    homeX: 0, homeY: 0, homePull: 0,
+    /** The walls. */
+    minX: -1e9, minY: -1e9, maxX: 1e9, maxY: 1e9,
+    /** The finger: holds the part of the edge that is near it. */
+    held: false, fingerX: 0, fingerY: 0,
+    /** How hard it hit a wall since the last look, in pixels a second; and where. */
+    bump: 0, bumpX: 0, bumpY: 0,
+
+    /** Puts it somewhere, at rest and in shape. */
+    place: function (toX, toY) {
+      for (var i = 0; i < count; i++) {
+        x[i] = toX + restX[i] * body.size;
+        y[i] = toY + restY[i] * body.size;
+        u[i] = v[i] = 0;
+      }
+      body.midX = toX;
+      body.midY = toY;
+      body.goX = body.goY = body.spin = body.angle = 0;
+      left = 0;
+      look();
+    },
+
+    /** Is this spot on it (or close enough for a finger)? */
+    isAt: function (px, py, spare) {
+      var dx = px - body.midX, dy = py - body.midY, far = Math.hypot(dx, dy);
+      return far <= body.size * outline(Math.atan2(dx, -dy) - body.angle) * Math.max(body.wide, body.tall) + spare;
+    },
+
+    /** Takes hold of it at the finger: the nearer a point of the edge, the firmer the grip. */
+    grab: function (px, py) {
+      var reach = body.size * 1.15;
+      body.held = true;
+      body.fingerX = px;
+      body.fingerY = py;
+      body.grabX = px;
+      body.grabY = py;
+      for (var i = 0; i < count; i++) {
+        var near = Math.max(0, 1 - Math.hypot(x[i] - px, y[i] - py) / reach);
+        grip[i] = near * near * (3 - 2 * near);
+        gripX[i] = x[i] - px;
+        gripY[i] = y[i] - py;
+      }
+    },
+
+    letGo: function () { body.held = false; },
+
+    /** A knock: every point flies away from a spot, the near ones faster. */
+    knock: function (px, py, speed) {
+      for (var i = 0; i < count; i++) {
+        var dx = x[i] - px, dy = y[i] - py, far = Math.hypot(dx, dy) || 1, how = speed * Math.exp(-far / body.size * 1.3);
+        u[i] += dx / far * how;
+        v[i] += dy / far * how;
+      }
+    },
+
+    /** The whole body gets a speed on top of its own. */
+    push: function (du, dv) {
+      for (var i = 0; i < count; i++) {
+        u[i] += du;
+        v[i] += dv;
+      }
+    },
+
+    /** Every point is squeezed or blown up around the middle at once (1 = as it is). */
+    puff: function (speed) {
+      for (var i = 0; i < count; i++) {
+        u[i] += (x[i] - body.midX) / body.size * speed;
+        v[i] += (y[i] - body.midY) / body.size * speed;
+      }
+    },
+
+    /** Time goes on. Fixed small steps, so it is the same jelly on every screen. */
+    go: function (seconds) {
+      left += Math.min(seconds, MOST_STEPS * STEP);
+      while (left >= STEP) {
+        left -= STEP;
+        step(STEP);
+      }
+    }
+  };
+  var gripX = new Float64Array(count), gripY = new Float64Array(count);
+
+  /** Finds the middle, the turn and the stretch from where the points are. */
+  function look() {
+    var i, mx = 0, my = 0, gx = 0, gy = 0, dot = 0, cross = 0, turn = 0, spread = 0;
+    for (i = 0; i < count; i++) {
+      mx += x[i];
+      my += y[i];
+      gx += u[i];
+      gy += v[i];
+    }
+    mx /= count;
+    my /= count;
+    gx /= count;
+    gy /= count;
+    for (i = 0; i < count; i++) {
+      var dx = x[i] - mx, dy = y[i] - my;
+      dot += restX[i] * dx + restY[i] * dy;
+      cross += restX[i] * dy - restY[i] * dx;
+      turn += dx * (v[i] - gy) - dy * (u[i] - gx);
+      spread += dx * dx + dy * dy;
+    }
+    body.midX = mx;
+    body.midY = my;
+    body.goX = gx;
+    body.goY = gy;
+    body.angle = Math.atan2(cross, dot);
+    body.spin = spread > 0 ? turn / spread : 0;
+    // How far it is stretched along its own two axes.
+    var c = Math.cos(body.angle), s = Math.sin(body.angle), wide = 0, tall = 0, allX = 0, allY = 0;
+    for (i = 0; i < count; i++) {
+      var ex = x[i] - mx, ey = y[i] - my;
+      wide += (c * ex + s * ey) * restX[i];
+      tall += (c * ey - s * ex) * restY[i];
+      allX += restX[i] * restX[i];
+      allY += restY[i] * restY[i];
+    }
+    body.wide = wide / allX / body.size;
+    body.tall = tall / allY / body.size;
+  }
+
+  function step(h) {
+    look();
+    var i, j, size = body.size, c = Math.cos(body.angle), s = Math.sin(body.angle), area = 0;
+    for (i = 0; i < count; i++) {
+      j = i + 1 === count ? 0 : i + 1;
+      area += (x[i] * y[j] - x[j] * y[i]) / 2;
+      // To its place on the star, slowed against the body as a whole (so flying and turning cost nothing).
+      var rx = restX[i] * size * body.wantWide, ry = restY[i] * size * body.wantTall, dx = x[i] - body.midX, dy = y[i] - body.midY;
+      offX[i] = c * rx - s * ry - dx;
+      offY[i] = s * rx + c * ry - dy;
+      ax[i] = HOLD * offX[i] - HOLD_DAMP * (u[i] - body.goX + body.spin * dy);
+      ay[i] = HOLD * offY[i] - HOLD_DAMP * (v[i] - body.goY - body.spin * dx);
+    }
+    var press = AIR * Math.max(-0.5, Math.min(1.5, restArea * size * size * body.wantWide * body.wantTall / Math.max(area, size * size * 0.2) - 1));
+    for (i = 0; i < count; i++) {
+      j = i + 1 === count ? 0 : i + 1;
+      var ex = x[j] - x[i], ey = y[j] - y[i], long = Math.hypot(ex, ey) || 1, want = side[i] * size;
+      var along = ((u[j] - u[i]) * ex + (v[j] - v[i]) * ey) / long, pull = (LINE * (long - want) + LINE_DAMP * along) / long;
+      // The skin: a point that is dented takes its neighbour along.
+      var smoothX = pull * ex + SKIN * (offX[i] - offX[j]) + SKIN_DAMP * (u[j] - u[i]);
+      var smoothY = pull * ey + SKIN * (offY[i] - offY[j]) + SKIN_DAMP * (v[j] - v[i]);
+      ax[i] += smoothX;
+      ay[i] += smoothY;
+      ax[j] -= smoothX;
+      ay[j] -= smoothY;
+      // What is inside pushes each piece of the edge outward.
+      var outX = press * ey / size * 6, outY = -press * ex / size * 6;
+      ax[i] += outX;
+      ay[i] += outY;
+      ax[j] += outX;
+      ay[j] += outY;
+    }
+    // Upright again, and home.
+    var upright = -body.angle * 26 - body.spin * 3.2, homeX = 0, homeY = 0;
+    if (body.homePull > 0) {
+      homeX = body.homePull * 14 * (body.homeX - body.midX) - Math.sqrt(body.homePull) * 5.2 * body.goX;
+      homeY = body.homePull * 14 * (body.homeY - body.midY) - Math.sqrt(body.homePull) * 5.2 * body.goY;
+    }
+    var drag = body.held ? 0 : 0.35;
+    for (i = 0; i < count; i++) {
+      ax[i] += homeX - drag * body.goX - upright * (y[i] - body.midY);
+      ay[i] += homeY - drag * body.goY + upright * (x[i] - body.midX);
+      if (body.held) {
+        // The finger pulls the part it holds along; the rest follows as jelly does.
+        var firm = grip[i];
+        ax[i] += firm * (GRIP * (body.fingerX + gripX[i] * 0.82 - x[i]) - GRIP_DAMP * u[i]);
+        ay[i] += firm * (GRIP * (body.fingerY + gripY[i] * 0.82 - y[i]) - GRIP_DAMP * v[i]);
+      }
+      u[i] += ax[i] * h;
+      v[i] += ay[i] * h;
+      var speed = Math.hypot(u[i], v[i]), most = 5200;
+      if (speed > most) {
+        u[i] *= most / speed;
+        v[i] *= most / speed;
+      }
+      x[i] += u[i] * h;
+      y[i] += v[i] * h;
+      hit(i);
+    }
+  }
+
+  // A wall stops the point that touches it and gives half of its speed back; the body behind it squashes by itself.
+  function hit(i) {
+    var how = 0;
+    if (x[i] < body.minX) {
+      how = -u[i];
+      x[i] = body.minX;
+      if (u[i] < 0) u[i] *= -0.5;
+      v[i] *= 0.96;
+    } else if (x[i] > body.maxX) {
+      how = u[i];
+      x[i] = body.maxX;
+      if (u[i] > 0) u[i] *= -0.5;
+      v[i] *= 0.96;
+    }
+    if (y[i] < body.minY) {
+      how = Math.max(how, -v[i]);
+      y[i] = body.minY;
+      if (v[i] < 0) v[i] *= -0.5;
+      u[i] *= 0.96;
+    } else if (y[i] > body.maxY) {
+      how = Math.max(how, v[i]);
+      y[i] = body.maxY;
+      if (v[i] > 0) v[i] *= -0.5;
+      u[i] *= 0.96;
+    }
+    if (how > body.bump) {
+      body.bump = how;
+      body.bumpX = x[i];
+      body.bumpY = y[i];
+    }
+  }
+
+  body.place(0, 0);
+  return body;
+}
+
+// The toy of the page: a jelly star that lives in a night sky while the game loads. It looks at the finger, goes flat under it, can
+// be stretched, thrown and bounced, giggles when it is poked again and again, and fills with light as the megabytes come in. The sky
+// answers too: every star rings when it is touched. Drawn on one canvas with plain shapes, so a weak phone keeps its sixty frames.
+
+/** The outline of the soft five-armed star, as in the game (JellyIris.Outline): 1 at the tips, 0.62 between two arms; 0 is up. */
+function starOutline(angle) {
+  return 0.62 + 0.38 * Math.pow(0.5 + 0.5 * Math.cos(5 * angle), 1.35);
+}
+
+/**
+ * @param env   the window
+ * @param sky   canvas behind: the stars that never move, painted once per size
+ * @param paper canvas in front: everything that moves
+ * @param synth makeSynth
+ * @param calm  true: reduced motion asked for. Light and sound stay, nothing bounces or flies.
+ */
+function makeToy(env, sky, paper, synth, calm) {
+  var POINTS = 40, INK = "#24124A", CREAM = "245,241,255", GOLD = "243,199,107", LILAC = "201,184,255", CORAL = "255,122,122", DARK = "#120A2A";
+  var jelly = makeJelly(POINTS, starOutline), pen = paper.getContext("2d"), TAU = Math.PI * 2;
+  var width = 1, height = 1, ratio = 1, radius = 80, clock = 0, before = 0, running = 0, frames = 0, spent = 0, slow = 0, plain = false;
+  var light = 0, wantLight = 0, tenth = 0, mood = "wait", moodAt = 0, glow = null, stars = [], bits = [], rings = [], comet = null, cometAt = 5;
+  var finger = null, gazeX = 0, gazeY = 0, lookX = 0, lookY = 0, lookAt = 0, blinkAt = 2, blink = 0, joy = 0, pokes = 0, pokedAt = -9, pokesInRow = 0;
+  var slosh = 0, sloshGo = 0, wasGoX = 0, freeAt = -1, sticky = true, degree = 0, idleAt = 6, grow = 1, growGo = 0, wantGrow = 1;
+  var iris = null, shut = false, gone = false;
+
+  // ------------------------------------------------------------------ the sky
+
+  /** Small numbers that are the same on every visit: the sky is a place, not noise. */
+  function dice(seed) {
+    return function () {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+  }
+
+  function paintSky() {
+    var ink = sky.getContext("2d"), next = dice(20251), many = Math.round(Math.min(170, 60 + width * height / 9000));
+    sky.width = Math.round(width * ratio);
+    sky.height = Math.round(height * ratio);
+    ink.setTransform(ratio, 0, 0, ratio, 0, 0);
+    for (var i = 0; i < many; i++) {
+      var size = 0.5 + next() * next() * 1.3;
+      ink.fillStyle = "rgba(" + (next() < 0.2 ? GOLD : next() < 0.5 ? LILAC : CREAM) + "," + (0.12 + next() * 0.4).toFixed(2) + ")";
+      ink.beginPath();
+      ink.arc(next() * width, next() * height, size, 0, TAU);
+      ink.fill();
+    }
+  }
+
+  function placeStars() {
+    var next = dice(77), many = Math.round(Math.min(34, 14 + width * height / 30000));
+    stars = [];
+    for (var i = 0; i < many; i++) {
+      stars.push({
+        x: (0.03 + next() * 0.94) * width, y: (0.03 + next() * 0.94) * height, size: 2.4 + next() * 3.2, beat: 1.1 + next() * 2.6, from: next() * TAU,
+        tint: next() < 0.35 ? GOLD : next() < 0.5 ? LILAC : CREAM, flash: 0
+      });
+    }
+  }
+
+  function paintGlow() {
+    var size = 256, ink;
+    glow = env.document.createElement("canvas");
+    glow.width = glow.height = size;
+    ink = glow.getContext("2d");
+    var fade = ink.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    // Gold in the middle, violet further out, and no edge anywhere.
+    fade.addColorStop(0, "rgba(255,226,160,.62)");
+    fade.addColorStop(0.28, "rgba(250,205,140,.3)");
+    fade.addColorStop(0.52, "rgba(214,160,205,.12)");
+    fade.addColorStop(0.76, "rgba(180,140,230,.035)");
+    fade.addColorStop(1, "rgba(180,140,230,0)");
+    ink.fillStyle = fade;
+    ink.fillRect(0, 0, size, size);
+  }
+
+  /** A little four-pointed light. */
+  function sparkle(x, y, size, turn) {
+    var c = Math.cos(turn) * size, s = Math.sin(turn) * size, k = 0.16;
+    pen.beginPath();
+    pen.moveTo(x + c, y + s);
+    pen.quadraticCurveTo(x + (c - s) * k, y + (s + c) * k, x - s, y + c);
+    pen.quadraticCurveTo(x - (c + s) * k, y + (c - s) * k, x - c, y - s);
+    pen.quadraticCurveTo(x - (c - s) * k, y - (s + c) * k, x + s, y - c);
+    pen.quadraticCurveTo(x + (c + s) * k, y - (c - s) * k, x + c, y + s);
+    pen.fill();
+  }
+
+  /** Lights that fly off a spot, or off a circle around it (so they do not start in the star's face). */
+  function scatter(x, y, many, speed, tint, from) {
+    if (plain) many = Math.ceil(many / 2);
+    for (var i = 0; i < many; i++) {
+      if (bits.length > 70) bits.shift();
+      var way = Math.random() * TAU, how = calm ? 6 : speed * (0.35 + Math.random() * 0.65);
+      bits.push({
+        x: x + Math.cos(way) * (from || 0), y: y + Math.sin(way) * (from || 0), goX: Math.cos(way) * how, goY: Math.sin(way) * how, size: 3 + Math.random() * 4.5, turn: Math.random() * TAU,
+        spin: (Math.random() - 0.5) * 5, life: 0, last: 0.55 + Math.random() * 0.6, tint: tint || (Math.random() < 0.6 ? GOLD : Math.random() < 0.5 ? CREAM : LILAC)
+      });
+    }
+  }
+
+  function ringStar(star) {
+    if (star.flash > 0.55) return;
+    star.flash = 1;
+    // Higher up is higher.
+    synth.note("star", Math.round(9 - 9 * star.y / height), 0.5);
+  }
+
+  function touchSky(x, y) {
+    var near = stars.slice().sort(function (a, b) { return Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y); });
+    scatter(x, y, 7, 90, null);
+    if (rings.length < 6) rings.push({ x: x, y: y, life: 0 });
+    synth.note("star", Math.round(9 - 9 * y / height), 0.6);
+    for (var i = 0; i < Math.min(3, near.length); i++) near[i].flash = 1;
+  }
+
+  // ------------------------------------------------------------------ the finger
+
+  function boing(where) {
+    pokes++;
+    pokesInRow = clock - pokedAt < 0.9 ? pokesInRow + 1 : 1;
+    pokedAt = clock;
+    jelly.wantWide = calm ? 1.04 : 1.13;
+    jelly.wantTall = calm ? 0.97 : 0.83;
+    if (!calm) jelly.push(0, 60);
+    synth.note("boing", (pokesInRow - 1) % 5, 0.9);
+    if (pokesInRow >= 4) {
+      // Enough poking: it giggles.
+      joy = 1.1;
+      pokesInRow = 0;
+      synth.run("pluck", [4, 6, 5, 7, 6, 8], 0.55, 0.075, 0.08);
+      scatter(jelly.midX, jelly.midY, 9, 170, null, radius * 0.7);
+    }
+  }
+
+  function press(x, y) {
+    finger = { x: x, y: y, fromX: x, fromY: y, at: clock, far: 0, on: jelly.isAt(x, y, 16) && !iris, speedX: 0, speedY: 0, last: env.performance.now() };
+    if (iris) return finger;
+    if (finger.on) {
+      boing(finger);
+    } else {
+      touchSky(x, y);
+    }
+    return finger;
+  }
+
+  function drag(x, y) {
+    gazeX = x;
+    gazeY = y;
+    lookAt = clock;
+    if (!finger || iris) return;
+    var now = env.performance.now(), passed = Math.max(1, now - finger.last) / 1000, keep = Math.exp(-passed * 14);
+    finger.speedX = finger.speedX * keep + (x - finger.x) / passed * (1 - keep);
+    finger.speedY = finger.speedY * keep + (y - finger.y) / passed * (1 - keep);
+    finger.last = now;
+    finger.x = x;
+    finger.y = y;
+    finger.far = Math.max(finger.far, Math.hypot(x - finger.fromX, y - finger.fromY));
+    if (finger.on) {
+      if (!jelly.held && finger.far > 9) {
+        jelly.grab(finger.fromX, finger.fromY);
+        jelly.wantWide = jelly.wantTall = 1;
+        sticky = Math.hypot(jelly.midX - jelly.homeX, jelly.midY - jelly.homeY) < radius * 0.6;
+        degree = 0;
+      }
+    } else {
+      // Over the sky: a harp.
+      for (var i = 0; i < stars.length; i++) {
+        if (Math.hypot(stars[i].x - x, stars[i].y - y) < 30) ringStar(stars[i]);
+      }
+    }
+  }
+
+  function lift() {
+    var was = finger;
+    finger = null;
+    if (!was) return null;
+    jelly.wantWide = jelly.wantTall = 1;
+    if (iris) return was;
+    if (jelly.held) {
+      jelly.letGo();
+      var rested = (env.performance.now() - was.last) / 1000 > 0.09, most = calm ? 260 : radius * 14;
+      var goX = rested ? 0 : was.speedX, goY = rested ? 0 : was.speedY, how = Math.hypot(goX, goY);
+      if (how > most) {
+        goX *= most / how;
+        goY *= most / how;
+        how = most;
+      }
+      if (how > 120) {
+        jelly.push(goX * 0.8 - jelly.goX * 0.6, goY * 0.8 - jelly.goY * 0.6);
+        freeAt = clock;
+        synth.run("pluck", [degree, degree + 2, degree + 4], 0.6, 0.06, 0);
+        scatter(jelly.midX, jelly.midY, 6, how * 0.3, null, radius * 0.6);
+      } else {
+        synth.note("boing", Math.max(0, degree - 1), 0.7);
+      }
+      sticky = true;
+    } else if (was.on && !calm) {
+      jelly.puff(230);
+      jelly.push(0, -170);
+      synth.note("pluck", 5, 0.4, 0.02);
+      scatter(jelly.midX, jelly.midY, 3, 110, null, radius * 0.8);
+    }
+    return was;
+  }
+
+  // ------------------------------------------------------------------ time
+
+  function think(dt) {
+    var i;
+    clock += dt;
+    light += (wantLight - light) * Math.min(1, dt * 3.5);
+
+    // Where it wants to be: at home, swaying a little; free for a moment after it was thrown.
+    jelly.homeX = width / 2 + (calm ? 0 : Math.sin(clock * 0.7) * radius * 0.06);
+    jelly.homeY = homeHeight() + (calm ? 0 : Math.sin(clock * 1.1) * radius * 0.09);
+    if (jelly.held) {
+      var away = Math.hypot(finger.x - jelly.homeX, finger.y - jelly.homeY), pullX, pullY, far;
+      if (sticky && away > radius * 2.5) {
+        // Plop: it comes off its place.
+        sticky = false;
+        synth.note("boing", 5, 0.8);
+        if (!calm) jelly.puff(-160);
+        scatter(jelly.midX, jelly.midY, 5, 140, null, radius * 0.7);
+      }
+      jelly.homePull = sticky ? 17 : 0;
+      // The finger may be anywhere; the jelly stretches only so far and then comes along.
+      pullX = finger.x - jelly.midX;
+      pullY = finger.y - jelly.midY;
+      far = Math.hypot(pullX, pullY) || 1;
+      jelly.fingerX = jelly.midX + pullX * Math.min(1, radius * 2.6 / far);
+      jelly.fingerY = jelly.midY + pullY * Math.min(1, radius * 2.6 / far);
+      // Stretching sings the scale up, a note a step.
+      var step = Math.min(9, Math.floor(Math.max(jelly.wide, jelly.tall, 1) * 11 - 11.6) + (sticky ? 0 : 3));
+      if (step !== degree && step >= 0) {
+        degree = step;
+        synth.note("pluck", degree, 0.34);
+      }
+    } else {
+      jelly.homePull = freeAt < 0 ? 1 : Math.max(0, Math.min(1, (clock - freeAt - 1.1) / 1.2));
+      if (freeAt >= 0 && clock - freeAt > 2.4) freeAt = -1;
+    }
+
+    // Its size: the swelling at the end is a spring of its own.
+    growGo += ((wantGrow - grow) * 190 - growGo * 13) * dt;
+    grow = calm ? wantGrow : grow + growGo * dt;
+    jelly.size = radius * grow * (calm ? 1 : 1 + 0.012 * Math.sin(clock * 2.1));
+    jelly.go(dt);
+
+    if (jelly.bump > 170 && !iris) {
+      var hard = Math.min(1, jelly.bump / 1400);
+      synth.note("pluck", Math.round(5 * (1 - jelly.bumpY / height)) + (jelly.bumpX < width / 2 ? 0 : 2), 0.25 + hard * 0.7);
+      scatter(jelly.bumpX, jelly.bumpY, 2 + Math.round(hard * 6), 70 + hard * 170, null);
+    }
+    jelly.bump = 0;
+
+    // The light inside sloshes when the star changes its way.
+    var jolt = Math.max(-60, Math.min(60, jelly.goX - wasGoX));
+    wasGoX = jelly.goX;
+    sloshGo += -slosh * 90 * dt - sloshGo * 2.6 * dt - jolt * 0.05;
+    slosh = Math.max(-0.5, Math.min(0.5, slosh + sloshGo * dt));
+
+    // Eyes: at the finger, else here and there.
+    var dx, dy, long;
+    if (clock - lookAt < 3.5 || finger) {
+      dx = gazeX - jelly.midX;
+      dy = gazeY - jelly.midY;
+    } else {
+      dx = Math.sin(Math.floor(clock / 2.3) * 2.4) * 200;
+      dy = Math.cos(Math.floor(clock / 2.3) * 1.7) * 120;
+    }
+    long = Math.hypot(dx, dy) || 1;
+    var near = Math.min(1, long / (radius * 1.2));
+    lookX += (dx / long * near - lookX) * Math.min(1, dt * 11);
+    lookY += (dy / long * near - lookY) * Math.min(1, dt * 11);
+    if (clock > blinkAt) {
+      blink = 1;
+      blinkAt = clock + (Math.random() < 0.18 ? 0.28 : 1.8 + Math.random() * 3.4);
+    }
+    blink = Math.max(0, blink - dt * 7.5);
+    joy = Math.max(0, joy - dt);
+
+    // Left alone it hops now and then.
+    if (!finger && !iris && !calm && clock > idleAt) {
+      idleAt = clock + (mood === "ready" ? 2.6 : 5 + Math.random() * 5);
+      if (freeAt < 0 && mood !== "sad") {
+        jelly.push(0, -90);
+        jelly.puff(mood === "ready" ? 150 : 90);
+      }
+    }
+
+    for (i = 0; i < stars.length; i++) stars[i].flash = Math.max(0, stars[i].flash - dt * 1.7);
+    for (i = bits.length - 1; i >= 0; i--) {
+      var bit = bits[i];
+      bit.life += dt;
+      if (bit.life > bit.last) {
+        bits.splice(i, 1);
+        continue;
+      }
+      bit.x += bit.goX * dt;
+      bit.y += bit.goY * dt;
+      bit.goX *= 1 - Math.min(1, dt * 2.2);
+      bit.goY = bit.goY * (1 - Math.min(1, dt * 2.2)) - 14 * dt;
+      bit.turn += bit.spin * dt;
+    }
+    for (i = rings.length - 1; i >= 0; i--) {
+      rings[i].life += dt * 1.9;
+      if (rings[i].life > 1) rings.splice(i, 1);
+    }
+    if (comet) {
+      comet.life += dt * 1.25;
+      if (comet.life > 1) comet = null;
+    } else if (!calm && !iris && clock > cometAt) {
+      cometAt = clock + 7 + Math.random() * 9;
+      comet = { x: width * (0.1 + Math.random() * 0.6), y: height * Math.random() * 0.35, life: 0 };
+    }
+    if (iris) stepIris(dt);
+  }
+
+  function homeHeight() {
+    // Low screens (a phone lying down) have less to spare below.
+    return height * (height < 460 ? 0.44 : 0.43);
+  }
+
+  // ------------------------------------------------------------------ the picture
+
+  function drawSky() {
+    var i, star, life;
+    for (i = 0; i < stars.length; i++) {
+      star = stars[i];
+      var shine = 0.42 + 0.34 * Math.sin(clock * star.beat + star.from) + star.flash * 0.6;
+      pen.fillStyle = "rgba(" + star.tint + "," + Math.max(0.06, Math.min(1, shine)).toFixed(3) + ")";
+      sparkle(star.x, star.y, star.size * (1 + star.flash * 1.3), star.flash * 0.8);
+    }
+    if (comet) {
+      life = comet.life;
+      var headX = comet.x + life * width * 0.32, headY = comet.y + life * height * 0.2, tailX = headX - 90, tailY = headY - 90 * (height * 0.2) / (width * 0.32);
+      var trail = pen.createLinearGradient(headX, headY, tailX, tailY), strong = Math.sin(life * Math.PI);
+      trail.addColorStop(0, "rgba(" + CREAM + "," + (0.9 * strong).toFixed(3) + ")");
+      trail.addColorStop(1, "rgba(" + CREAM + ",0)");
+      pen.strokeStyle = trail;
+      pen.lineWidth = 2;
+      pen.lineCap = "round";
+      pen.beginPath();
+      pen.moveTo(headX, headY);
+      pen.lineTo(tailX, tailY);
+      pen.stroke();
+    }
+    for (i = 0; i < rings.length; i++) {
+      life = rings[i].life;
+      pen.strokeStyle = "rgba(" + GOLD + "," + (0.55 * (1 - life)).toFixed(3) + ")";
+      pen.lineWidth = 1.5;
+      pen.beginPath();
+      pen.arc(rings[i].x, rings[i].y, 8 + 40 * Math.sqrt(life), 0, TAU);
+      pen.stroke();
+    }
+  }
+
+  function drawBits() {
+    for (var i = 0; i < bits.length; i++) {
+      var bit = bits[i], share = bit.life / bit.last;
+      pen.fillStyle = "rgba(" + bit.tint + "," + (0.95 * (1 - share * share)).toFixed(3) + ")";
+      sparkle(bit.x, bit.y, bit.size * (1 - 0.6 * share), bit.turn);
+    }
+  }
+
+  /** The edge as one soft closed line; `share` below 1 is the same line further in (where the skin ends and the light begins). */
+  function traceBody(share) {
+    var x = jelly.x, y = jelly.y, last = POINTS - 1, inX = jelly.midX * (1 - share), inY = jelly.midY * (1 - share);
+    pen.beginPath();
+    pen.moveTo((x[last] + x[0]) / 2 * share + inX, (y[last] + y[0]) / 2 * share + inY);
+    for (var i = 0; i < POINTS; i++) {
+      var j = i === last ? 0 : i + 1;
+      pen.quadraticCurveTo(x[i] * share + inX, y[i] * share + inY, (x[i] + x[j]) / 2 * share + inX, (y[i] + y[j]) / 2 * share + inY);
+    }
+    pen.closePath();
+  }
+
+  function drawStar() {
+    var size = jelly.size, midX = jelly.midX, midY = jelly.midY, i;
+    if (!glow) paintGlow();
+    // The glow behind it grows with the light.
+    var beat = mood === "ready" && !calm ? 0.1 * Math.sin(clock * 3.2) : 0, halo = size * (3.3 + light * 1.7 + beat * 2);
+    pen.globalAlpha = Math.min(1, 0.2 + light * 0.75 + beat);
+    pen.drawImage(glow, midX - halo / 2, midY - halo / 2, halo, halo);
+    pen.globalAlpha = 1;
+
+    // The skin: violet jelly, a little see-through. The light stands inside it, so it keeps a violet rim even when it is full.
+    traceBody(1);
+    var skin = pen.createLinearGradient(midX, midY - size, midX, midY + size);
+    skin.addColorStop(0, "rgba(188,173,246,.93)");
+    skin.addColorStop(1, "rgba(118,98,196,.93)");
+    pen.fillStyle = skin;
+    pen.fill();
+    traceBody(0.87);
+    pen.fillStyle = "rgba(52,32,112,.34)";
+    pen.fill();
+
+    pen.save();
+    pen.clip();
+    if (light > 0.005) {
+      // The light stands level, whatever the star does, and tips when it is thrown about.
+      var top = midY + size * (0.75 - 1.72 * light), wave = calm ? 0 : size * 0.022 * (light < 0.985 ? 1 : 0), span = size * 1.35;
+      var gold = pen.createLinearGradient(midX, top, midX, midY + size);
+      gold.addColorStop(0, "#FFF4D6");
+      gold.addColorStop(0.3, "#FBDB97");
+      gold.addColorStop(1, "#EFB765");
+      pen.fillStyle = gold;
+      pen.beginPath();
+      pen.moveTo(midX - span, midY + size * 1.8);
+      for (i = 0; i <= 12; i++) {
+        var along = i / 6 - 1;
+        pen.lineTo(midX + along * span, top + along * slosh * size + wave * Math.sin(along * 5 + clock * 3.1));
+      }
+      pen.lineTo(midX + span, midY + size * 1.8);
+      pen.closePath();
+      pen.fill();
+      // Little bubbles of light climb in it.
+      if (!plain) {
+        pen.fillStyle = "rgba(255,250,232,.75)";
+        for (i = 0; i < 5; i++) {
+          var climb = (clock * (0.16 + i * 0.035) + i * 0.37) % 1, bubbleY = midY + size * 0.8 - climb * size * 1.7;
+          if (bubbleY < top + 6) continue;
+          pen.beginPath();
+          pen.arc(midX + Math.sin(i * 2.4 + climb * 5) * size * 0.42, bubbleY, size * (0.016 + 0.008 * (i % 3)), 0, TAU);
+          pen.fill();
+        }
+      }
+    }
+    pen.restore();
+    // Its own shine, up on the left, over skin and light.
+    var c = Math.cos(jelly.angle), s = Math.sin(jelly.angle);
+    var spot = function (u, v) { return { x: midX + (c * u * jelly.wide - s * v * jelly.tall) * size, y: midY + (s * u * jelly.wide + c * v * jelly.tall) * size }; };
+    var shine = spot(-0.2, -0.5);
+    pen.fillStyle = "rgba(255,255,255,.3)";
+    pen.beginPath();
+    pen.ellipse(shine.x, shine.y, size * 0.055, size * 0.15, jelly.angle + 0.42, 0, TAU);
+    pen.fill();
+
+    traceBody(1);
+    pen.lineJoin = "round";
+    pen.strokeStyle = "rgba(255,250,240," + (0.55 + light * 0.35).toFixed(3) + ")";
+    pen.lineWidth = Math.max(1.6, size * 0.028);
+    pen.stroke();
+    // Squashed into a corner the body can be narrower than its face: never an eye outside of the skin.
+    pen.save();
+    pen.clip();
+    drawFace(size, spot);
+    pen.restore();
+  }
+
+  function drawFace(size, spot) {
+    var happy = joy > 0 || mood === "ready" && clock - moodAt < 1.5, sad = mood === "sad", held = jelly.held || finger && finger.on;
+    var line = Math.max(1.8, size * 0.036), leanX = lookX * 0.07, leanY = lookY * 0.055, side, eye, i;
+    pen.lineCap = "round";
+    pen.lineWidth = line;
+    pen.strokeStyle = INK;
+    for (i = 0; i < 2; i++) {
+      side = i ? 1 : -1;
+      // Cheeks
+      var cheek = spot(side * 0.4 + leanX * 0.5, 0.13 + leanY * 0.5);
+      pen.fillStyle = "rgba(" + CORAL + "," + (happy ? 0.55 : 0.36) + ")";
+      pen.beginPath();
+      pen.ellipse(cheek.x, cheek.y, size * 0.082 * jelly.wide, size * 0.052 * jelly.tall, jelly.angle, 0, TAU);
+      pen.fill();
+      eye = spot(side * 0.255 + leanX, -0.02 + leanY + (sad ? 0.03 : 0));
+      if (happy) {
+        // Shut for joy
+        pen.beginPath();
+        pen.arc(eye.x, eye.y + size * 0.03, size * 0.066, Math.PI * 1.12 + jelly.angle, Math.PI * 1.88 + jelly.angle);
+        pen.stroke();
+        continue;
+      }
+      var open = Math.max(0.1, 1 - Math.sin(Math.min(1, blink) * Math.PI) * 0.95) * (held && !jelly.held ? 0.7 : 1);
+      pen.fillStyle = INK;
+      pen.beginPath();
+      pen.ellipse(eye.x, eye.y, size * 0.062 * Math.min(1.25, jelly.wide), size * 0.066 * open * Math.min(1.3, jelly.tall), jelly.angle, 0, TAU);
+      pen.fill();
+      if (open > 0.5) {
+        pen.fillStyle = "rgba(255,255,255,.92)";
+        pen.beginPath();
+        pen.arc(eye.x - size * 0.02, eye.y - size * 0.026, size * 0.021, 0, TAU);
+        pen.fill();
+      }
+    }
+    var mouth = spot(leanX * 1.1, 0.135 + leanY * 1.1);
+    pen.beginPath();
+    if (jelly.held) {
+      // Oh!
+      pen.fillStyle = INK;
+      pen.ellipse(mouth.x, mouth.y + size * 0.02, size * 0.045, size * (0.05 + 0.05 * Math.min(1, Math.max(jelly.wide, jelly.tall) - 1)), jelly.angle, 0, TAU);
+      pen.fill();
+    } else if (sad) {
+      pen.arc(mouth.x, mouth.y + size * 0.09, size * 0.07, Math.PI * 1.2 + jelly.angle, Math.PI * 1.8 + jelly.angle);
+      pen.stroke();
+    } else if (happy) {
+      pen.fillStyle = INK;
+      pen.arc(mouth.x, mouth.y - size * 0.015, size * 0.085, jelly.angle, Math.PI + jelly.angle);
+      pen.closePath();
+      pen.fill();
+    } else {
+      pen.arc(mouth.x, mouth.y - size * 0.05, size * (0.07 + 0.025 * light), Math.PI * 0.18 + jelly.angle, Math.PI * 0.82 + jelly.angle);
+      pen.stroke();
+    }
+  }
+
+  // ------------------------------------------------------------------ the iris
+
+  // The same star the game's screens close and open through (JellyIris). Closing: it shrinks onto the jelly, waits a blink, snaps shut.
+  // Opening: it pops up small and grows until the whole game shows. With reduced motion the picture fades instead.
+  // Slower than the game's: it is seen once per visit, and an Android phone goes to full screen and turns behind it.
+  var SHRINK = 0.34, PEEK = 0.22, SNAP = 0.12, POP = 0.2, GROW = 0.42, FADE = 0.25;
+
+  function farCorner(x, y) {
+    return Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) / 0.62 * 1.03;
+  }
+
+  function stepIris(dt) {
+    iris.clock += dt;
+    var t = iris.clock, full = farCorner(jelly.midX, jelly.midY), peek = radius * 2.1, e;
+    iris.shade = 0;
+    iris.turn = 0;
+    if (calm) {
+      e = Math.min(1, t / FADE);
+      iris.radius = full;
+      iris.shade = iris.opens ? 1 - e : e;
+      if (t >= FADE) return endIris();
+      return;
+    }
+    if (!iris.opens) {
+      if (t < SHRINK) {
+        e = 1 - Math.pow(1 - t / SHRINK, 3);
+        iris.radius = full + (peek - full) * e;
+        iris.turn = -0.31 * e;
+      } else if (t < SHRINK + PEEK) {
+        e = Math.sin(Math.PI * (t - SHRINK) / PEEK);
+        iris.radius = peek * (1 + 0.08 * e);
+        iris.turn = -0.31 + 0.09 * e;
+        joy = Math.max(joy, 0.1);
+      } else {
+        e = Math.min(1, (t - SHRINK - PEEK) / SNAP);
+        iris.radius = peek * (1 - e * e);
+        iris.turn = -0.31 - 0.17 * e;
+        if (e >= 1) endIris();
+      }
+      return;
+    }
+    if (t < POP) {
+      e = t / POP - 1;
+      iris.radius = peek * Math.max(0, 1 + 2.2 * e * e * e + 1.2 * e * e);
+      iris.turn = -0.31 * e;
+    } else {
+      e = Math.min(1, (t - POP) / GROW);
+      iris.radius = peek + (full - peek) * e * e * (1.4 - 0.4 * e);
+      iris.turn = -0.14 * e;
+      if (e >= 1) endIris();
+    }
+  }
+
+  function endIris() {
+    var done = iris.done;
+    if (!iris.opens) shut = true;
+    iris.radius = iris.opens ? 1e5 : 0;
+    iris.shade = iris.opens ? 0 : 1;
+    iris.ended = true;
+    iris.done = null;
+    if (done) done();
+  }
+
+  function drawIris() {
+    pen.fillStyle = iris.opens ? "#000" : DARK; // it closes to our blue, which turns to black meanwhile (style.css)
+    if (iris.ended || iris.shade > 0) {
+      pen.globalAlpha = iris.shade;
+      pen.fillRect(0, 0, width, height);
+      pen.globalAlpha = 1;
+      return;
+    }
+    pen.beginPath();
+    pen.rect(0, 0, width, height);
+    for (var i = 0; i <= 80; i++) {
+      var angle = i / 80 * TAU, r = iris.radius * starOutline(angle), x = jelly.midX + Math.sin(angle + iris.turn) * r, y = jelly.midY - Math.cos(angle + iris.turn) * r;
+      if (i) pen.lineTo(x, y);
+      else pen.moveTo(x, y);
+    }
+    pen.closePath();
+    pen.fill("evenodd");
+  }
+
+  // ------------------------------------------------------------------ frames
+
+  function draw() {
+    pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+    pen.clearRect(0, 0, width, height);
+    // Behind the shut iris there is only the game.
+    if (!shut) {
+      drawSky();
+      drawStar();
+      drawBits();
+    }
+    if (iris) drawIris();
+  }
+
+  function play() {
+    if (running || gone) return;
+    before = env.performance.now();
+    running = env.requestAnimationFrame(frame);
+  }
+
+  function frame(now) {
+    if (!running) return;
+    running = env.requestAnimationFrame(frame);
+    var passed = Math.min(0.05, Math.max(0, (now - before) / 1000)), from = env.performance.now();
+    before = now;
+    think(passed);
+    draw();
+    frames++;
+    if (iris && iris.ended && !iris.opens) {
+      // Shut: the game needs the processor now. open() goes on from here.
+      env.cancelAnimationFrame(running);
+      running = 0;
+    }
+    spent += (env.performance.now() - from - spent) * 0.05;
+    // A phone that cannot keep up gets fewer pixels and fewer lights, once.
+    slow = passed > 0.024 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow > 80 && !plain) {
+      plain = true;
+      ratio = Math.min(ratio, 1);
+      size();
+    }
+  }
+
+  function size() {
+    paper.width = Math.round(width * ratio);
+    paper.height = Math.round(height * ratio);
+  }
+
+  return {
+    /** The window has this size now (CSS pixels). The star comes along. */
+    resize: function (toWidth, toHeight, toRatio) {
+      if (gone || toWidth === width && toHeight === height && toRatio === ratio) return;
+      var oldWidth = width, oldHeight = height;
+      width = Math.max(1, toWidth);
+      height = Math.max(1, toHeight);
+      ratio = plain ? 1 : toRatio;
+      radius = Math.max(46, Math.min(130, Math.min(width * 0.2, height * 0.17)));
+      size();
+      paintSky();
+      placeStars();
+      jelly.minX = jelly.minY = 3;
+      jelly.maxX = width - 3;
+      jelly.maxY = height - 3;
+      jelly.size = radius * grow;
+      jelly.homeX = width / 2;
+      jelly.homeY = homeHeight();
+      if (oldWidth <= 1) jelly.place(jelly.homeX, jelly.homeY);
+      else jelly.place(jelly.midX * width / oldWidth, jelly.midY * height / oldHeight);
+      if (!running) draw();
+    },
+
+    play: play,
+
+    /** Nothing of it is left: no frame, no picture in memory. */
+    stop: function () {
+      if (running) env.cancelAnimationFrame(running);
+      running = 0;
+      gone = true;
+      finger = null;
+      sky.width = sky.height = paper.width = paper.height = 0;
+      glow = null;
+      stars = [];
+      bits = [];
+    },
+
+    press: press,
+    drag: drag,
+    lift: lift,
+
+    /** How much light is in it, 0..1. It never sinks; every tenth rings softly, a step higher each time. */
+    fill: function (share) {
+      wantLight = Math.max(wantLight, Math.min(1, share));
+      var now = Math.floor(wantLight * 10 + 1e-6);
+      if (now > tenth) {
+        if (tenth > 0 && !iris) {
+          synth.note("star", now - 1, 0.35);
+          scatter(jelly.midX, jelly.midY, 3, 80, GOLD, radius * 0.8);
+        }
+        tenth = now;
+      }
+    },
+
+    /** "wait" while it loads, "ready" when it may be pressed, "sad" when something went wrong. */
+    feel: function (how) {
+      if (mood === how) return;
+      mood = how;
+      moodAt = clock;
+      if (how === "ready") {
+        wantLight = 1;
+        if (!calm) {
+          jelly.push(0, -240);
+          jelly.puff(300);
+        }
+        scatter(jelly.midX, jelly.midY, 14, 210, null, radius * 0.8);
+        synth.run("star", [0, 2, 4, 5], 0.5, 0.09, 0);
+        idleAt = clock + 2.6;
+      }
+      jelly.wantTall = how === "sad" ? 0.94 : 1;
+      jelly.wantWide = how === "sad" ? 1.03 : 1;
+    },
+
+    /** The press that starts the game: it swells with light and hums up. */
+    swell: function () {
+      lift();
+      jelly.wantWide = jelly.wantTall = 1;
+      wantGrow = calm ? 1 : 1.32;
+      freeAt = -1;
+      wantLight = 1;
+      joy = 2;
+      synth.run("boing", [0, 2, 4], 0.7, 0.07, 0);
+      synth.run("star", [5, 7, 9, 10], 0.55, 0.08, 0.14);
+      scatter(jelly.midX, jelly.midY, 22, 330, null, radius * 0.9);
+    },
+
+    /** Closes the picture onto the star; `done` when all is dark. */
+    close: function (done) { iris = { clock: 0, opens: false, radius: 0, turn: 0, shade: 0, done: done, ended: false }; },
+
+    /** Opens it again: what lies under the page shows. */
+    open: function (done) {
+      shut = true;
+      jelly.place(width / 2, homeHeight());
+      iris = { clock: 0, opens: true, radius: 0, turn: 0, shade: calm ? 1 : 0, done: done, ended: false };
+      draw(); // black at once
+      play();
+    },
+
+    /** Pokes since the page opened (debug read-out and the tests). */
+    read: function () {
+      return {
+        frames: frames, frameMs: Math.round(spent * 100) / 100, light: Math.round(light * 100) / 100, mood: mood, pokes: pokes, plain: plain,
+        at: Math.round(jelly.midX) + "," + Math.round(jelly.midY), lights: bits.length, shut: shut
+      };
+    }
+  };
+}
+
+// The page itself: what is fetched, what is said, when the player may press, how the page becomes the game, and what happens when
+// something goes wrong.
+//
+// The way of a visit: the parts that are missing are fetched (parts.js), the code is compiled meanwhile (engine.js), Unity starts
+// behind the night, the game loads its first screen and says so, the star says "tap to start". That press wakes the sound, takes an
+// Android phone to full screen, and only then does the game begin. The night closes like an iris onto the star. Behind it the game starts,
+// dark behind a star of its own (JellyHub.Iris); in that moment the page lifts its dark, and the game's star opens. For a build that does
+// not know this page, the page opens the iris itself. The songs are fetched last, while Unity starts and the player plays (songs.js).
+
+/**
+ * @param env  the window
+ * @param game the manifest of make_pages.py: {version, folder, company, product, productVersion, waitsForPage, files}
+ */
+function startPage(env, game) {
+  var document = env.document, session = drawer(env, "sessionStorage"), memory = drawer(env, "localStorage");
+  var LANGUAGE = "little-galaxia language", DEATHS = "little-galaxia deaths", RELOADED = "little-galaxia reloaded";
+  var TURNED = "little-galaxia turned", CLEANED = "little-galaxia cleaned";
+  function byId(id) { return document.getElementById(id); }
+  function now() { return env.performance.now(); }
+
+  var eyes = lookAtCard(env);
+  game = forCard(game, eyes.reads); // from here on there is one kind of pictures
+
+  var night = byId("night"), canvas = byId("unity-canvas"), go = byId("go"), say = byId("say"), bar = byId("bar"), line = byId("line"), gem = byId("gem");
+  var amount = byId("amount"), note = byId("note"), wide = byId("wide"), hint = byId("hint"), card = byId("card"), wait = byId("wait");
+  var home = lookAtHome(env);
+  if (home.advice === "home") {
+    home.advice = "";
+    hasPlayed(env).then(function (played) { if (!played) home.advice = "home"; });
+  }
+  var debug = /[?&]debug\b/.test(env.location.search), calm = !!(env.matchMedia && env.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // Starts that ended without a goodbye (a phone that ran out of memory reloads the page by itself): the next one is lighter.
+  var deaths = Number(session.get(DEATHS)) || 0, light = deaths > 0 || env.navigator.deviceMemory <= 2;
+
+  // loading, waking (Unity starts), ready (waits for the press), closing, dark, opening, playing, failed
+  var state = "loading", words = null, log = [];
+  var weight = 0.8, looked = false, nothingMissing = false, share = 0, unpacked = 0, compiled = false, allHereAt = 0, engineAt = 0, hub = 0;
+  var movedAt = now(), movedGot = 0, offline = false, instance = null, gameReady = false, gameShown = false, frames = 0;
+  var finger = null, trapped = "", watching = 0, clock = 0, pads = 0, hintClock = 0, hintSays = "", hintSince = 0;
+  var backServed = false; // the back key closed something in the game
+  var refill = false; // a phone has lost its full screen: the next press asks for it again
+  var paid = 0; // Stardust of a run that was cut off at the last visit: the player has not been told of it yet
+  var unsaved = ""; // why the player has to know that nothing is stored: "unread" or "unsaved"
+  var unseen = false, alive = ""; // for `trap`: the tab was left since the look was set; how far the game was then
+  var byPad = false; // a pad's button has started the game: for a browser that is no press, and only a press may wake the sound
+  var quiet = 0, tickedAt = 0, lastSign = ""; // how long nothing has come of the start
+
+  function mark(what) { log.push([Math.round(now()), what]); }
+
+  // ------------------------------------------------------------------ the parts of the page
+
+  var ears = makeEars(env), synth = makeSynth(env), toy = null, unpack = makeUnpacker(env);
+  var parts = makeParts(env, game, {
+    // "Slow" is less than half a megabyte in 25 seconds: a line that drips is as good as none.
+    changed: function () {
+      var bytes = parts ? parts.amount() : { got: 0, all: 0 };
+      if (bytes.got < movedGot + Math.min(5e5, bytes.all / 100)) return;
+      movedGot = bytes.got;
+      movedAt = now();
+    },
+    offline: function (is) {
+      offline = is;
+      movedAt = now();
+    }
+  });
+  var songs = makeSongs(env, parts);
+  var engine = makeEngine(env, game, parts, unpack, {
+    unpacked: function (how) {
+      if (how >= 1 && unpacked < 1) mark("data unpacked");
+      unpacked = how;
+    },
+    compiled: function () {
+      compiled = true;
+      mark("code compiled");
+    },
+    engine: function () { },
+    fail: fail
+  });
+  var stage = makeStage(env, byId("stage"), canvas, light, function (width, height, turned) {
+    withToy(function (t) { t.resize(width, height, light ? 1 : Math.min(2, env.devicePixelRatio || 1)); });
+    if (hintSays === "turn" && !turned) tellShortly("");
+  });
+  var pace = makePace(env, stage.coarsen);
+
+  // The star is a toy: whatever goes wrong with it must not keep anybody from the game.
+  function withToy(what) {
+    try {
+      if (toy) return what(toy);
+    } catch (e) {
+      env.console.warn("Little Galaxia: the star stumbled:", e);
+      toy = null;
+    }
+    return null;
+  }
+
+  // ------------------------------------------------------------------ words
+
+  function speak(language) {
+    page.speaks = language;
+    words = TEXTS[language];
+    document.documentElement.lang = words.lang;
+    go.textContent = stage.isTouch ? words.tap : words.click;
+    wide.textContent = home.ways.length ? words.outside : words.wide;
+    hint.querySelector("button").setAttribute("aria-label", words.close);
+    card.querySelector("button").textContent = words.again;
+  }
+
+  function put(element, text) {
+    if (element.textContent !== text) element.textContent = text;
+  }
+
+  /** What is going on, in one line. */
+  function news() {
+    if (!looked) return now() < 800 ? "" : words.load; // whether to say "welcome back" is known in a moment
+    if (nothingMissing && (readyShare() < 0.6 || now() - allHereAt < 1200)) return words.back;
+    if (!allHereAt) return words.load;
+    if (unpacked < 1) return words.unpack;
+    return !instance ? words.wake : words.soon;
+  }
+
+  function smallNews() {
+    // What the player should know before the first press of all: how slow it will be, and where the progress may get lost.
+    var advice = eyes.byHand ? words.crawl : home.advice === "inside" && !home.ways.length ? words.inside + "\n" + words.menu : home.advice ? words[home.advice] : "";
+    if (state === "ready") return stage.isTurned() && home.advice !== "inside" && home.advice !== "menu" ? words.turn : advice;
+    if (!allHereAt) return offline ? words.offline : now() - movedAt > 25000 ? words.slow : advice;
+    return advice || (!nothingMissing && now() - allHereAt > 14000 ? words.long : "");
+  }
+
+  /** Out of another app's window and into the browser: by the addresses that this app knows, else by the player's own hand. */
+  function leaveApp() {
+    var ways = home.ways.slice();
+    (function next() {
+      if (document.hidden || state !== "loading" && state !== "waking" && state !== "ready") return; // it has worked, or the player stays
+      var way = ways.shift();
+      if (!way) return void (home.advice = "menu");
+      mark("into the browser");
+      env.location.href = way;
+      env.setTimeout(next, 1500);
+    })();
+  }
+
+  // ------------------------------------------------------------------ progress
+
+  // Something that cannot be measured goes on all the same, slower and slower, and is done when it is done.
+  function creep(from, seconds) { return from ? 0.92 * (1 - Math.exp((from - now()) / 1000 / seconds)) : 0; }
+
+  /** How much of what comes after the download is done. */
+  function readyShare() {
+    var last = game.waitsForPage ? Math.max(hub, instance ? creep(engineAt, 12) : 0) : 1;
+    return 0.3 * unpacked + 0.25 * (compiled ? 1 : creep(allHereAt, 6)) + 0.2 * (instance ? 1 : creep(engineAt, 4)) +
+      0.25 * (gameReady ? 1 : instance ? last : 0);
+  }
+
+  /**
+   * Unity does not begin before the browser has opened its database (the player's save lies there), and a browser whose storage hangs never
+   * answers: a night without end. Everything is here then, and nothing comes of it. Only time in which the page itself could move
+   * counts: a phone that is busy with building the game does not tick. (After an exception `trap` decides.)
+   */
+  function standsStill() {
+    var time = now(), sign = unpacked + " " + compiled;
+    quiet = state === "waking" && !instance && !watching && sign === lastSign && !document.hidden ? quiet + Math.min(200, time - tickedAt) : 0;
+    tickedAt = time;
+    lastSign = sign;
+    return quiet > (compiled && unpacked >= 1 ? 25000 : 90000);
+  }
+
+  function tick() {
+    if (state !== "loading" && state !== "waking" && state !== "ready") return;
+    if (standsStill()) {
+      var still = new Error("everything is here, but the game does not start");
+      still.kind = "still";
+      return fail(still);
+    }
+    var bytes = parts.amount(), here = bytes.all ? bytes.got / bytes.all : 1, goal = state === "ready" ? 1 : weight * here + (1 - weight) * readyShare();
+    share = Math.max(share, share + (goal - share) * 0.3);
+    if (goal > 0.999 && share > 0.99) share = 1;
+    line.style.transform = "scaleX(" + share.toFixed(4) + ")";
+    gem.style.transform = "translateX(" + (share * 100).toFixed(2) + "%)";
+    bar.setAttribute("aria-valuenow", Math.round(share * 100));
+    withToy(function (t) { t.fill(share); });
+    put(say, news());
+    put(note, smallNews());
+    put(amount, looked && !allHereAt && !nothingMissing ? words.mb.replace("{0}", Math.floor(bytes.got / 1e6)).replace("{1}", Math.ceil(bytes.all / 1e6)) : "");
+    if (debug) showDebug();
+  }
+
+  // ------------------------------------------------------------------ loading
+
+  async function load() {
+    if (deaths > 1) {
+      // Twice in a row the tab died while the game started: say so before it happens again.
+      await showCard("memory", "the tab closed itself " + deaths + " times while the game started");
+      session.set(DEATHS, deaths = 1);
+    }
+    await parts.open();
+    var bytes = parts.amount(), missing = 1 - bytes.got / bytes.all;
+    looked = true;
+    nothingMissing = missing === 0;
+    weight = nothingMissing ? 0 : 0.15 + 0.65 * missing;
+    movedAt = now();
+    movedGot = bytes.got;
+    try {
+      if (!memory.get(CLEANED) && env.indexedDB) {
+        // The page before this one let Unity keep the whole download in a database of its own. Nobody reads that any more. (The
+        // player's save is in another one, "/idbfs".)
+        env.indexedDB.deleteDatabase("UnityCache");
+        memory.set(CLEANED, 1);
+      }
+    } catch (e) {
+      // a page that may not keep anything (Safari with all cookies blocked) has nothing to throw away
+    }
+    mark("kept " + Math.round(bytes.got / 1e6) + " of " + Math.round(bytes.all / 1e6) + " MB");
+    engine.compile();
+    for (;;) {
+      try {
+        await parts.fetchAll();
+        break;
+      } catch (e) {
+        if (e.kind !== "network") throw e;
+        if (state === "failed") return; // its card is up already
+        mark("line broke: " + e.message);
+        await showCard("network", e.message);
+        movedAt = now();
+      }
+    }
+    if (state === "failed") return; // the code could not be made ready meanwhile: the card is up
+    allHereAt = now();
+    mark("everything is here");
+    songs.begin(light || !!(env.navigator.connection && env.navigator.connection.saveData)).catch(function () { });
+    state = "waking";
+    engineAt = now();
+    session.set(DEATHS, deaths + 1);
+    instance = await engine.start(canvas, {
+      devicePixelRatio: stage.pixelRatio(),
+      errorHandler: function (message) {
+        trap(message);
+        return true; // else Unity's loader shows a message box
+      },
+      showBanner: function (message, type) {
+        if (type === "error") fail(new Error(message));
+        else env.console.warn("Little Galaxia: " + message);
+      },
+      postMainLoop: function () {
+        frames++;
+        if (state === "playing") pace.frame();
+      }
+    });
+    mark("engine runs");
+    if (watching) watch(); // something was thrown on the way here: from now on its frames tell
+    stage.follow(instance);
+    if (!game.waitsForPage) {
+      // A build that does not know this page starts its opening at once: it is held until the press.
+      instance.Module.pauseMainLoop();
+      openGate();
+    } else if (gameReady) {
+      openGate();
+    } else {
+      openGateAnyway();
+    }
+  }
+
+  /**
+   * A game that never says it is ready: better a press too early than none. But only when nothing has come of it for 25 seconds in which it
+   * could move: in a hidden tab it stands still, and somebody who presses then looks into the dark until all is loaded.
+   */
+  function openGateAnyway() {
+    var still = 0, far = hub;
+    (function count() {
+      if (state !== "waking" || gameReady) return;
+      if (hub > far) still = 0;
+      else if (!document.hidden) still++;
+      far = hub;
+      if (still > 25) return openGate();
+      env.setTimeout(count, 1000);
+    })();
+  }
+
+  /** Everything is there: the star may be pressed. */
+  function openGate() {
+    if (state !== "waking" || !instance) return;
+    state = "ready";
+    gameReady = true;
+    mark("ready");
+    withToy(function (t) { t.feel("ready"); });
+    night.className = "ready";
+    say.hidden = true;
+    go.hidden = false;
+    pads = env.setInterval(function () {
+      var all = env.navigator.getGamepads ? env.navigator.getGamepads() : [];
+      for (var i = 0; i < all.length; i++) {
+        if (!all[i] || !all[i].buttons.some(function (button) { return button.pressed; })) continue;
+        page.finger = false;
+        byPad = true;
+        return begin();
+      }
+    }, 100);
+    tick();
+  }
+
+  /** The press that starts the game. Runs inside it, so sound and full screen are allowed. */
+  function begin() {
+    if (state !== "ready") return;
+    state = "closing";
+    mark("pressed");
+    env.clearInterval(pads);
+    ears.wake();
+    synth.wake();
+    stage.settleDown();
+    withToy(function (t) { t.swell(); });
+    env.setTimeout(function () { withToy(function (t) { t.close(dark); }); }, calm ? 80 : 430);
+    env.setTimeout(dark, 2600); // in case nothing is drawn (the tab was left in this very moment)
+  }
+
+  /** The iris is shut: now the game may begin, unseen. */
+  function dark() {
+    if (state !== "closing") return;
+    state = "dark";
+    mark("dark");
+    night.className = "shut";
+    env.clearInterval(clock);
+    stage.begin();
+    page.started = true;
+    guardBack();
+    canvas.focus({ preventScroll: true });
+    if (!game.waitsForPage) instance.Module.resumeMainLoop();
+
+    // Its picture is there when it says so. A build that cannot say it: when its frames come regularly again. (Whoever has left the tab in
+    // this moment gave the game no frames either: that time does not count.)
+    var from = now(), last = from, waited = 0, smooth = 0, seen = frames;
+    (function look() {
+      if (state !== "dark") return;
+      var time = now();
+      smooth = time - last < 120 && frames > seen ? smooth + 1 : 0;
+      waited += Math.min(200, time - last);
+      seen = frames;
+      last = time;
+      if (gameShown) return uncover();
+      if (!game.waitsForPage && time - from > 1500 && smooth > 24 || waited > 14000) return open();
+      env.requestAnimationFrame(look);
+    })();
+  }
+
+  /** The game stands there in the dark, about to open its own star: the page goes at once, and tidies up when that star is open. */
+  function uncover() {
+    if (state !== "dark") return;
+    state = "opening";
+    mark("picture");
+    night.className = "gone";
+    env.setTimeout(play, 700);
+  }
+
+  /** Nobody else opens the picture: the star does. */
+  function open() {
+    if (state !== "dark") return;
+    state = "opening";
+    mark("picture");
+    night.className = "open";
+    withToy(function (t) { t.open(play); });
+    env.setTimeout(play, 2000);
+    if (!toy) play();
+  }
+
+  /** The page is out of the way. */
+  function play() {
+    if (state !== "opening") return;
+    state = "playing";
+    mark("playing");
+    withToy(function (t) { t.stop(); });
+    toy = null;
+    synth.end();
+    night.parentNode.removeChild(night);
+    engine.tidy();
+    parts.tidy();
+    // "Please do not throw our parts away when the disk is full." Firefox would ask the player about it, so there we do not.
+    if (env.navigator.storage && env.navigator.storage.persist && !/Firefox/.test(env.navigator.userAgent)) {
+      env.navigator.storage.persist().catch(function () { });
+    }
+    if (unsaved) {
+      tellShortly(unsaved);
+    } else if (paid) {
+      tellPaid();
+    } else if (byPad && ears.read().indexOf("suspended") >= 0) {
+      tellShortly("sound");
+    } else if (stage.isTurned() && !memory.get(TURNED)) {
+      tellShortly("turn");
+      memory.set(TURNED, 1);
+    }
+    env.setTimeout(aGoodEnd, 15000);
+    env.console.info("Little Galaxia " + game.version + ": " + log.map(function (row) { return row[0] + " ms " + row[1]; }).join(", "));
+  }
+
+  // ------------------------------------------------------------------ the game and the page
+
+  var page = env.littleGalaxiaPage = {
+    /** False while the page waits for its press: the game's boot asks for it (LittleGalaxiaWebPage.jslib). */
+    started: false,
+
+    /** It was a finger that pressed, no mouse, key or pad: the game then draws no mouse pointer of its own. */
+    finger: false,
+    version: game.version,
+
+    /** The language the page speaks (a LocaleRegistry id): what the game takes at its first launch. */
+    speaks: "english",
+
+    /**
+     * The game says how far it is. 0: loading its first screen (value 0..1), 1: ready to begin, 2: its picture is there. Later on, 3: the
+     * next screen is being loaded (1) or there (0), 4: the back key just now has closed something in the game, 5: a run that was cut off at
+     * the last visit (the browser had thrown the page away) has paid so much Stardust.
+     */
+    hear: function (what, value) {
+      if (what === 0) hub = Math.max(hub, Math.min(1, value));
+      if (what === 1 && !gameReady) {
+        gameReady = true;
+        mark("game ready");
+        openGate();
+      }
+      if (what === 2) {
+        gameShown = true;
+        uncover();
+      }
+      if (what === 3) wait.hidden = !value;
+      if (what === 4) backServed = true;
+      if (what === 5) {
+        paid = value;
+        if (state === "playing" && !unsaved) tellPaid();
+      }
+    },
+
+    /** The options' FULL SCREEN row. (Switched off there, it stays off.) */
+    fill: function (on) {
+      refill = false;
+      return stage.fullScreen(on);
+    },
+
+    /** Unity loads a clip for the browser's own player: is it one of the songs that come after the start? */
+    song: songs.clip,
+
+    /** The game's language: the page's words from now on, and at the next visit. */
+    language: function (id) {
+      if (!Object.prototype.hasOwnProperty.call(TEXTS, id)) return;
+      memory.set(LANGUAGE, id);
+      // (The card of something that went wrong has a word of its own on its button.)
+      if (id !== page.speaks && card.hidden) speak(id);
+    },
+
+    /**
+     * What became of the player's save in the browser (LittleGalaxiaWebStorage.jspre). "unread": it cannot be read. True means that the page
+     * starts over; else the game goes on, and nothing is stored in this visit. "unsaved": nothing can be stored at the moment; "saved": now it
+     * can again. "older": another tab has gone on from the same save, this one is out of date.
+     */
+    storage: function (what, text) {
+      mark("storage: " + what + (text ? ", " + text : ""));
+      // (Where the browser keeps nothing at all, the next start would not find more.)
+      var keeps = parts.read().shelf !== "no";
+      if (what === "unread" && keeps && startOver()) return true;
+      if (what === "older") {
+        var older = new Error("another tab has stored a newer save");
+        older.kind = "older";
+        fail(older);
+      } else if (what === "saved") {
+        if (hintSays === "unread" || hintSays === "unsaved") tellShortly("");
+        unsaved = "";
+      } else {
+        unsaved = what === "unread" && keeps ? "unread" : "unsaved";
+        if (state === "playing") tellShortly(unsaved);
+      }
+      return false;
+    },
+
+    /** Everything the page knows about itself (?debug shows it on the screen). */
+    read: function () {
+      var heap = instance && instance.Module.HEAP8, used = env.performance.memory, store = instance && instance.Module.littleGalaxiaStore;
+      return {
+        version: game.version, state: state, share: Math.round(share * 1000) / 1000, frames: frames, light: light, deaths: deaths, calm: calm, painter: eyes.painter, reads: eyes.reads,
+        parts: parts.read(), songs: songs.read(), unpack: unpack.way(), stage: stage.read(), pace: pace.read(), sound: ears.read(), toy: toy && toy.read(),
+        store: store ? store.read() : null,
+        heapMB: heap ? Math.round(heap.length / 1048576) : 0, pageMB: used ? Math.round(used.usedJSHeapSize / 1048576) : 0,
+        trapped: trapped, log: log
+      };
+    }
+  };
+
+  /** Tells the game something (SceneController). A build that does not know the page is left alone. */
+  function tell(method) {
+    if (!instance || !game.waitsForPage || !page.started || state === "failed") return;
+    try {
+      instance.SendMessage("SceneController", method);
+    } catch (e) {
+      env.console.warn("Little Galaxia: " + method + ": " + e);
+    }
+  }
+
+  /** Whoever plays for a while, or leaves, did not crash. A failure that asked for a lighter start keeps its note until that start. */
+  function aGoodEnd() {
+    if (state !== "failed") session.set(DEATHS, null);
+  }
+
+  function seenChanged() {
+    // The small line's time stands still while nobody can read it, and begins anew. (Not the one's about leaving: it is up as long as the
+    // second press counts.)
+    if (hintSays && hintSays !== "leave") startLine();
+    if (document.hidden) {
+      unseen = true;
+      ears.hush();
+      aGoodEnd();
+      tell("OnPageHidden");
+    } else if (state !== "failed") {
+      ears.unhush();
+      lookAtStore();
+      env.setTimeout(lookAtStore, 1500); // the tab that was just left may still be storing
+    }
+  }
+
+  /** Has another tab gone on from the same save meanwhile? The store looks, and says so by itself (`storage`). */
+  function lookAtStore() {
+    var store = instance && state !== "failed" && instance.Module.littleGalaxiaStore;
+    if (store) store.sync("");
+  }
+
+  // A swipe from the edge or the back key would throw the player out in the middle of a battle. It closes what stands open in the game
+  // (a panel, the options). Where nothing does, the first one only pauses, and one more within three seconds is the browser's own: it
+  // leaves, or closes the page when nothing lies before it.
+  function guardBack() {
+    if (!stage.isTouch) return;
+    var again = 0, guard = function () { env.history.pushState({ littleGalaxia: true }, ""); };
+    try {
+      // (A page that was loaded again still stands on its guard of before: with a second one the first back key would do nothing.)
+      if (!(env.history.state && env.history.state.littleGalaxia)) guard();
+    } catch (e) {
+      return;
+    }
+    env.addEventListener("popstate", function (event) {
+      if (event.state) return; // forward again: the guard stands there already
+      env.clearTimeout(again);
+      backServed = false;
+      tell("OnPageBack"); // (its answer comes before this returns)
+      if (backServed) return guard();
+      tellShortly("leave");
+      again = env.setTimeout(guard, LINES.leave.stays);
+    });
+  }
+
+  function tellPaid() {
+    tellShortly("paid", paid);
+    paid = 0;
+  }
+
+  // The small lines over the game's head: how long each one stays, and how long it withstands a press (without a number no press sends it
+  // away). In milliseconds.
+  var LINES = {
+    unsaved: { stays: 14000, stands: 6000 }, unread: { stays: 14000, stands: 6000 }, paid: { stays: 10000, stands: 2500 }, sound: { stays: 12000, stands: 0 },
+    turn: { stays: 9000 }, leave: { stays: 3000 }
+  };
+
+  /** A small line over the game; none for "". At its head: at its foot stand the way back of every panel and the cat of the pause menu. */
+  function tellShortly(what, amount) {
+    env.clearTimeout(hintClock);
+    hintSays = what;
+    hint.hidden = !what;
+    if (!what) return;
+    hint.querySelector("span").textContent = amount === undefined ? words[what] : words[what].replace("{0}", Math.round(amount).toLocaleString("en-US"));
+    startLine();
+  }
+
+  /** The time of the line that is up begins; in a hidden page not before that is seen again. */
+  function startLine() {
+    env.clearTimeout(hintClock);
+    hintSince = now();
+    if (!document.hidden) hintClock = env.setTimeout(function () { tellShortly(""); }, LINES[hintSays].stays);
+  }
+
+  /** Whoever presses goes on, and the line is in the way: it goes too, but not before one could read it. */
+  function passLine() {
+    var line = LINES[hintSays], left = line && line.stands - (now() - hintSince);
+    if (left <= 0) return tellShortly("");
+    if (!(left > 0)) return; // none is there, or one that stays
+    env.clearTimeout(hintClock);
+    hintClock = env.setTimeout(function () { tellShortly(""); }, left);
+  }
+
+  // ------------------------------------------------------------------ when something goes wrong
+
+  function kindOf(error) {
+    var text = String(error && error.message || error);
+    if (error && error.kind) return error.kind;
+    if (/memory|allocation|array buffer|array length|enlarge/i.test(text)) return "memory";
+    if (/webgl/i.test(text)) return "webgl";
+    return "crash";
+  }
+
+  function fail(error) {
+    if (state === "failed") return;
+    var kind = kindOf(error), text = String(error && error.message || error);
+    mark("failed (" + kind + "): " + text);
+    env.console.error("Little Galaxia:", error);
+    state = "failed";
+    session.set(DEATHS, kind === "memory" ? Math.max(1, deaths) : null);
+    // A file is gone, because a new version was put online while this page was open (its page knows the new names); or a start stands still.
+    if ((kind === "release" || kind === "still") && startOver()) return;
+    ears.hush();
+    // This one still runs, and must not go on: nothing of it could be stored.
+    if (kind === "older" && instance && instance.Module.pauseMainLoop) instance.Module.pauseMainLoop();
+    showCard(kind === "still" ? "crash" : kind, kind === "older" ? "" : text).then(refresh);
+  }
+
+  /**
+   * Some things go away by themselves when the page is loaded again. Once per version, and only if the page can remember that it did so: else it
+   * would never end.
+   */
+  function startOver() {
+    if (session.get(RELOADED) === game.version) return false;
+    session.set(RELOADED, game.version);
+    if (session.get(RELOADED) !== game.version) return false;
+    state = "failed";
+    session.set(DEATHS, null);
+    refresh();
+    return true;
+  }
+
+  /** Loads the page again, past the browser's copy of it: that may be ten minutes old and ask for files that are gone. */
+  function refresh() {
+    var again = function () { env.location.reload(); };
+    env.fetch(env.location.href, { cache: "reload" }).then(again, again);
+    env.setTimeout(again, 4000);
+  }
+
+  /** Shows the card. The promise ends with "try again"; for a broken line also as soon as the device is online again. */
+  function showCard(kind, technical) {
+    return new Promise(function (yes) {
+      var button = card.querySelector("button");
+      function done() {
+        if (button.onclick !== done) return env.removeEventListener("online", done); // another card has taken its place
+        card.hidden = true;
+        button.onclick = null;
+        button.textContent = words.again;
+        env.removeEventListener("online", done);
+        withToy(function (t) { t.feel("wait"); });
+        yes();
+      }
+      card.querySelector("h2").textContent = words[kind][0];
+      card.querySelector("p").textContent = words[kind][1];
+      card.querySelector(".text").textContent = technical.slice(0, 400);
+      button.textContent = words[kind][2] || words.again;
+      card.hidden = false;
+      button.onclick = done;
+      button.focus();
+      if (kind === "network") env.addEventListener("online", done);
+      withToy(function (t) { t.feel("sad"); });
+    });
+  }
+
+  /**
+   * An exception came out of the game (or out of somebody else's script: the page cannot tell). Most are harmless; the game has really stopped
+   * if it has not drawn a frame since the last one, two seconds later. Before the engine runs there are no frames: then it has stopped if
+   * nothing else has come of the start either, for as long as the slowest step may take. A tab that is left meanwhile has no frames either
+   * way: it is judged after a whole such time in which it was seen.
+   */
+  function trap(message) {
+    trapped = String(message).slice(0, 400);
+    env.console.error("Little Galaxia: " + trapped);
+    // One after another without a sign of life between them: the look at the first of them is the look at all.
+    if (engineAt && !(watching && alive === signOfLife())) watch();
+  }
+
+  function signOfLife() { return [frames, !!instance, unpacked, compiled].join(); }
+
+  function watch() {
+    var seen = frames;
+    env.clearTimeout(watching);
+    alive = signOfLife();
+    unseen = document.hidden;
+    watching = env.setTimeout(function () {
+      watching = 0;
+      if (state === "failed") return;
+      if (unseen) return watch();
+      if (frames !== seen) return; // it draws: it is well
+      if (alive !== signOfLife()) return watch(); // no picture yet, but it goes on
+      // (A build that does not know the page is held still until the press.)
+      if (game.waitsForPage || state !== "ready" && state !== "closing") fail(new Error(trapped));
+    }, instance ? 2000 : 90000);
+  }
+
+  // ------------------------------------------------------------------ fingers, mouse, keys
+
+  function place(event) {
+    var box = night.getBoundingClientRect();
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  }
+
+  function mayPoke() { return state === "loading" || state === "waking" || state === "ready"; }
+
+  function listen() {
+    env.addEventListener("pointerdown", function (event) {
+      if (!page.started) page.finger = event.pointerType === "touch";
+    }, true);
+    night.addEventListener("pointerdown", function (event) {
+      synth.wake();
+      if (finger !== null || event.button > 0 || !mayPoke() || event.target.closest && event.target.closest("button")) return;
+      finger = event.pointerId;
+      try {
+        night.setPointerCapture(finger);
+      } catch (e) {
+        // the finger is gone already
+      }
+      var at = place(event);
+      withToy(function (t) {
+        t.drag(at.x, at.y);
+        t.press(at.x, at.y);
+      });
+    });
+    env.addEventListener("pointermove", function (event) {
+      if (!mayPoke() || finger !== null && event.pointerId !== finger) return;
+      var at = place(event);
+      withToy(function (t) { t.drag(at.x, at.y); });
+    });
+    ["pointerup", "pointercancel"].forEach(function (name) {
+      env.addEventListener(name, function (event) {
+        if (finger === null || event.pointerId !== finger) return;
+        finger = null;
+        synth.wake();
+        var was = withToy(function (t) { return t.lift(); });
+        // A tap starts the game wherever it lands. A pull at the star is play.
+        if (name === "pointerup" && (!was || was.far < 18)) begin();
+      });
+    });
+    go.addEventListener("click", begin);
+    wide.addEventListener("click", function () {
+      if (home.ways.length) leaveApp();
+      else stage.fullScreen(!stage.isFull());
+    });
+    hint.querySelector("button").addEventListener("click", function () { tellShortly(""); });
+
+    env.addEventListener("keydown", function (event) {
+      if (event.altKey && event.key === "Enter") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        stage.fullScreen(!stage.isFull());
+        return;
+      }
+      if (state !== "ready" || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.target === wide) return;
+      if (/^(Tab|Shift|Escape|CapsLock|F\d+|Audio.*|Media.*|Unidentified)$/.test(event.key)) return;
+      event.preventDefault();
+      page.finger = false;
+      begin();
+    }, true);
+
+    // Sound may only wake inside a press. Every press counts, for the whole visit: an iPhone puts the sound to sleep again and again.
+    ["pointerup", "touchend", "mousedown", "keydown", "click"].forEach(function (name) {
+      env.addEventListener(name, function (event) {
+        if (document.hidden) return;
+        ears.wake();
+        // (Its own X takes it away with the click, when the press is over: were it gone before, the rest of the press would hit the game.)
+        if (!hint.contains(event.target)) passLine();
+      }, true);
+    });
+
+    // The browser ends the full screen on its own: for a phone's back key or Esc (that press never reaches the game), and whenever another
+    // app comes to the front. The battle pauses then, and the press with which a phone's player goes on brings the full screen back.
+    stage.whenLost(function () {
+      refill = stage.fills;
+      if (state === "playing") tell("OnPageHidden");
+    });
+    ["pointerup", "touchend"].forEach(function (name) {
+      env.addEventListener(name, function () {
+        if (!refill || state !== "playing" || document.hidden) return;
+        refill = false;
+        stage.settleDown().then(function () {
+          if (stage.isWanted() && !stage.isFull()) refill = true; // refused this time
+        });
+      }, true);
+    });
+
+    document.addEventListener("visibilitychange", seenChanged);
+    env.addEventListener("focus", lookAtStore); // two windows side by side: neither is ever hidden
+    env.addEventListener("pagehide", function () {
+      aGoodEnd();
+      tell("OnPageHidden");
+    });
+    env.addEventListener("error", function (event) {
+      if (event.message) trap(event.message);
+    });
+    env.addEventListener("unhandledrejection", function (event) { trap(event.reason && (event.reason.message || event.reason)); });
+    // The phone gave the graphics memory to somebody else. Unity cannot draw on after that.
+    canvas.addEventListener("webglcontextlost", function (event) {
+      event.preventDefault();
+      var lost = new Error("webglcontextlost");
+      lost.kind = "picture";
+      if (instance) fail(lost);
+    });
+  }
+
+  function showDebug() {
+    var box = byId("debug");
+    if (!box) {
+      box = document.createElement("pre");
+      box.id = "debug";
+      byId("stage").appendChild(box);
+      env.setInterval(showDebug, 1000);
+    }
+    var all = page.read(), rows = all.log.map(function (row) { return row[0] + " " + row[1]; });
+    delete all.log;
+    box.textContent = JSON.stringify(all).replace(/,"/g, ', "') + "\n" + rows.join("\n");
+  }
+
+  // ------------------------------------------------------------------ go
+
+  mark("page");
+  speak(pickLanguage(memory.get(LANGUAGE), env.navigator.languages || [env.navigator.language]));
+  stage.guard();
+  listen();
+  try {
+    toy = makeToy(env, byId("sky"), byId("toy"), synth, calm);
+  } catch (e) {
+    toy = null;
+  }
+  stage.layout();
+  withToy(function (t) { t.play(); });
+  wide.hidden = !home.ways.length && (stage.fills || !stage.canFill());
+  clock = env.setInterval(tick, 100);
+  tick();
+  if (!eyes.canDraw || typeof env.WebAssembly !== "object") {
+    var old = new Error("no WebGL 2 or no WebAssembly");
+    old.kind = "webgl";
+    fail(old);
+  } else {
+    load().catch(fail);
+  }
+  return page;
+}
+
+/** One of the browser's two small stores; a page that may not store anything forgets, and that is all. */
+function drawer(env, name) {
+  var store = null;
+  try {
+    store = env[name];
+  } catch (e) {
+    // cookies are blocked
+  }
+  return {
+    get: function (key) {
+      try {
+        return store.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    },
+    /** null takes the key away */
+    set: function (key, value) {
+      try {
+        if (value === null) store.removeItem(key);
+        else store.setItem(key, String(value));
+      } catch (e) {
+        // full, or not allowed
+      }
+    }
+  };
+}
+
+startPage(window, GAME);
+})();
+</script>
+</body>
+</html>
